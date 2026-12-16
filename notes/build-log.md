@@ -390,3 +390,77 @@ Recorded after approval, from the approved build (commit 5c67838), served by `as
 Frames pulled from across both recordings show every scene in order: the glass kestrel, the before panel, the re-formed bird, the five tools, and the closing band. These are the Home recordings the Projects window uses in stage 4b.
 
 The owner's decision on content: Home's copy is a working draft and will be rewritten later, and it does not matter that these recordings show today's wording. A copy change alone is no reason to record Home again.
+
+## Stage 4b: The real build, About and Projects (16 December 2026)
+
+### Home recordings confirmed
+
+`git diff --stat 5c67838 HEAD -- src public astro.config.mjs package.json` printed nothing, and nothing under `src/` was uncommitted: Home is exactly the build the owner approved at 4a. The 4a recordings stand and were not made again.
+
+### Built
+
+- **Projects**, `src/pages/projects.astro`. One entry, in the spec's order:
+  - **Project window**: two browser-style panes side by side, "Before" (the stage 2 recording) and "After" (the 4a Home recording). Screens up to 760 px wide get the 1080×1920 recordings in tall panes; wider screens get the 2560×1440 ones. As the window scrolls in, the panes start turned towards each other and straighten (scrubbed). The clips load only after the page has loaded and the window is on screen, play muted and looped while visible, and pause off screen. A Pause/Play button controls both. With reduced motion they wait for Play; the poster (each clip's first frame) shows until then.
+  - **Write-up**: `src/writeups/this-website.md`, drafted from this log, in the owner's voice, for the owner to edit. Beside it a contents list that follows the reading and a thin line that fills as you read.
+  - **Credits**: 24 tools in five groups (building, look and motion, checks, recording, hosting), each linked.
+- **About**, `src/pages/about.astro`. Opens with the spec's line as the heading, then "I'm Luke", how the work is done (three points), why a kestrel, and links to project one and GitHub. No employer details. The large outline mark is held beside the text and draws itself line by line as the page scrolls, its ember band last; on phones it comes after the text. With reduced motion it is simply drawn.
+- **Shared**: `src/styles/inner.css` (a darker fixed sky than Home's, so long text never sits on haze; page heading; long-form text), `src/scripts/page.js` (the same one entrance as Home: the logo draws, the heading settles; and scrubbed rises).
+- **Web copies of the recordings**, `scripts/build-captures.mjs` (`npm run captures`): from `footage/stage-2/` and `footage/stage-4a/` into `src/assets/captures/`. Desktop 1600×900, phone 540×960, 60 fps, each as VP9 WebM and H.264 MP4 plus a WebP poster. 1.4 to 4.0 MB a clip. Browsers that play WebM get it, the rest get MP4.
+
+### Problems and fixes
+
+- **Playwright's Chromium cannot play H.264.** Added the WebM copies; the page picks by `canPlayType`.
+- **Recording a video on a paused clock.** The capture script pauses the page clock, but a playing video runs on real time and would race ahead in the recording. With `?capture` in the address, the page steps each clip to the page clock every frame instead of playing it. The capture of Projects uses that address.
+- **Check 1 failed on the first full run**: dozens of "request failed (net::ERR_ABORTED)" for the clips. At first the stepping ran whenever the browser was automated. Every seek makes Chromium cancel and restart its media read, and the check counts each cancel as a failure. Loading the clip whole first (as a blob) did not help: the cancels still happen in memory. A test page measured four ways over 6 s: normal playback from the address 0 failures, from a blob 0; seeking 30 times a second 4 from the address, 14 from a blob. So visitors never hit it, and the check now plays the clips the way a visitor's browser does. Stepping is only used with `?capture`, which only the capture script passes. The check itself was not changed.
+- **Text already on screen at load stayed hidden until a scroll.** The scrubbed rise clamped both its start and end to the page's scroll range, so both became 0 for anything already on screen. Only the end is clamped now.
+- **About on phones**: the mark sat behind the headline and crossed the letters. It now follows the text.
+- **Projects' first screen at 1920×1080** showed only the top of the window. The heading is now in two columns (title left, intro and facts right), so most of the window is on the first screen.
+
+### Spec review
+
+The review subagent from SPEC.md found two gaps, both fixed:
+
+- The credits missed tools that were used: chrome-launcher, Google Chrome (Lighthouse runs in it), @astrojs/react, and Python with Pillow, which did the contrast measuring the write-up describes. All added.
+- The write-up's stage 2 section did not say that the Claude app's built-in design guidance shaped the one-prompt site, which this log says it must. Added.
+
+Minor points it raised, left for the owner:
+
+- Claims true only later. The write-up says the one-prompt site "stays online", and the credits say Cloudflare does hosting; both are true from stage 5. "Then edited by me" is true once the owner edits it.
+- The site plays reduced copies of the recordings (1600×900 and 540×960), not the full 2560×1440 and 1080×1920 files. This fits "compressed for the web".
+
+### Check results
+
+Final `npm run check`, 16 December 2026, pages `/`, `/about/`, `/projects/`:
+
+| Check | Result |
+|---|---|
+| 1a astro build | PASS, exit 0 |
+| 2 tokens | PASS, 26 files, 0 problems |
+| 1b console | PASS, 9 of 9 (3 pages at 3 viewports) |
+| 4 reduced motion | PASS, 9 of 9 |
+| 5 screen sizes | PASS, 30 of 30 (3 pages at 10 widths) |
+| 3 Lighthouse | PASS, three cold runs per page, all performance 100 and accessibility 100. Largest paint 1.8 to 1.9 s (About 0.9 to 1.9 s), blocking time 0 to 10 ms, layout shift at most 0.019 (About) |
+
+By hand in the browser pane (a normal browser, not automated): both clips play together, Pause stops both and Play restarts both from the top, and at phone size the 540×960 clips load.
+
+### Tools added
+
+None. ffmpeg-static (from stage 1, in `capture/`) makes the web copies.
+
+### Footage
+
+Whole site, from the final build served by `astro preview`. Run from `capture/`: `node capture.mjs http://127.0.0.1:4322/ 4b --name home`, the same for `/about/` with `--name about`, and `"http://127.0.0.1:4322/projects/?capture"` with `--name projects` (so the window's clips follow the recording clock). In `footage/stage-4b/`:
+
+| Page | Desktop 2560×1440 | Phone 1080×1920 | Time to run |
+|---|---|---|---|
+| Home | 13.8 s, 828 frames, 16 MB | 15.8 s, 949 frames, 7.9 MB | 4 min 36 s |
+| About | 4.1 s, 246 frames, 1.7 MB | 6.4 s, 386 frames, 2.5 MB | 1 min 11 s |
+| Projects | 11.0 s, 657 frames, 8.3 MB | 22.0 s, 1,320 frames, 17 MB | 3 min 59 s |
+
+Plus full-page screenshots of each page at 2560×1440, 1920×1080 and 390×844. Frames from the Projects recording show both clips moving inside the window. Home is unchanged since 4a, so its recordings match the 4a ones (same frame counts).
+
+### For the owner at the checkpoint
+
+- Check 6: the whole site, locally (`npm run build` then `npm run preview`).
+- Edit the write-up (`src/writeups/this-website.md`). It is in your voice; change anything that does not sound like you.
+- Confirm "Luke" as the first name on About (the spec says to ask at this stage), and the About copy, especially "Claude writes, I judge".

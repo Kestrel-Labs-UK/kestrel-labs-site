@@ -1,0 +1,71 @@
+/* About and Projects: the shared sky, page heading and long-form text. Every
+   colour and font comes from tokens.css. Rules are in design/DESIGN.md. */
+
+/* ---------- the sky, fixed behind the page ---------- */
+
+/* A darker sky than Home's: night most of the way down, dusk at the foot, a faint
+   ember glow under the bottom edge. Text here is long-form, so it never sits on haze. */
+.page-sky {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(110% 55% at 70% 115%, color-mix(in srgb, var(--color-ember) 12%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--color-night) 0%, var(--color-night) 25%, var(--color-dusk) 100%);
+}
+/* faint stars, drawn from the frost token */
+.page-sky::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.5;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, var(--color-frost), transparent),
+    radial-gradient(1px 1px at 33% 8%, var(--color-frost-dim), transparent),
+    radial-gradient(1px 1px at 58% 22%, var(--color-frost), transparent),
+    radial-gradient(1px 1px at 81% 12%, var(--color-frost-dim), transparent),
+    radial-gradient(1px 1px at 92% 35%, var(--color-frost), transparent),
+    radial-gradient(1px 1px at 6% 46%, var(--color-frost-dim), transparent),
+    radial-gradient(1px 1px at 47% 41%, var(--color-frost-dim), transparent),
+    radial-gradient(1px 1px at 71% 55%, var(--color-frost), transparent);
+}
+
+.wrap {
+  max-width: var(--max); margin-inline: auto; padding-inline: var(--margin);
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter);
+}
+
+/* ---------- page heading ---------- */
+
+.page-head { padding-top: calc(var(--nav-h) + clamp(48px, 12vh, 200px)); padding-bottom: clamp(40px, 8vh, 140px); row-gap: var(--space-3); }
+.eyebrow {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 0.9em;
+  font-size: var(--text-small); color: var(--color-frost-dim); letter-spacing: 0.04em;
+}
+.eyebrow::before { content: ""; width: 2.4em; border-top: var(--rule) solid var(--color-frost-dim); }
+.page-title {
+  grid-column: 1 / span 9;
+  font-size: var(--text-hero); line-height: var(--leading-display); letter-spacing: var(--tracking-display);
+}
+.page-intro { grid-column: 1 / span 6; max-width: 56ch; }
+
+/* ---------- long-form text ---------- */
+
+.prose { display: grid; gap: var(--space-2); max-width: 64ch; }
+.prose h2 {
+  font-size: calc(var(--text-h2) * 0.62); line-height: 1.15; letter-spacing: -0.02em;
+  margin-top: var(--space-4);
+}
+.prose h2:first-child { margin-top: 0; }
+.prose h3 { font-size: var(--text-h3); font-weight: 500; line-height: 1.25; margin-top: var(--space-2); }
+.prose a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--color-frost-dim); transition: text-decoration-color var(--dur-quick) var(--ease-out); }
+.prose a:hover { text-decoration-color: var(--color-frost); }
+.prose ul { display: grid; gap: var(--space-1); }
+.prose ul li { padding-left: 1.4em; position: relative; }
+.prose ul li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.7em; border-top: var(--rule) solid var(--color-frost-dim); }
+.prose strong { font-weight: var(--weight-strong); }
+.prose blockquote {
+  margin: var(--space-1) 0; padding-left: 1.1em; border-left: var(--rule) solid var(--color-frost-dim);
+  font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.4; font-weight: 400;
+}
+.label { font-size: var(--text-small); color: var(--color-frost-dim); letter-spacing: 0.04em; }
+
+@media (max-width: 760px) {
+  .page-title, .page-intro { grid-column: 1 / -1; }
+  .page-head { padding-top: calc(var(--nav-h) + 40px); }
+}

@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "favicon": "node scripts/build-favicon.mjs",
+    "captures": "node scripts/build-captures.mjs",
     "check": "node scripts/check.mjs"
   },
   "dependencies": {

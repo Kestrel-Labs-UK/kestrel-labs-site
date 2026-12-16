@@ -1,0 +1,182 @@
+---
+// Projects (SPEC.md, "The site"): one entry in version 1, this website. In order:
+// the project window (the two scroll-through recordings side by side), the
+// write-up (the blog; drafted from notes/build-log.md), and the credits list.
+import Base from "../layouts/Base.astro";
+import "../styles/inner.css";
+import "../styles/projects.css";
+import * as WriteUp from "../writeups/this-website.md";
+
+import beforeDesktop from "../assets/captures/before-scroll-desktop.mp4?url";
+import beforePhone from "../assets/captures/before-scroll-phone.mp4?url";
+import homeDesktop from "../assets/captures/home-scroll-desktop.mp4?url";
+import homePhone from "../assets/captures/home-scroll-phone.mp4?url";
+import beforeDesktopWebm from "../assets/captures/before-scroll-desktop.webm?url";
+import beforePhoneWebm from "../assets/captures/before-scroll-phone.webm?url";
+import homeDesktopWebm from "../assets/captures/home-scroll-desktop.webm?url";
+import homePhoneWebm from "../assets/captures/home-scroll-phone.webm?url";
+import beforeDesktopPoster from "../assets/captures/before-scroll-desktop.webp?url";
+import beforePhonePoster from "../assets/captures/before-scroll-phone.webp?url";
+import homeDesktopPoster from "../assets/captures/home-scroll-desktop.webp?url";
+import homePhonePoster from "../assets/captures/home-scroll-phone.webp?url";
+
+const panes = [
+  {
+    key: "before", label: "Before", note: "One prompt, no follow-ups", address: "before.kestrel-labs.co.uk",
+    desktop: beforeDesktop, phone: beforePhone, desktopWebm: beforeDesktopWebm, phoneWebm: beforePhoneWebm, desktopPoster: beforeDesktopPoster, phonePoster: beforePhonePoster,
+    alt: "Scrolling through the one-prompt site: a bright sky over a wheat field, a cartoon kestrel, then white sections of services and notes.",
+  },
+  {
+    key: "after", label: "After", note: "This site, as approved at stage 4a", address: "kestrel-labs.co.uk",
+    desktop: homeDesktop, phone: homePhone, desktopWebm: homeDesktopWebm, phoneWebm: homePhoneWebm, desktopPoster: homeDesktopPoster, phonePoster: homePhonePoster,
+    alt: "Scrolling through this site's Home page: a glass kestrel in a dusk sky breaks into a panel showing the one-prompt site, re-forms, then comes apart into five labelled pieces.",
+  },
+];
+
+const facts = [
+  { term: "Built with", value: "Claude Code, Opus 5.5" },
+  { term: "When", value: "December 2026" },
+  { term: "Stages", value: "8, one session each" },
+  { term: "Status", value: "Going live next" },
+];
+
+const headings = WriteUp.getHeadings().filter((h) => h.depth === 2);
+
+// Every tool used, linked (SPEC.md). Grouped by the job it did.
+const credits = [
+  { group: "Building", tools: [
+    { name: "Claude Code", job: "Wrote every line, with Opus 5.5", href: "https://claude.com/claude-code" },
+    { name: "Astro", job: "Builds the pages", href: "https://astro.build" },
+    { name: "Vite", job: "Bundles the code, inside Astro", href: "https://vite.dev" },
+    { name: "frontend-design plugin", job: "Design guidance for Claude", href: "https://github.com/anthropics/claude-plugins-official" },
+    { name: "Context7", job: "Current library docs for Claude", href: "https://context7.com" },
+  ] },
+  { group: "Look and motion", tools: [
+    { name: "Three.js", job: "The glass kestrel", href: "https://threejs.org" },
+    { name: "GSAP and ScrollTrigger", job: "Scroll-driven motion", href: "https://gsap.com" },
+    { name: "GSAP skills", job: "GreenSock's guidance for Claude", href: "https://github.com/greensock/gsap-skills" },
+    { name: "Lenis", job: "Smooth scrolling", href: "https://github.com/darkroomengineering/lenis" },
+    { name: "React Bits: Variable Proximity", job: "The heading that thickens near your pointer", href: "https://reactbits.dev/text-animations/variable-proximity" },
+    { name: "React Bits: Magnet", job: "The button that leans towards your pointer", href: "https://reactbits.dev/animations/magnet" },
+    { name: "React", job: "Runs the two React Bits effects", href: "https://react.dev" },
+    { name: "@astrojs/react", job: "Lets Astro load those React islands", href: "https://docs.astro.build/en/guides/integrations-guide/react/" },
+    { name: "Unbounded", job: "Headings and the wordmark", href: "https://fonts.google.com/specimen/Unbounded" },
+    { name: "Geist Mono", job: "Body text", href: "https://vercel.com/font" },
+    { name: "Fontsource", job: "Serves both fonts from this site", href: "https://fontsource.org" },
+  ] },
+  { group: "Checks", tools: [
+    { name: "Playwright", job: "Browser checks, screenshots and the scroll recordings", href: "https://playwright.dev" },
+    { name: "Lighthouse", job: "Speed and accessibility scores", href: "https://developer.chrome.com/docs/lighthouse/overview" },
+    { name: "chrome-launcher", job: "Starts a fresh browser for every Lighthouse run", href: "https://github.com/GoogleChrome/chrome-launcher" },
+    { name: "Google Chrome", job: "The browser Lighthouse runs in", href: "https://www.google.com/chrome/" },
+    { name: "Python and Pillow", job: "Measured text contrast over the sky from screenshots", href: "https://python-pillow.github.io" },
+  ] },
+  { group: "Recording", tools: [
+    { name: "OBS Studio", job: "Screen recording", href: "https://obsproject.com" },
+    { name: "FFmpeg", job: "Turns frames into video", href: "https://ffmpeg.org" },
+  ] },
+  { group: "Hosting", tools: [
+    { name: "Cloudflare", job: "Hosting and deploys", href: "https://www.cloudflare.com" },
+  ] },
+];
+---
+<Base title="Projects" description="Project one: this website, from a one-prompt baseline to the finished site. The write-up, and every tool used.">
+  <div class="page-sky" aria-hidden="true"></div>
+  <main id="top" class="projects">
+    <header class="wrap page-head">
+      <p class="eyebrow">Project 01</p>
+      <h1 class="page-title">This website, from one prompt to this.</h1>
+      <p class="page-intro">The Kestrel Labs site, built with Claude Code in eight stages. On the left, what one prompt made. On the right, where the method got to.</p>
+      <dl class="facts">
+        {facts.map((f) => (<div><dt>{f.term}</dt><dd>{f.value}</dd></div>))}
+      </dl>
+    </header>
+
+    {/* ---------- the project window ---------- */}
+    <section class="window-scene" aria-label="Project window: the before and after sites scrolling side by side">
+      <div class="window-wrap">
+        <div class="window">
+          {panes.map((p) => (
+            <figure class={`pane pane-${p.key}`}>
+              <div class="pane-frame">
+              <div class="pane-bar" aria-hidden="true">
+                <span class="pane-dots"><i></i><i></i><i></i></span>
+                <span class="pane-address">{p.address}</span>
+              </div>
+              <div class="pane-screen">
+                <picture>
+                  <source media="(max-width: 760px)" srcset={p.phonePoster} width="540" height="960" />
+                  <img src={p.desktopPoster} alt="" width="1600" height="900" decoding="async" />
+                </picture>
+                <video
+                  muted loop playsinline preload="none"
+                  data-desktop={p.desktop} data-phone={p.phone} data-desktop-webm={p.desktopWebm} data-phone-webm={p.phoneWebm}
+                  aria-label={p.alt}
+                ></video>
+              </div>
+              </div>
+              <figcaption><span class="pane-label">{p.label}</span><span class="pane-note">{p.note}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="window-controls">
+          <button class="play-toggle" type="button" hidden>
+            <span class="play-icon" aria-hidden="true"></span><span class="play-text">Play</span>
+          </button>
+          <p class="window-note">Both are real scroll-throughs of the two sites, recorded frame by frame by the capture script.</p>
+        </div>
+      </div>
+    </section>
+
+    {/* ---------- the write-up ---------- */}
+    <section class="wrap writeup" aria-labelledby="writeup-title">
+      <aside class="toc">
+        <h2 id="writeup-title" class="label">The write-up</h2>
+        <nav aria-label="Write-up sections">
+          <div class="toc-list">
+          <span class="toc-progress" aria-hidden="true"></span>
+          <ol>
+            {headings.map((h, i) => (
+              <li><a href={`#${h.slug}`} data-toc={h.slug}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{h.text}</a></li>
+            ))}
+          </ol>
+          </div>
+        </nav>
+      </aside>
+      <article class="prose">
+        <WriteUp.Content />
+      </article>
+    </section>
+
+    {/* ---------- credits ---------- */}
+    <section class="wrap credits" aria-labelledby="credits-title">
+      <div class="credits-head" data-rise>
+        <h2 id="credits-title">Credits</h2>
+        <p>Every tool used to build, check and record this site.</p>
+      </div>
+      <div class="credit-groups">
+        {credits.map((g) => (
+          <div class="credit-group" data-rise>
+            <h3 class="label">{g.group}</h3>
+            <ul>
+              {g.tools.map((t) => (
+                <li><a href={t.href}><strong>{t.name}</strong><span>{t.job}</span><i class="credit-arrow" aria-hidden="true">↗</i></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap end" aria-label="More">
+      <div class="end-links" data-rise>
+        <a class="button" href="https://github.com/Kestrel-Labs-UK/kestrel-labs-site">The code on GitHub</a>
+        <a class="text-link" href="/about/">About Kestrel Labs</a>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import "../scripts/projects.js";
+</script>

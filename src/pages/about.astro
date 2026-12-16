@@ -1,0 +1,65 @@
+---
+// About (SPEC.md, "The site"): starts with the owner's line, gives their first
+// name, no employer details. The large outline mark draws itself as the page
+// is scrolled, the scroll version of the logo's drawing on load.
+import Base from "../layouts/Base.astro";
+import Mark from "../components/Mark.astro";
+import "../styles/inner.css";
+import "../styles/about.css";
+
+// The owner's first name (SPEC.md: asked at stage 4b).
+const firstName = "Luke";
+
+const principles = [
+  { title: "Plan before code", text: "Every project starts with a written spec: what gets built, how it will be checked, and in what stages." },
+  { title: "Claude writes, I judge", text: "Claude Code writes the code. I decide what good looks like, and nothing moves on until I have signed it off." },
+  { title: "Show all of it", text: "Each project gets a write-up with every stage, what went wrong and every tool used. The code is on GitHub." },
+];
+---
+<Base title="About" description="One UK developer learning to build properly with Claude Code, in public.">
+  <div class="page-sky" aria-hidden="true"></div>
+  <main id="top" class="wrap about">
+    <div class="about-mark-col" aria-hidden="true">
+      <div class="about-mark"><Mark variant="large" /></div>
+    </div>
+
+    <div class="about-body">
+      <header class="page-head">
+        <p class="eyebrow">About</p>
+        <h1 class="page-title">One UK developer learning to build properly with Claude Code, in public.</h1>
+        <p class="page-intro">I'm {firstName}. Kestrel Labs is where I build software with Claude Code and show exactly how it was made: the plan, the mistakes, and every tool used.</p>
+      </header>
+
+      <section class="about-section" aria-labelledby="how-title">
+        <h2 id="how-title" data-rise>How I work</h2>
+        <ol class="principles">
+          {principles.map((p, i) => (
+            <li data-rise>
+              <span class="principle-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="about-section" aria-labelledby="why-title">
+        <h2 id="why-title" data-rise>Why a kestrel</h2>
+        <p class="about-lead" data-rise>A kestrel holds still in a strong wind while it works out exactly where to go. Look hard first, then move.</p>
+      </section>
+
+      <section class="about-section" aria-labelledby="sofar-title">
+        <h2 id="sofar-title" data-rise>So far</h2>
+        <p data-rise>Project one is this website, taken from a one-prompt baseline to what you are looking at. Short videos about each project are planned for YouTube and TikTok.</p>
+        <div class="about-links" data-rise>
+          <a class="button" href="/projects/">Read project one</a>
+          <a class="text-link" href="https://github.com/Kestrel-Labs-UK">Kestrel Labs on GitHub</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import "../scripts/about.js";
+</script>
