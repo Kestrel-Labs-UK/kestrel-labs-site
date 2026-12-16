@@ -192,4 +192,21 @@ Install commands used, each checked against current documentation first: `claude
 
 ### Checkpoint
 
-Waiting for the owner to pick a direction, or parts of two.
+The owner chose **B as the base, with A's exploded labelling as the scroll scene** (16 December 2026). C was ruled out first; the choice was between A and B.
+
+Feedback the owner gathered: a relative with long experience in commercial leadership said A is better for showing the technical side and B for showing a concept. A friend in procurement preferred B because its physics are more impressive. The owner liked both: A for the geometric pieces and the tools named on them, the part they are proudest of; B because it is beautiful to look at. The owner also noted that leading with the part the builder is proudest of can be a trap.
+
+Why B as the base:
+
+- The first screen sells the concept (glass kestrel, pointer as wind); the scroll then shows the technical side. First impressions decide whether visitors keep scrolling.
+- B's shards suit the stage 3b transformation: the real "before" captures can break into shards and re-form as the finished site, inside the same single 3D piece.
+- Physics that react to a finger hold attention in a short vertical video, and a dark "after" against the white "before" site reads in one frame.
+
+What stage 3b builds from this:
+
+- B's palette, fonts (Unbounded, Geist Mono), sky, shards and pointer physics.
+- On scroll, the shards gather into A's 13 solid facets; the bird separates in layers along one axis and a callout names the tool behind each piece (Claude Code, Astro, GSAP and Lenis, Three.js, Cloudflare), restyled to B's identity.
+- The "before" to finished transformation with the stage 2 captures, done with the same shard system.
+- Known cost: B scored 83 for phone performance unbundled, with 710 ms of blocking time from moving every shard on the processor each frame. Move the shard motion into the vertex shader before running check 3.
+
+All three directions stay in `design/directions/` as reference.
