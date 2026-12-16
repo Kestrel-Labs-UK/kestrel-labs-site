@@ -79,3 +79,42 @@ Capture lives in its own `capture/` folder with its own `package.json`, so the r
 - The Claude desktop app's shell could not change OBS's settings (its writes to `%APPDATA%` go to a private copy). Settings are applied from the owner's terminal instead.
 - ffmpeg could not open the mic by name: the ":" in "Wave:XLR" breaks its parser. The mic is named by its device ID instead. ffmpeg also defaulted to 44.1 kHz; it is now set to 48 kHz.
 - `mic-check.ps1` failed when run from another folder: it looked for ffmpeg relative to the current folder. It now looks relative to itself.
+
+## Stage 2: The "before" site (16 December 2026)
+
+### Part A, by the owner
+
+- Attempts: **1**. The first attempt passed the acceptance test.
+- Folder: `C:\Users\lukep\KestrelBefore\attempt-1`, empty and outside the Claude Code Projects folder, so no project memory or SPEC.md could load. The session's log confirms it never read or mentioned SPEC.md.
+- Prompt, typed once with OBS recording: `Build a website for Kestrel Labs, a brand about building software with Claude Code`. No follow-ups. Claude asked no questions.
+- Model: **Opus 5.5** (`claude-opus-5-5`), in the Claude desktop app's Code tab, auto mode. The real build must use the same model.
+- Time: prompt sent 19:41:53, finished about 19:46. About 4 minutes.
+- Plugins and skills active on the machine (all user scope, none from the kit, none used): project-flow, humanizer, tdd, the-fool, discernment-nudge, compile-research-report. Also the app's built-in skills and connectors (documents, Google Drive, Docs and Sheets, browser, artifacts). No frontend-design, Context7 or Playwright MCP.
+- What Claude did: read the Claude app's built-in artifact guidance, including its design topic, before writing; wrote one `index.html`; previewed it in the app's browser pane and fixed three layout problems on its own (hills short of the screen edges, a hard-edged sun glow, a header that was too tall); published a private claude.ai artifact copy. The design guidance is part of the app, not the kit, but it shaped the result and the write-up should say so.
+- An earlier run the same day was voided before any file was written: it ran inside the Claude Code Projects folder, so memory loaded and pointed Claude to SPEC.md. It does not count as an attempt.
+
+### Part B
+
+- `before/index.html`: copied unchanged from attempt 1 (SHA-256 `8bfb6441f85a1588278a4ea0ee4ad39ff9a5cd97781d23b275071efe1ddabee6`, same as the source). One file, 26.5 KB, inline CSS, SVG and script. No build step. Its only outside requests are Google Fonts (Archivo, JetBrains Mono).
+- The page follows the visitor's light or dark setting (CSS `light-dark()`). The captures show the light version, which is Playwright's default.
+- Acceptance test from the repo: served by `python -m http.server`, the page loaded with both fonts, five sections, six field notes and no console messages. The capture script's own static server also served it.
+- Footage in `footage/stage-2/`:
+  - `part-a_attempt-1_obs_2026-12-16.mp4`: the OBS recording of part A, 4 min 47 s, 2560×1440, 60 fps (moved from `footage/obs-inbox/`).
+  - `before_scroll_desktop_2560x1440.mp4`: 6.7 s, 402 frames.
+  - `before_scroll_phone_1080x1920.mp4`: 20.7 s, 1,243 frames.
+  - `before_screenshot_desktop_2560x1440.png` (2560×5074) and `before_screenshot_phone_390x844.png` (1170×21702 at device scale 3).
+  - Capture run: `node capture.mjs ../before 2 --name before`, 3 min 51 s.
+
+### Tools added
+
+None.
+
+### Problems and fixes
+
+- None in part B. Things worth knowing for the video: on phones the nav row runs off the right edge ("Field no…"), and the contact email `hello@kestrellabs.dev` is a domain the owner does not own. Both stay as they are: the "before" site is kept unchanged.
+
+### Checkpoint
+
+The owner signed off the "before" site on 16 December 2026. Verdict: better than expected for one prompt, still clearly the "before". The fake contact domain does not matter; it is part of the one-prompt result.
+
+Note for stage 6: the raw scroll-throughs are source footage, not video. A plain scroll is not engaging, so in the short it gets a small share of the running time and heavy editing.
