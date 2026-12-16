@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Labs: logo options</title>
+<link rel="stylesheet" href="/node_modules/@fontsource-variable/unbounded/wght.css">
+<link rel="stylesheet" href="/node_modules/@fontsource-variable/geist-mono/wght.css">
+<link rel="stylesheet" href="/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); background: var(--color-night); color: var(--color-frost); }
+  header { padding: 36px 48px 20px; }
+  h1 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 36px; letter-spacing: var(--tracking-display); margin: 0 0 6px; }
+  header p { margin: 0; color: var(--color-frost-dim); }
+  .option { display: grid; grid-template-columns: 120px 1fr 1fr 220px; align-items: center; border-top: var(--rule) solid var(--color-dusk); }
+  .option > * { padding: 26px 32px; }
+  .letter { font-family: var(--font-display); font-size: 40px; font-weight: 500; color: var(--color-frost-dim); }
+  .light { background: var(--color-frost); color: var(--color-night); }
+  .brand { display: flex; align-items: center; gap: 0.75em; }
+  .brand [data-svg] svg { display: block; width: 42px; overflow: visible; }
+  .brand.big [data-svg] svg { width: 84px; }
+  .brand span:last-child { font-family: var(--font-display); font-weight: var(--weight-wordmark); font-size: 16px; letter-spacing: var(--tracking-wordmark); text-transform: uppercase; }
+  .brand.big span:last-child { font-size: 32px; }
+  .large [data-svg] svg { display: block; width: 180px; overflow: visible; }
+  .stack { display: grid; gap: 22px; }
+  .name { font-size: 13px; color: var(--color-frost-dim); margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Logo options</h1>
+  <p>Each mark beside the wordmark at the size the site uses (top) and twice that (below), on the dark site and on light.</p>
+</header>
+
+<script type="module">
+  const options = [
+    ["A", "candidate-solid", "Solid: one filled bird, thin seams between head, body and wings"],
+    ["B", "candidate-facets", "Facets: the 13 pieces from the 3D, one colour at three strengths"],
+    ["C", "candidate-line", "Fine line: the outline redrawn as one sharp, thinner line"],
+    ["Now", "mark-outline", "The current outline, for comparison"],
+  ];
+  const brand = (svg, big) => `<div class="brand${big ? " big" : ""}"><span data-svg="${svg}"></span><span>Kestrel Labs</span></div>`;
+  document.body.insertAdjacentHTML("beforeend", options.map(([letter, svg, name]) => `
+    <section class="option">
+      <div class="letter">${letter}</div>
+      <div class="stack">${brand(svg)}${brand(svg, true)}<div class="name">${name}</div></div>
+      <div class="stack light">${brand(svg)}${brand(svg, true)}</div>
+      <div class="large"><span data-svg="${svg}"></span></div>
+    </section>`).join(""));
+  const cache = {};
+  for (const el of document.querySelectorAll("[data-svg]")) {
+    const name = el.dataset.svg;
+    cache[name] ??= fetch(`./${name}.svg`).then((r) => r.text());
+    el.innerHTML = await cache[name];
+  }
+</script>
+</body>
+</html>

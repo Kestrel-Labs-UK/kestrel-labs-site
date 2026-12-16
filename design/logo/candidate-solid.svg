@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92" role="img" aria-label="Kestrel Labs">
+  <polygon fill="currentColor" points="50,6.71 53.92,11.5 50,16.29 46.08,11.5"/>
+  <polygon fill="currentColor" points="50,17.71 51.05,16.43 56.04,24.12 54.75,43.97 54.05,54.02 57.5,78.71 50,81.52 42.5,78.71 45.95,54.02 45.25,43.97 43.96,24.12 48.95,16.43"/>
+  <polygon fill="currentColor" points="43.08,24.49 44.31,43.48 24.02,40.55 2.36,41.49 21.18,26.44"/>
+  <polygon fill="currentColor" points="56.92,24.49 78.82,26.44 97.64,41.49 75.98,40.55 55.69,43.48"/>
+  <polygon fill="var(--color-ember)" points="42.38,79.62 50,82.48 57.62,79.62 58.12,84.24 50,88.49 41.88,84.24"/>
+</svg>

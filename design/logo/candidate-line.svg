@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 104 92" role="img" aria-label="Kestrel Labs">
+<polygon fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-miterlimit="8" points="50,6 54.5,11.5 51.09,15.67 56.5,24 79,26 99,42 76,41 55.2,44 54.5,54 58,79 58.6,84.5 50,89 41.4,84.5 42,79 45.5,54 44.8,44 24,41 1,42 21,26 43.5,24 48.91,15.67 45.5,11.5"/>
+<polygon fill="var(--color-ember)" points="42,79 50,82 58,79 58.6,84.5 50,89 41.4,84.5"/>
+</svg>

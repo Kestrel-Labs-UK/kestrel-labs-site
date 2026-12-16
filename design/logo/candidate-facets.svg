@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92" role="img" aria-label="Kestrel Labs">
+  <polygon fill="currentColor" fill-opacity="1" points="50,6.63 53.98,11.5 50,16.37 46.02,11.5"/>
+  <polygon fill="currentColor" fill-opacity="1" points="49.6,15.35 43.91,24.11 45.89,53.85 49.6,58.8"/>
+  <polygon fill="currentColor" fill-opacity="0.74" points="43.13,24.43 22.07,26.31 44.34,43.15"/>
+  <polygon fill="currentColor" fill-opacity="0.5" points="21.6,26.95 24.34,40.64 43.32,43.38"/>
+  <polygon fill="currentColor" fill-opacity="1" points="20.74,26.72 2.21,41.55 23.52,40.62"/>
+  <polygon fill="currentColor" fill-opacity="0.74" points="45.76,55.02 49.6,60.13 49.6,81.42 42.44,78.74"/>
+  <polygon fill="var(--color-ember)" points="42.34,79.56 49.6,82.28 49.6,88.34 41.83,84.27"/>
+  <polygon fill="currentColor" fill-opacity="0.74" points="50.4,15.35 56.09,24.11 54.11,53.85 50.4,58.8"/>
+  <polygon fill="currentColor" fill-opacity="0.74" points="56.87,24.43 77.93,26.31 55.66,43.15"/>
+  <polygon fill="currentColor" fill-opacity="0.5" points="78.4,26.95 75.66,40.64 56.68,43.38"/>
+  <polygon fill="currentColor" fill-opacity="1" points="79.26,26.72 97.79,41.55 76.48,40.62"/>
+  <polygon fill="currentColor" fill-opacity="0.5" points="54.24,55.02 50.4,60.13 50.4,81.42 57.56,78.74"/>
+  <polygon fill="var(--color-ember)" points="57.66,79.56 50.4,82.28 50.4,88.34 58.17,84.27"/>
+</svg>
