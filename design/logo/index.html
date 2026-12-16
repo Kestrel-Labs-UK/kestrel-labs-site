@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Labs: logo sheet</title>
+<link rel="stylesheet" href="/node_modules/@fontsource-variable/unbounded/wght.css">
+<link rel="stylesheet" href="/node_modules/@fontsource-variable/geist-mono/wght.css">
+<link rel="stylesheet" href="/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); font-size: 15px; background: var(--color-night); color: var(--color-frost); }
+  header { padding: 40px 48px 8px; }
+  h1 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 40px; letter-spacing: var(--tracking-display); margin: 0 0 8px; }
+  header p { margin: 0; color: var(--color-frost-dim); max-width: 70ch; }
+  section { display: grid; grid-template-columns: 240px 1fr 1fr; gap: 0; border-top: var(--rule) solid var(--color-dusk); }
+  section > * { padding: 32px 48px; }
+  h2 { font-family: var(--font-display); font-weight: 500; font-size: 18px; margin: 0 0 8px; }
+  .note { color: inherit; opacity: 0.8; font-size: 13px; line-height: 1.5; margin: 0; }
+  .dark { background: var(--color-night); color: var(--color-frost); }
+  .light { background: var(--color-frost); color: var(--color-night); }
+  .row { display: flex; align-items: end; gap: 32px; flex-wrap: wrap; }
+  .row [data-svg] svg { display: block; overflow: visible; }
+  .s16 svg { width: 16px; } .s32 svg { width: 32px; } .s64 svg { width: 64px; } .s256 svg { width: 256px; }
+  .lockup svg { width: 420px; }
+  .nav-sample { display: flex; align-items: center; gap: 0.75em; margin-top: 28px; }
+  .nav-sample svg { width: 40px; }
+  .nav-sample span { font-family: var(--font-display); font-weight: var(--weight-wordmark); font-size: 18px; letter-spacing: var(--tracking-wordmark); text-transform: uppercase; }
+  button { font: inherit; color: inherit; background: none; border: var(--rule) solid currentColor; border-radius: var(--radius-pill); padding: 6px 14px; cursor: pointer; margin-top: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Logo sheet</h1>
+  <p>Three treatments of the same kestrel mark, at 16, 32, 64 and 256 pixels, on night and on frost. All colours are tokens or the text colour. The site uses the outline in its navigation and draws it on load.</p>
+</header>
+
+<section>
+  <div><h2>Outline</h2><p class="note">The site's logo. Lines in the text colour, tail band in ember. The heavy stroke is for small sizes; the thin one for large.</p><button type="button" id="replay">Replay the draw-on</button></div>
+  <div class="dark"><div class="row"><span class="s16" data-svg="mark-outline"></span><span class="s32" data-svg="mark-outline"></span><span class="s64" data-svg="mark-outline"></span><span class="s256" data-svg="mark-outline-large"></span></div>
+    <div class="nav-sample"><span data-svg="mark-outline" class="draw"></span><span>Kestrel Labs</span></div></div>
+  <div class="light"><div class="row"><span class="s16" data-svg="mark-outline"></span><span class="s32" data-svg="mark-outline"></span><span class="s64" data-svg="mark-outline"></span><span class="s256" data-svg="mark-outline-large"></span></div></div>
+</section>
+
+<section>
+  <div><h2>Facets</h2><p class="note">The 13 solid pieces, in the shades the 3D kestrel takes when it fuses. For avatars and the favicon, on night.</p></div>
+  <div class="dark"><div class="row"><span class="s16" data-svg="mark-facets"></span><span class="s32" data-svg="mark-facets"></span><span class="s64" data-svg="mark-facets"></span><span class="s256" data-svg="mark-facets"></span></div></div>
+  <div class="light"><p class="note">Dark backgrounds only: its light facets vanish on frost.</p></div>
+</section>
+
+<section>
+  <div><h2>Shards</h2><p class="note">The mark cut like the glass kestrel. Ties the logo to the 3D piece; too busy below 32 pixels.</p></div>
+  <div class="dark"><div class="row"><span class="s16" data-svg="mark-shards"></span><span class="s32" data-svg="mark-shards"></span><span class="s64" data-svg="mark-shards"></span><span class="s256" data-svg="mark-shards"></span></div></div>
+  <div class="light"><div class="row"><span class="s16" data-svg="mark-shards"></span><span class="s32" data-svg="mark-shards"></span><span class="s64" data-svg="mark-shards"></span><span class="s256" data-svg="mark-shards"></span></div></div>
+</section>
+
+<section>
+  <div><h2>Lockup</h2><p class="note">Mark and wordmark, for the video and social profiles.</p></div>
+  <div class="dark"><span class="lockup" data-svg="lockup-outline"></span></div>
+  <div class="light"><span class="lockup" data-svg="lockup-outline"></span></div>
+</section>
+
+<script type="module">
+  const cache = {};
+  for (const el of document.querySelectorAll("[data-svg]")) {
+    const name = el.dataset.svg;
+    cache[name] ??= fetch(`./${name}.svg`).then((r) => r.text());
+    el.innerHTML = await cache[name];
+  }
+  const draw = () => {
+    for (const p of document.querySelectorAll(".draw .mark-lines polygon")) {
+      p.animate([{ strokeDasharray: 400, strokeDashoffset: 400 }, { strokeDasharray: 400, strokeDashoffset: 0 }], { duration: 1400, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" });
+    }
+  };
+  draw();
+  document.getElementById("replay").addEventListener("click", draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Labs</title>
+<meta name="description" content="Kestrel Labs: one UK developer learning to build properly with Claude Code, in public. This site is project one.">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./main.js"></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Kestrel Labs, home">
+    <svg class="brand-mark" viewBox="-2 0 104 92" aria-hidden="true">
+      <g class="mark-lines" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+        <polygon points="50,6 54.5,11.5 50,17 45.5,11.5"/>
+        <polygon points="50,14 43.5,24 45.5,54 50,60 54.5,54 56.5,24"/>
+        <polygon points="43.5,24 21,26 1,42 24,41 44.8,44"/>
+        <polygon points="56.5,24 79,26 99,42 76,41 55.2,44"/>
+        <polygon points="45.5,54 50,60 54.5,54 58,79 58.6,84.5 50,89 41.4,84.5 42,79"/>
+      </g>
+      <polygon class="mark-band" points="42,79 50,82 58,79 58.6,84.5 50,89 41.4,84.5"/>
+    </svg>
+    <span class="brand-word">Kestrel Labs</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="https://github.com/Kestrel-Labs-UK/kestrel-labs-site">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="stage">
+    <div class="sky" aria-hidden="true">
+      <canvas id="kestrel"></canvas>
+      <svg class="callout-lines"></svg>
+      <svg class="bird-fallback" viewBox="-2 0 104 92">
+        <g fill="none" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round">
+          <polygon points="50,6 54.5,11.5 50,17 45.5,11.5"/>
+          <polygon points="50,14 43.5,24 45.5,54 50,60 54.5,54 56.5,24"/>
+          <polygon points="43.5,24 21,26 1,42 24,41 44.8,44"/>
+          <polygon points="56.5,24 79,26 99,42 76,41 55.2,44"/>
+          <polygon points="45.5,54 50,60 54.5,54 58,79 58.6,84.5 50,89 41.4,84.5 42,79"/>
+        </g>
+        <polygon class="mark-band" points="42,79 50,82 58,79 58.6,84.5 50,89 41.4,84.5"/>
+      </svg>
+    </div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-title">Software built with Claude Code, taken apart in&nbsp;public.</h1>
+      <div class="hero-side">
+        <p>Kestrel Labs is one UK developer learning to build properly with Claude Code. This site is project one.</p>
+        <p class="hint"><span class="hint-mouse">Move your pointer through the kestrel.</span><span class="hint-touch">Drag a finger through the kestrel.</span> It holds its place, like the real one in a strong wind.</p>
+      </div>
+    </section>
+
+    <section class="before" aria-labelledby="before-title">
+      <div class="before-inner">
+        <div class="before-copy">
+          <div class="beat beat-1">
+            <h2 id="before-title">It started as one prompt.</h2>
+            <p>One sentence to Claude Code and no follow-ups. This is the site it made, captured exactly as it was.</p>
+          </div>
+          <div class="beat beat-2">
+            <h2>Then every piece was rebuilt.</h2>
+            <p>Same tool, same model. What changed is the method: a written spec, checks the code has to pass, and a person who signs off each stage.</p>
+          </div>
+        </div>
+        <picture class="before-still">
+          <source media="(max-width: 760px)" srcset="./assets/captures/before-phone.webp">
+          <img src="./assets/captures/before-desktop.webp" alt="The one-prompt Kestrel Labs site: a blue sky over a wheat field, a cartoon kestrel, and the headline 'We build software with Claude Code, and teach your team to do it well.'" loading="lazy" width="1280" height="2537">
+        </picture>
+      </div>
+    </section>
+
+    <section class="parts" aria-labelledby="parts-title">
+      <div class="parts-inner">
+        <div class="parts-copy">
+          <h2 id="parts-title">Five tools, one kestrel.</h2>
+          <p>Each piece is a tool with one job. Claude Code wrote the code for all of them.</p>
+        </div>
+        <ul class="callouts">
+          <li class="callout" data-part="head"><strong>Claude Code</strong><span>writes every line</span></li>
+          <li class="callout" data-part="body"><strong>Astro</strong><span>builds the pages</span></li>
+          <li class="callout" data-part="wing"><strong>GSAP and Lenis</strong><span>scroll and motion</span></li>
+          <li class="callout" data-part="tip"><strong>Three.js</strong><span>draws this kestrel</span></li>
+          <li class="callout" data-part="band"><strong>Cloudflare</strong><span>serves the site</span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="next" aria-labelledby="next-title">
+    <h2 id="next-title">See how it was built.</h2>
+    <p>The write-up covers every stage: the plan, what went wrong, and every tool used. The one-prompt site stays online, unchanged, so you can compare the two.</p>
+    <div class="next-links">
+      <a class="button" href="#">Read the project</a>
+      <a class="text-link" href="https://github.com/Kestrel-Labs-UK/kestrel-labs-site">Code on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="https://github.com/Kestrel-Labs-UK">GitHub</a>
+</footer>
+</body>
+</html>

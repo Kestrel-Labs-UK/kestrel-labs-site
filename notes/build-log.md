@@ -210,3 +210,70 @@ What stage 3b builds from this:
 - Known cost: B scored 83 for phone performance unbundled, with 710 ms of blocking time from moving every shard on the processor each frame. Move the shard motion into the vertex shader before running check 3.
 
 All three directions stay in `design/directions/` as reference.
+
+## Stage 3b: Visual identity, proof and freeze (16 December 2026)
+
+### Built
+
+- **The rough version of Home**, `design/proof/`, in the chosen direction: B's dusk sky, fonts and glass kestrel, with A's exploded labels. It proves the two riskiest parts, both in one 3D piece:
+  - **The "before" to finished transformation**, using the real stage 2 captures (`before_screenshot_desktop_2560x1440.png` and the phone one, compressed to WebP in `design/proof/assets/captures/`). On scroll the glass kestrel's shards fly out and assemble into a flat panel showing the one-prompt site; the panel scrolls through it; then it shatters, the pieces still carrying the capture, and re-forms the glass kestrel.
+  - **The 3D piece**: about 440 shards on desktop and 240 on phones. Every shard is one triangle with two shapes, its piece of the kestrel and its piece of the panel, matched so the morph reads as the page breaking and re-forming. Further down the shards fuse into the mark's 13 solid facets, which separate in layers with a callout naming the tool behind five of them. The pointer still blows the glass like wind.
+  - Reduced motion: no canvas; the outline mark, the before capture as a still image, the tools as a row of labels.
+- **`design/tokens.css`**, the only place a colour or font family is written, and **`design/DESIGN.md`**: colours with measured contrast, fonts, type scale, grid and spacing, motion durations and easing, the 3D piece's behaviour, logo use.
+- **Logo**: `design/logo/`, generated from the mark's geometry by `build-logos.mjs`: outline (the site's logo, drawn on load), outline thin-stroke, solid facets, shards, and a lockup with the wordmark. `logo/index.html` shows them all at 16 to 256 px on night and frost.
+- **Frozen reference**: `design/reference/`, 30 screenshots (WebP, quality 90, 2.8 MB): six scroll moments at 2560×1440, 1920×1080 and 390×844, plus four reduced-motion moments at each.
+- `capture/scene-shots.mjs`: screenshots of chosen scroll moments at the three check viewports, with console errors and sideways overflow reported. A full-page screenshot of a page with pinned scenes shows only one moment of each scene.
+- `design/lighthouse.mjs` (`npm run lighthouse`): check 3 on the built proof. Each run starts a fresh browser, so caches are cold like a first visit, and saves the report and Lighthouse's final screenshot to `footage/stage-3b/lighthouse/`.
+
+### Check 3
+
+Lighthouse 13.8.0, default mobile settings, installed Google Chrome, three cold runs on the built proof:
+
+| Run | Performance | Accessibility | First paint | Largest paint | Blocking time |
+|---|---|---|---|---|---|
+| 1 | 100 | 100 | 0.8 s | 1.8 s | 20 ms |
+| 2 | 100 | 100 | 0.8 s | 1.8 s | 20 ms |
+| 3 | 100 | 100 | 0.8 s | 0.8 s | 0 ms |
+
+Run with `npm run proof:build` then `node lighthouse.mjs --url http://127.0.0.1:5182/` (reports labelled `final_`). Layout shift 0 in runs 1 and 2, 0.006 in run 3.
+
+Lighthouse's final screenshot shows the kestrel drawn in its emulated phone, so the 3D ran during the test. Lighthouse lists the worker's script (about 137 KB compressed) with a transfer size of 0, so its page weight figure (310 KiB) is low by that much.
+
+### How it got there
+
+- First measurement, with the 3D on the main thread: 77, 99, 100. The two high runs reused the first run's warm shader cache. A first-time visitor has a cold cache, so the script was changed to start a fresh browser per run. Cold: 79, 80, 77, from about 560 to 650 ms of blocking time and a 3.1 s largest paint.
+- User Timing marks showed one block of setup: creating the WebGL context (115 to 140 ms on this PC) and rendering three.js's blurred reflection map (130 ms). Lighthouse multiplies main-thread time by about 4 to simulate a phone. While it ran, the headline's fade-in froze, so a visitor would have seen it stutter.
+- Replaced three.js's standard material and its reflection map with a small hand-written shader that works out the sky reflection directly. Same look (compared side by side), but no score change: the context creation remained.
+- Tested the context settings (power preference, antialiasing), three fresh browsers each: 112 to 145 ms whatever the setting. It is the browser starting its graphics side.
+- Moved the whole 3D piece into a web worker drawing to an OffscreenCanvas. The page's main thread now only sends scroll and pointer numbers each frame, and gets back where the callout anchors are. Scores went to 100. This also keeps scrolling smooth on slow phones, which is the point of the metric. Browsers without OffscreenCanvas run the same code on the main thread (`?main-thread` tests it; checked at phone size).
+- Stage 3a's note to move the shard motion into the vertex shader was done first: per frame the processor only updates a few numbers, plus the spring offsets of shards the pointer has touched.
+
+### Other checks
+
+- `capture/scene-shots.mjs` on the build at all three viewports, six scroll moments and four reduced-motion moments: no console errors or warnings, no sideways overflow.
+- The pointer wind, by hand in the browser pane: shards blow open along the pointer's path and spring back.
+- The main-thread fallback (`?main-thread`) at phone size: same scenes.
+
+### Footage
+
+`footage/stage-3b/`: `home-rough_scroll_desktop_2560x1440.mp4` (13.4 s, 806 frames) and `home-rough_scroll_phone_1080x1920.mp4` (14.0 s, 841 frames), full-page screenshots at the three viewports, and the Lighthouse reports. Run from `capture/`: `node capture.mjs http://127.0.0.1:5182/ 3b --name home-rough`, 4 min 24 s. Frames from the middle show every scene in order, so the worker follows the capture script's paused clock (the page sends it the frame time).
+
+### Tools added
+
+| Tool | Gap it fills |
+|---|---|
+| Vite 8.4.4 (dev, in `design/`) | Bundles and minifies the proof, with Three.js in its own chunk, so check 3 measures what a real build ships. Astro builds with Vite in stage 4a, so the numbers carry over. |
+| Google Chrome (already installed) for Lighthouse | Stage 3a ran Lighthouse in Playwright's headless shell. The real browser uses the graphics card, so the 3D runs as it would for a visitor. |
+| Pillow (already installed, not part of the project) | Sampling the sky's colour behind text in screenshots, to measure contrast Lighthouse cannot. |
+
+The frontend-design and GSAP skill plugins did not load in this session (it started in the parent folder), so their skill files were read directly, as in stage 3a.
+
+### Problems and fixes
+
+- Body text at the bottom of the screen sat on the lightest part of the sky: 3.1 to 3.4:1 contrast, under the 4.5 needed. Lighthouse scored accessibility 100 anyway, because it cannot measure text over a gradient. The horizon is now a mix of dusk and haze and the ember glow is weaker: lowest measured point 4.7:1.
+- Text scrolling up passed under the see-through navigation. A soft band of night now sits behind the navigation.
+- In reduced motion the sky gradient stretched over the whole page, so later text sat on pale haze; it is now fixed to the window.
+- The pointer hint ("Move your pointer through the kestrel") showed in reduced motion and would show without WebGL, where there is no bird to move. Hidden in both.
+- three.js warned on every load where the browser cannot compile shaders in parallel; parallel compiling is now used only where supported.
+- Vite resolved its `root` against the folder it was started from; it is now an absolute path, so it runs from any folder.
+- A clean-up of old Lighthouse reports was blocked by Claude Code's safety check for deletions it cannot resolve. The early runs stay in `footage/stage-3b/lighthouse/`, labelled `proof_`, `timing_`, `custom-shader_` and `worker_`.

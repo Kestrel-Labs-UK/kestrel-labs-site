@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 104 92" role="img" aria-label="Kestrel Labs">
+<g class="mark-lines" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round">
+  <polygon points="50,6 54.5,11.5 50,17 45.5,11.5"/>
+  <polygon points="50,14 43.5,24 45.5,54 50,60 54.5,54 56.5,24"/>
+  <polygon points="43.5,24 21,26 1,42 24,41 44.8,44"/>
+  <polygon points="56.5,24 79,26 99,42 76,41 55.2,44"/>
+  <polygon points="45.5,54 50,60 54.5,54 58,79 58.6,84.5 50,89 41.4,84.5 42,79"/>
+</g>
+<polygon class="mark-band" fill="var(--color-ember)" points="42,79 50,82 58,79 58.6,84.5 50,89 41.4,84.5"/>
+</svg>
