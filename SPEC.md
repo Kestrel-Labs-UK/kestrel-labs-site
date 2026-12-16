@@ -109,7 +109,7 @@ These define "done" for stages 4a, 4b and 5. In stage 4a, create one command, `n
    The test saves a full-page screenshot as evidence.
 5. **Owner sign-off.** The owner approves by eye, comparing against the frozen reference from stage 3b.
 
-Viewports for screenshots and for checks 1 and 4: desktop 1920×1080 and phone 390×844.
+Viewports for screenshots and for checks 1 and 4: desktop 2560×1440 and phone 390×844.
 
 ## Capture
 
@@ -117,8 +117,8 @@ Footage is gathered at every stage; how it is cut is decided in stage 6.
 
 - Store everything under `footage/stage-N/`. Keep `footage/` out of git; it is the raw archive.
 - Any capture the site itself displays is copied, compressed for the web, into `src/assets/captures/` and committed. The site never reads from `footage/`.
-- **Screen recordings** (OBS, by the owner): the Claude Code window during the key moments of each stage, at 1920×1080.
-- **Scroll-through recordings** (automatic): a top-to-bottom scroll of the site at 1920×1080, and at 360×640 with device scale factor 3, which outputs 1080×1920 for vertical video.
+- **Screen recordings** (OBS, by the owner): the Claude Code window during the key moments of each stage, at 2560×1440.
+- **Scroll-through recordings** (automatic): a top-to-bottom scroll of the site at 2560×1440, and at 360×640 with device scale factor 3, which outputs 1080×1920 for vertical video.
 - **Screenshots** (automatic): full-page, at both check viewports.
 
 ## Stages
@@ -126,7 +126,7 @@ Footage is gathered at every stage; how it is cut is decided in stage 6.
 ### Stage 1: Recording setup
 
 - Create the repo folder, `git init`, add this file, `notes/build-log.md` and a `.gitignore`.
-- Help the owner install OBS, create a scene that captures the Claude Code window at 1920×1080, and test the microphone.
+- Help the owner install OBS, create a scene that captures the Claude Code window at 2560×1440, and test the microphone.
 - Write the capture script: given a URL or local address and a stage number, it produces the scroll-through recordings and screenshots described in "Capture".
 - **Done when:** the owner has a ten-second OBS test clip with clear audio, and the capture script has produced both recordings and both screenshots from any public web page.
 - **Checkpoint:** show the files. Ask the owner before creating the public GitHub repo and pushing.
