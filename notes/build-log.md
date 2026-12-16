@@ -464,3 +464,10 @@ Plus full-page screenshots of each page at 2560×1440, 1920×1080 and 390×844. 
 - Check 6: the whole site, locally (`npm run build` then `npm run preview`).
 - Edit the write-up (`src/writeups/this-website.md`). It is in your voice; change anything that does not sound like you.
 - Confirm "Luke" as the first name on About (the spec says to ask at this stage), and the About copy, especially "Claude writes, I judge".
+
+### Checkpoint
+
+The owner approved the whole site as version 1 on 16 December 2026, reviewed in the Claude app's browser pane. That pane showed the real build: the site-preview entry runs `astro preview`, which serves `dist/` from `astro build`. Verdict: "what I saw in the browser for version 1 looks fine. There's nothing that wouldn't pass it." Future work is building on it and improving it, not fixing it.
+
+- First name: "Luke", as shown on About, which the owner reviewed.
+- Write-up: kept as drafted for now. Its line "then edited by me" was removed, because no edit has happened yet. Add it back if the owner edits the write-up.
