@@ -377,3 +377,16 @@ Open items raised at the checkpoint (run with `npm run build` then `npm run prev
 - The logo: keep the outline, or switch to one of `design/logo/compare.html`'s candidates. Decide before the Home recordings.
 - Try the touch hint on a real phone.
 - The Home recordings (`capture.mjs`, into `footage/stage-4a/`) are made only after approval.
+
+### Footage
+
+Recorded after approval, from the approved build (commit 5c67838), served by `astro preview`. Run from `capture/`: `node capture.mjs http://127.0.0.1:4322/ 4a --name home`, 4 min 8 s. In `footage/stage-4a/`:
+
+- `home_scroll_desktop_2560x1440.mp4`: 13.8 s, 828 frames, H.264, 60 fps, 15.8 MB.
+- `home_scroll_phone_1080x1920.mp4`: 15.8 s, 949 frames, H.264, 60 fps, 8.3 MB.
+- Full-page screenshots at 2560×1440, 1920×1080 and 390×844.
+- `compare/`: the reference comparison shots and side-by-side sheets from before approval.
+
+Frames pulled from across both recordings show every scene in order: the glass kestrel, the before panel, the re-formed bird, the five tools, and the closing band. These are the Home recordings the Projects window uses in stage 4b.
+
+The owner's decision on content: Home's copy is a working draft and will be rewritten later, and it does not matter that these recordings show today's wording. A copy change alone is no reason to record Home again.
