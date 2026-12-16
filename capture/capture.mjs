@@ -11,9 +11,9 @@
 //   --fps            Frame rate of the recordings. Default 60.
 //
 // Produces, for one page:
-//   <name>_scroll_desktop_1920x1080.mp4   top-to-bottom scroll, 1920x1080 viewport
+//   <name>_scroll_desktop_2560x1440.mp4   top-to-bottom scroll, 2560x1440 viewport
 //   <name>_scroll_phone_1080x1920.mp4     top-to-bottom scroll, 360x640 at scale 3
-//   <name>_screenshot_desktop_1920x1080.png   full page
+//   <name>_screenshot_desktop_2560x1440.png   full page
 //   <name>_screenshot_phone_390x844.png       full page
 //
 // How the recordings are made: the page's clock (timers, requestAnimationFrame,
@@ -36,11 +36,11 @@ const STAGES = ["1", "2", "3a", "3b", "4a", "4b", "5", "6"];
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const RECORDINGS = [
-  { label: "scroll_desktop_1920x1080", viewport: { width: 1920, height: 1080 }, scale: 1, mobile: false },
+  { label: "scroll_desktop_2560x1440", viewport: { width: 2560, height: 1440 }, scale: 1, mobile: false },
   { label: "scroll_phone_1080x1920", viewport: { width: 360, height: 640 }, scale: 3, mobile: true },
 ];
 const SCREENSHOTS = [
-  { label: "screenshot_desktop_1920x1080", viewport: { width: 1920, height: 1080 }, scale: 1, mobile: false },
+  { label: "screenshot_desktop_2560x1440", viewport: { width: 2560, height: 1440 }, scale: 1, mobile: false },
   { label: "screenshot_phone_390x844", viewport: { width: 390, height: 844 }, scale: 3, mobile: true },
 ];
 

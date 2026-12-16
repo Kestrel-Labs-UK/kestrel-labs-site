@@ -14,8 +14,8 @@ One entry per stage checkpoint: what was built, tools added and why, problems hi
   ```
 
   A folder is served by a built-in plain static file server, so the stage 2 site and the design directions can be captured without a separate server. Output goes to `footage/stage-<stage>/`:
-  - `<name>_scroll_desktop_1920x1080.mp4` and `<name>_scroll_phone_1080x1920.mp4` (360×640 at device scale 3), H.264 at 60 fps;
-  - `<name>_screenshot_desktop_1920x1080.png` and `<name>_screenshot_phone_390x844.png`, full page.
+  - `<name>_scroll_desktop_2560x1440.mp4` and `<name>_scroll_phone_1080x1920.mp4` (360×640 at device scale 3), H.264 at 60 fps;
+  - `<name>_screenshot_desktop_2560x1440.png` and `<name>_screenshot_phone_390x844.png`, full page.
 
 ### How the recordings work
 
@@ -42,7 +42,7 @@ Hardware it was tuned for: Ryzen 7 9800X3D, RTX 5070 Ti, Dell 2560×1440 main sc
 | Scene | "Claude Code": window capture of the Claude app, scaled to fill the frame | Spec: a scene capturing the Claude Code window. |
 | Hotkeys | Ctrl+Shift+F9 start, Ctrl+Shift+F10 stop | Recording can start without switching to OBS. |
 
-Spec difference: the spec says OBS records at 1920×1080. It records at 2560×1440 so the first generation is as sharp as possible; 1920×1080 and vertical versions are made from it in the edit. The spec was not changed; it is locked and changes need the owner's permission.
+Resolution: OBS was set to 2560×1440 while the spec said 1920×1080. At the checkpoint the owner changed the spec so OBS, the desktop scroll-throughs, the desktop screenshots and the check viewport are all 2560×1440. 1920×1080 and vertical versions are made from these in the edit.
 
 ### Mic
 
@@ -57,7 +57,7 @@ Stage 1 test clip: `footage/stage-1/obs-test_2026-12-16.mp4`, 13.5 s, 2560×1440
 
 ### Tests
 
-- `https://example.com`: both screenshots, a 2.5 s desktop recording at 1920×1080 and a 4.1 s phone recording at 1080×1920, both H.264 at 60 fps. About 30 s to run.
+- `https://example.com`: both screenshots, a 2.5 s desktop recording at 1920×1080 (re-run at 2560×1440 after the spec change: 2.5 s, 36 s to run, screenshot 2560×1440) and a 4.1 s phone recording at 1080×1920, both H.264 at 60 fps. About 30 s to run.
 - `https://gsap.com`, a long page driven by scroll animation: a 17.5 s desktop recording (1,052 frames, 4.7 MB) and a 22.6 s phone recording (1,356 frames, 5.4 MB). Frames pulled from the middle show the scroll animations caught mid-motion and sharp text. About 3.5 minutes to run.
 
 ### Tools added
