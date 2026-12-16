@@ -1,12 +1,17 @@
 // Capture script for Kestrel Labs (see SPEC.md, "Capture").
 //
 // Usage:
-//   node capture.mjs <url-or-folder> <stage> [--name label] [--speed 0.6] [--fps 60]
+//   node capture.mjs <url-or-folder> <stage> [--name label] [--path sub/page/] [--speed 0.6] [--fps 60]
 //
 //   <url-or-folder>  A web address (https://..., http://localhost:4321) or a local
 //                    folder, which is served by a plain static file server.
 //   <stage>          1, 2, 3a, 3b, 4a, 4b, 5 or 6. Files go to footage/stage-<stage>/.
 //   --name           Label at the start of each file name. Default: the host name.
+//   --path           With a folder: the page to capture inside it, e.g. directions/a/.
+//                    (Leave off the leading "/": Git Bash on Windows rewrites
+//                    arguments that start with "/" into Windows paths.)
+//                    The whole folder is still served, so pages can load files from
+//                    elsewhere in it. Default: the folder's own index.html.
 //   --speed          Scroll speed in screen heights per second. Default 0.6.
 //   --fps            Frame rate of the recordings. Default 60.
 //
@@ -14,6 +19,7 @@
 //   <name>_scroll_desktop_2560x1440.mp4   top-to-bottom scroll, 2560x1440 viewport
 //   <name>_scroll_phone_1080x1920.mp4     top-to-bottom scroll, 360x640 at scale 3
 //   <name>_screenshot_desktop_2560x1440.png   full page
+//   <name>_screenshot_desktop_1920x1080.png   full page
 //   <name>_screenshot_phone_390x844.png       full page
 //
 // How the recordings are made: the page's clock (timers, requestAnimationFrame,
@@ -41,6 +47,7 @@ const RECORDINGS = [
 ];
 const SCREENSHOTS = [
   { label: "screenshot_desktop_2560x1440", viewport: { width: 2560, height: 1440 }, scale: 1, mobile: false },
+  { label: "screenshot_desktop_1920x1080", viewport: { width: 1920, height: 1080 }, scale: 1, mobile: false },
   { label: "screenshot_phone_390x844", viewport: { width: 390, height: 844 }, scale: 3, mobile: true },
 ];
 
@@ -50,12 +57,13 @@ const EASE_S = 0.8; // time spent speeding up at the start and slowing down at t
 
 function parseArgs(argv) {
   const positional = [];
-  const opts = { speed: 0.6, fps: 60, name: null };
+  const opts = { speed: 0.6, fps: 60, name: null, path: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--name") opts.name = argv[++i];
     else if (a === "--speed") opts.speed = Number(argv[++i]);
     else if (a === "--fps") opts.fps = Number(argv[++i]);
+    else if (a === "--path") opts.path = argv[++i];
     else if (a.startsWith("--")) fail(`Unknown option ${a}`);
     else positional.push(a);
   }
@@ -65,12 +73,13 @@ function parseArgs(argv) {
   if (!(opts.speed > 0)) fail("--speed must be a positive number.");
   if (!(opts.fps >= 1 && opts.fps <= 120)) fail("--fps must be between 1 and 120.");
   if (opts.name && !/^[\w.-]+$/.test(opts.name)) fail("--name may use letters, digits, '.', '-' and '_' only.");
+  if (opts.path && !/^\/?[\w.-][\w./-]*$/.test(opts.path)) fail("--path is a page inside the folder, like directions/a/, using letters, digits, '.', '-', '_' and '/' only.");
   return { target, stage, ...opts };
 }
 
 function fail(msg) {
   console.error(`capture: ${msg}`);
-  console.error("Usage: node capture.mjs <url-or-folder> <stage> [--name label] [--speed 0.6] [--fps 60]");
+  console.error("Usage: node capture.mjs <url-or-folder> <stage> [--name label] [--path sub/page/] [--speed 0.6] [--fps 60]");
   process.exit(1);
 }
 
@@ -198,8 +207,10 @@ async function record(browser, url, spec, opts, outFile) {
     const frames = Math.round(totalSeconds * opts.fps);
     const frameMs = 1000 / opts.fps;
 
+    // Pause a little ahead of the page's current time: the page clock keeps
+    // running while this request travels, and pausing in the past is an error.
     const startMs = await page.evaluate(() => Date.now());
-    await page.clock.pauseAt(startMs + 1);
+    await page.clock.pauseAt(startMs + 500);
 
     const enc = startEncoder(outFile, opts.fps);
     let advancedMs = 0;
@@ -243,7 +254,9 @@ async function main() {
   if (existsSync(args.target) && (await stat(args.target)).isDirectory()) {
     ({ server, url } = await serveFolder(path.resolve(args.target)));
     console.log(`Serving ${path.resolve(args.target)} at ${url}`);
+    if (args.path) url = new URL(args.path.replace(/^\//, ""), url).href;
   } else {
+    if (args.path) fail("--path only works with a folder.");
     try { new URL(url); } catch { fail(`"${args.target}" is not a URL or an existing folder.`); }
   }
 

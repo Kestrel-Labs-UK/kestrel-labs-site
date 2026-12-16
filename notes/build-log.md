@@ -130,3 +130,66 @@ The owner asked that the site work on 1920×1080, what most visitors have, not o
 Recordings stay at 2560×1440 and 1080×1920.
 
 To do at the start of stage 3a: the capture script takes screenshots at 2560×1440 and 390×844 only. Add a 1920×1080 screenshot before capturing the directions.
+
+## Stage 3a: Visual identity, three directions (16 December 2026)
+
+### Built
+
+- `design/references.md`: what the owner's five picks do, read in the browser at 1920×1080 with numbers from their computed styles (fonts, sizes, tracking, spacing, scene lengths, transition timing), and seven rules for the directions. Main lessons: one typeface does nearly all the work; scenes last 2 to 3 screens of scrolling; interface motion is 0.25 to 0.5 s with a hard ease-out; full-width grids, not a centred column; the 3D is the one loud thing; no loading screen (Lusion makes visitors wait about 8 s, the opposite of what the owner wants); text stays in HTML (Igloo draws its text in WebGL, which would fail check 4).
+- The kestrel mark, `design/directions/shared/mark.js`: a kestrel seen from above, 13 flat facets (head, body halves, three facets per wing, tail, tail band). First version read as a swallow; widened the wing base and lengthened the tail so it reads as a falcon.
+- Three directions in `design/directions/`, each a working top section of Home (navigation, a full-screen hero, one scroll scene, a closing band) with its own colours, two fonts, motion style and logo treatment, and each a different candidate for the one 3D piece. Details in `design/directions/README.md`.
+  - **A, exploded view** (Apple, Raycast). Light porcelain, blue-black ink, one kestrel yellow. Instrument Sans and DM Mono. A solid 3D kestrel in 13 bevelled pieces banks with the pointer; scrolling turns it and separates it in layers, with a callout naming the tool behind each piece.
+  - **B, hover** (Lusion, Igloo). Dusk sky, frost, one warm ember. Unbounded and Geist Mono. A kestrel of about 400 glass shards on springs: the pointer pushes them and its speed blows them like wind, then they settle, so the bird "holds its place in moving air". Scrolling scatters the shards around the camera and gathers them again.
+  - **C, field marks** (basement). Cobalt, white, black. Bricolage Grotesque and Instrument Serif. A shader draws wind as a dithered print; a flat black kestrel follows the pointer, wings beating while its head stays still, and drops when clicked. Scrolling opens the art window to full screen, turns the print over and drops the bird into a credits grid.
+- Each direction has a reduced-motion version with no canvas and a static mark.
+- `design/serve.mjs` serves `design/` at `http://localhost:5180/directions/`. No build step: each page loads GSAP, Lenis and Three.js from `design/node_modules/` through an import map. The repo root stays free for Astro in stage 4a.
+- Capture script: added the 1920×1080 screenshot (the to-do from the spec change) and `--path`, to capture one page inside a served folder.
+
+### Tools added
+
+| Tool | Gap it fills |
+|---|---|
+| frontend-design plugin (project scope) | Design quality. Its guidance changed the plan: my first palettes were cream with a clay accent and near-black with one bright accent, both of which it lists as the commonest generated looks. |
+| Context7 plugin (project scope) | Current library documentation for later stages. |
+| Playwright MCP server (project scope, `.mcp.json`) | Lets Claude drive a browser in later sessions. |
+| GSAP skills plugin, from GreenSock's own marketplace `greensock/gsap-skills` (project scope) | Correct ScrollTrigger and performance patterns. Followed here: register the plugin once, put ScrollTrigger on top-level tweens only, `quickTo`-style pointer following, transforms and opacity only. |
+| GSAP 3.15.1, Lenis 1.3.31, Three.js 0.187.0 (npm, in `design/`) | Scroll motion, smooth scrolling, the 3D and shader pieces. |
+| Fontsource packages: Instrument Sans, Instrument Serif, Unbounded, Geist Mono, Bricolage Grotesque, DM Mono | Self-hosted fonts, free licences, no requests to Google. |
+| Lighthouse 13.8.0 (npm, dev, in `design/`) | Performance and accessibility scores (check 3 from stage 3b). |
+
+Install commands used, each checked against current documentation first: `claude plugin install frontend-design@claude-plugins-official --scope project`, the same for `context7`, `claude mcp add playwright --scope project -- npx @playwright/mcp@latest`, `claude plugin marketplace add greensock/gsap-skills --scope project` then `claude plugin install gsap-skills@gsap-skills --scope project`. Plugins load from the next session; this session read their skill files directly.
+
+### Checks run
+
+- Every direction at 2560×1440, 1920×1080 and 390×844, at the top and mid-scroll: no page errors, no sideways overflow at any of them. Reduced-motion versions checked at 1920×1080.
+- Pointer interaction checked by hand in the browser pane: B's shards open around the pointer and spring back.
+- Lighthouse, default mobile settings, against the local server. Information only: check 3 is a stage 3b gate, and these pages are unbundled and unminified (2.6 MB each, mostly Three.js).
+
+  | Direction | Performance | Accessibility | First paint | Blocking time |
+  |---|---|---|---|---|
+  | A | 78 | 100 | 1.1 s | 980 ms |
+  | B | 83 | 100 | 1.1 s | 710 ms |
+  | C | 100 | 100 | 1.1 s | 30 ms |
+
+  A and B lose points to main-thread work (A builds its lighting environment, B moves every shard on the processor each frame). C is one shader.
+
+### Footage
+
+`footage/stage-3a/`, for each of `direction-a-exploded`, `direction-b-hover`, `direction-c-field`: scroll recordings at 2560×1440 (7.0 to 7.9 s) and 1080×1920 (7.6 to 8.0 s), 60 fps, and full-page screenshots at 2560×1440, 1920×1080 and 390×844. Run from `capture/`: `node capture.mjs ../design 3a --path directions/<name>/ --name direction-<name>`, about 100 to 160 s each.
+
+### Problems and fixes
+
+- First exploded view (A) scattered the pieces in every direction and the bird stopped reading as a bird. Changed to layers along one axis, seen from a three-quarter angle, like an exploded product drawing.
+- B's shards looked flat and matte, then too dark once made metallic (they reflected the night sky). Settled on a slight random tilt per shard so facets catch the light, with low metalness.
+- B's small hero text was pale on a pale sky; darkened the bottom of the sky and made the text full brightness. The pointer hint now says "drag a finger" on touch screens.
+- C's headline broke inside a word on phones ("pro / mpt") because the entrance animation wrapped every letter separately. Letters are now wrapped per word.
+- C's reduced-motion version let the art panel cover the headline; it now has a fixed size.
+- A's callouts crossed and overlapped on phones; on narrow screens they become a two-column list under the bird, ordered by where their piece is.
+- A's closing section had no background, so the exploded bird showed through it in the recording.
+- Capture script, `--path`: Git Bash rewrote `/directions/...` into a Windows path. `--path` now takes the page without the leading slash.
+- Capture script, a timing race from stage 1: it asked the page clock to pause 1 ms ahead of the time it had just read, and if the request took longer the clock was already past it ("Cannot fast-forward to the past"). It failed once on direction C. It now pauses 500 ms ahead.
+- Lighthouse could not start Playwright's full Chromium from the Claude app's shell (`spawn UNKNOWN`, also from plain Node). It runs with Playwright's headless shell instead: set `CHROME_PATH` to `%LOCALAPPDATA%/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-win64/chrome-headless-shell.exe`.
+
+### Checkpoint
+
+Waiting for the owner to pick a direction, or parts of two.

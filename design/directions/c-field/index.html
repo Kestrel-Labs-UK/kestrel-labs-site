@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Labs: direction C, field marks</title>
+<link rel="stylesheet" href="/node_modules/@fontsource-variable/bricolage-grotesque/wdth.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/instrument-serif/400.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/instrument-serif/400-italic.css">
+<link rel="stylesheet" href="/node_modules/lenis/dist/lenis.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "gsap": "/node_modules/gsap/index.js",
+  "gsap/ScrollTrigger": "/node_modules/gsap/ScrollTrigger.js",
+  "lenis": "/node_modules/lenis/dist/lenis.mjs",
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Kestrel Labs, home">
+    <svg class="brand-mark" viewBox="0 0 100 92" aria-hidden="true">
+      <g class="wing-l"><polygon points="43.5,24 21,26 1,42 24,41 44.8,44"/></g>
+      <g class="wing-r"><polygon points="56.5,24 79,26 99,42 76,41 55.2,44"/></g>
+      <polygon points="50,6 54.5,11.5 50,17 45.5,11.5"/>
+      <polygon points="50,14 43.5,24 45.5,54 42,79 41.4,84.5 50,89 58.6,84.5 58,79 54.5,54 56.5,24"/>
+    </svg>
+    <span class="brand-word">Kestrel Labs</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="https://github.com/Kestrel-Labs-UK/kestrel-labs-site">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="stage">
+    <div class="art" aria-hidden="true">
+      <canvas id="wind"></canvas>
+      <div class="art-fallback"></div>
+      <div class="kestrel">
+        <svg viewBox="0 0 100 92">
+          <g class="wing-l"><polygon points="43.5,24 21,26 1,42 24,41 44.8,44"/></g>
+          <g class="wing-r"><polygon points="56.5,24 79,26 99,42 76,41 55.2,44"/></g>
+          <polygon points="50,6 54.5,11.5 50,17 45.5,11.5"/>
+          <polygon points="50,14 43.5,24 45.5,54 42,79 41.4,84.5 50,89 58.6,84.5 58,79 54.5,54 56.5,24"/>
+        </svg>
+      </div>
+    </div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="art-slot"></div>
+      <h1 id="hero-title" class="hero-title">From one prompt to&nbsp;this.</h1>
+      <div class="hero-row">
+        <p class="hero-copy">Kestrel Labs is one UK developer learning to build properly with Claude Code, in public. This website is project one. The one-prompt version it replaced stays online, so you can compare them.</p>
+        <div class="hero-links">
+          <a class="button" href="#">See the project</a>
+          <a class="button button-ghost" href="https://github.com/Kestrel-Labs-UK/kestrel-labs-site">Code on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stoop" aria-labelledby="stoop-title">
+      <div class="stoop-inner">
+        <h2 id="stoop-title"><span>A kestrel hovers,</span> <span>then drops.</span></h2>
+        <p>Tap or click the bird to watch it drop. Below: every tool this site is made with, and the job each one does.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">Made with</h2>
+    <ul class="credit-grid">
+      <li><a href="#"><strong>Claude Code</strong><em>wrote the code</em></a></li>
+      <li><a href="#"><strong>Astro</strong><em>builds the pages</em></a></li>
+      <li><a href="#"><strong>GSAP</strong><em>scroll motion</em></a></li>
+      <li><a href="#"><strong>Lenis</strong><em>smooth scrolling</em></a></li>
+      <li><a href="#"><strong>Three.js</strong><em>draws the wind</em></a></li>
+      <li><a href="#"><strong>Playwright</strong><em>checks every page</em></a></li>
+      <li><a href="#"><strong>Cloudflare</strong><em>serves the site</em></a></li>
+      <li><a href="#"><strong>OBS Studio</strong><em>records the build</em></a></li>
+    </ul>
+  </section>
+</main>
+
+<p class="direction-tag">Direction C: field marks</p>
+</body>
+</html>

@@ -1,5 +1,20 @@
 {
   "permissions": {
-    "deny": ["Edit(./SPEC.md)"]
+    "deny": [
+      "Edit(./SPEC.md)"
+    ]
+  },
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "gsap-skills@gsap-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "gsap-skills": {
+      "source": {
+        "source": "github",
+        "repo": "greensock/gsap-skills"
+      }
+    }
   }
 }
