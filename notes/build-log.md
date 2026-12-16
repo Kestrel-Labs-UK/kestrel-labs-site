@@ -118,3 +118,15 @@ None.
 The owner signed off the "before" site on 16 December 2026. Verdict: better than expected for one prompt, still clearly the "before". The fake contact domain does not matter; it is part of the one-prompt result.
 
 Note for stage 6: the raw scroll-throughs are source footage, not video. A plain scroll is not engaging, so in the short it gets a small share of the running time and heavy editing.
+
+## Spec change: screen sizes (16 December 2026)
+
+The owner asked that the site work on 1920×1080, what most visitors have, not only on the owner's 2560×1440, and at every size below that. Ultrawide is not a target. With the owner's yes, SPEC.md now has:
+
+- a screen-sizes rule in "Look and motion": fill the screen at 1920×1080 and 2560×1440, work at every width from 360 up, stop growing above 2560;
+- 1920×1080 as a third check viewport, so stage 3a directions, the stage 3b frozen reference and stage 4a comparisons use all three sizes;
+- a new check 5, screen sizes: each page at ten widths from 360 to 2560 must not be wider than the window. Owner sign-off moves to check 6, and `npm run check` runs checks 1 to 5.
+
+Recordings stay at 2560×1440 and 1080×1920.
+
+To do at the start of stage 3a: the capture script takes screenshots at 2560×1440 and 390×844 only. Add a 1920×1080 screenshot before capturing the directions.

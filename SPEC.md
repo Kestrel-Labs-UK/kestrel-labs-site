@@ -52,6 +52,7 @@ Three pages: Home, About, Projects.
 - The logo is a wordmark plus a simple geometric kestrel mark, written as SVG code and animated on the site.
 - At most three React Bits components, each restyled to the identity and credited.
 - No AI-generated video on scroll in version 1.
+- Screen sizes: designed to fill the screen at both 1920×1080, what most visitors have, and 2560×1440, and to work at every width from 360 up. Above 2560 the content stops growing and backgrounds extend to the edges; ultrawide screens are not a target, but nothing breaks on them.
 - The owner's reference sites are references, not templates. Read them in the browser to note fonts, spacing and animation timing. Never reuse their images, text or code.
 
 ## Stack and starting kit
@@ -96,20 +97,21 @@ Keeping stage 2 clean: no Claude Code plugin, skill or MCP server from this kit 
 
 ## Checks
 
-These define "done" for stages 4a, 4b and 5. In stage 4a, create one command, `npm run check`, that runs checks 1 to 4 and exits non-zero on any failure. The checks cover every page that exists at that stage.
+These define "done" for stages 4a, 4b and 5. In stage 4a, create one command, `npm run check`, that runs checks 1 to 5 and exits non-zero on any failure. The checks cover every page that exists at that stage.
 
 1. **Clean build.** `astro build` exits 0, and loading each page produces no errors in the browser console.
 2. **Design tokens.** Every colour and font on the site comes from the tokens defined by `design/DESIGN.md`. The check scans the site's own source under `src/` and fails on any colour or font-family value hard-coded outside the tokens file. It does not scan `before/`, `design/directions/`, `node_modules/` or build output. Logo SVGs take their colours from the tokens or `currentColor`. Shader colours are passed in from the tokens, not written into shader code.
 3. **Scores.** Lighthouse with its default mobile settings, on each page: performance at least 80, accessibility at least 90. Lighthouse uses its own emulated phone; the viewports below do not apply to it.
-4. **Reduced motion.** A Playwright test with reduced motion emulated, run at both viewports. For each page, after loading and scrolling from top to bottom:
+4. **Reduced motion.** A Playwright test with reduced motion emulated, run at all three viewports. For each page, after loading and scrolling from top to bottom:
    - every heading, paragraph and link inside the main content and the footer has non-zero size and full opacity;
    - navigation: at desktop the navigation links are visible; at phone either the links or a menu button is visible, and after opening the menu the links are visible;
    - on pages that contain the 3D piece, the canvas is absent or hidden and its static fallback is visible. Pages without the 3D piece need no fallback.
 
    The test saves a full-page screenshot as evidence.
-5. **Owner sign-off.** The owner approves by eye, comparing against the frozen reference from stage 3b.
+5. **Screen sizes.** A Playwright test loads each page at widths 360, 390, 768, 1024, 1280, 1366, 1440, 1536, 1920 and 2560, at a height of 900, and fails if the page is wider than the window at any of them, so nothing spills off the side.
+6. **Owner sign-off.** The owner approves by eye, comparing against the frozen reference from stage 3b.
 
-Viewports for screenshots and for checks 1 and 4: desktop 2560×1440 and phone 390×844.
+Viewports for screenshots and for checks 1 and 4: desktop 2560×1440, desktop 1920×1080 and phone 390×844.
 
 ## Capture
 
@@ -119,7 +121,7 @@ Footage is gathered at every stage; how it is cut is decided in stage 6.
 - Any capture the site itself displays is copied, compressed for the web, into `src/assets/captures/` and committed. The site never reads from `footage/`.
 - **Screen recordings** (OBS, by the owner): the Claude Code window during the key moments of each stage, at 2560×1440.
 - **Scroll-through recordings** (automatic): a top-to-bottom scroll of the site at 2560×1440, and at 360×640 with device scale factor 3, which outputs 1080×1920 for vertical video.
-- **Screenshots** (automatic): full-page, at both check viewports.
+- **Screenshots** (automatic): full-page, at all three check viewports.
 
 ## Stages
 
@@ -155,15 +157,15 @@ Needs first: three to five reference sites or videos from the owner.
 
 - Install the stage 3a tools.
 - Read the references in the browser and write what you learn to `design/references.md`.
-- Build three different design directions in `design/directions/`. Each is a working top section of the homepage with its own colours, two fonts, motion style and logo treatment, viewable locally at both viewports.
+- Build three different design directions in `design/directions/`. Each is a working top section of the homepage with its own colours, two fonts, motion style and logo treatment, viewable locally at all three viewports.
 - Run the capture script on each direction.
-- **Done when:** all three directions run locally at both viewports.
+- **Done when:** all three directions run locally at all three viewports.
 - **Checkpoint:** the owner picks one direction, or parts of two. Record the choice and the reasons in `notes/build-log.md`.
 
 ### Stage 3b: Visual identity, proof and freeze
 
 - In the chosen direction, build a rough version of the two riskiest parts: the "before" to finished scroll transformation, using the stage 2 captures, and the 3D piece. Run check 3 on it. If performance is below 80, stop, diagnose and bring the owner the options before anything is frozen.
-- Then write `design/DESIGN.md` (colours, fonts, spacing, motion durations and easing) and the tokens file it defines, save the logo SVGs, and save screenshots of the chosen direction at both viewports to `design/reference/`. That folder is the frozen reference for check 5.
+- Then write `design/DESIGN.md` (colours, fonts, spacing, motion durations and easing) and the tokens file it defines, save the logo SVGs, and save screenshots of the chosen direction at all three viewports to `design/reference/`. That folder is the frozen reference for check 6.
 - If the owner dislikes all the logos, stop and report what is missing. A paid tool is an option only with the owner's approval.
 - **Done when:** the rough version meets check 3 and you have shown its scores.
 - **Checkpoint:** the owner approves `design/DESIGN.md`, the logo and the frozen reference.
@@ -173,9 +175,9 @@ Needs first: three to five reference sites or videos from the owner.
 - Scaffold Astro and install the stage 4a tools.
 - Create `npm run check`. Run `/init` once the scaffold and that command exist, then trim. See "CLAUDE.md".
 - Build Home to "The site" and "Look and motion", using only the tokens from stage 3b.
-- Loop on `npm run check` until it passes. Compare your own screenshots with `design/reference/` at both viewports and fix differences in feel.
+- Loop on `npm run check` until it passes. Compare your own screenshots with `design/reference/` at all three viewports and fix differences in feel.
 - **Done when:** `npm run check` passes and you have shown its output.
-- **Checkpoint:** the owner reviews Home locally for check 5. If the owner asks for changes, make them and repeat the checkpoint.
+- **Checkpoint:** the owner reviews Home locally for check 6. If the owner asks for changes, make them and repeat the checkpoint.
 - After the owner approves, run the capture script on Home. These recordings are the ones the Projects window uses, so they must be made after approval, not before.
 
 ### Stage 4b: The real build, About and Projects
@@ -186,7 +188,7 @@ Needs first: three to five reference sites or videos from the owner.
 - Loop on `npm run check` until it passes for all three pages.
 - Run the capture script on the whole site.
 - **Done when:** `npm run check` passes for all three pages and you have shown its output.
-- **Checkpoint:** the owner reviews the whole site locally for check 5 and edits the write-up.
+- **Checkpoint:** the owner reviews the whole site locally for check 6 and edits the write-up.
 
 ### Stage 5: Deploy
 
@@ -229,8 +231,8 @@ use a subagent to review the diff against SPEC.md, check that every requirement 
 
 What is due at each:
 
-- **4a:** the Home page, everything in "Look and motion", and checks 1 to 4 for Home. Not About, Projects, deployment or visitor counting.
-- **4b:** all three pages as described in "The site", and checks 1 to 4 for all of them. Not deployment or visitor counting.
+- **4a:** the Home page, everything in "Look and motion", and checks 1 to 5 for Home. Not About, Projects, deployment or visitor counting.
+- **4b:** all three pages as described in "The site", and checks 1 to 5 for all of them. Not deployment or visitor counting.
 - **5:** everything in stage 5's "Done when", including visitor counting.
 
 ## The owner's jobs
