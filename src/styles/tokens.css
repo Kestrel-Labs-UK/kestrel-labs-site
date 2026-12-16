@@ -1,0 +1,59 @@
+/* Kestrel Labs design tokens. The only place a colour or font family is
+   written down. Everything else, including the Three.js scene, reads these
+   custom properties. Defined and explained in design/DESIGN.md.
+   Stage 4a copies this file unchanged to src/styles/tokens.css. */
+
+:root {
+  /* ---------- colour ---------- */
+  --color-night: #0D1330;      /* top of the sky; page background; text on light bands */
+  --color-dusk: #273670;       /* middle of the sky */
+  --color-haze: #6E80B9;       /* horizon; the closing band */
+  --color-frost: #EEF2FB;      /* text and the glass on dark */
+  --color-frost-dim: #AEB9D9;  /* quiet text, idle links, second facet shade */
+  --color-ember: #FFBE7A;      /* the last of the sun: tail band, one rule, the rim light. Never text. */
+  --color-white: #FFFFFF;      /* hover state of a frost button only */
+
+  /* ---------- type ---------- */
+  --font-display: "Unbounded Variable", system-ui, sans-serif;
+  --font-body: "Geist Mono Variable", ui-monospace, monospace;
+
+  --text-hero: clamp(30px, 3.7vw, 104px);
+  --text-h2: clamp(26px, 2.9vw, 84px);
+  --text-h2-band: clamp(30px, 4vw, 112px);
+  --text-h3: clamp(16px, 0.55vw + 10px, 24px);
+  --text-body: clamp(14px, 0.4vw + 9.5px, 19px);
+  --text-small: clamp(12px, 0.3vw + 8px, 16px);
+  --text-nav: clamp(13px, 0.3vw + 9px, 17px);
+  --text-wordmark: clamp(13px, 0.42vw + 8px, 19px);
+
+  --weight-display: 480;
+  --weight-wordmark: 560;
+  --weight-strong: 600;
+  --leading-display: 1.04;
+  --leading-body: 1.55;
+  --tracking-display: -0.035em;
+  --tracking-wordmark: 0.06em;
+
+  /* ---------- space and layout ---------- */
+  --max: 2560px;                            /* content stops growing here; backgrounds keep going */
+  --margin: clamp(16px, 2.4vw, 64px);       /* page side margin */
+  --gutter: clamp(12px, 1.2vw, 28px);       /* 12-column grid gutter */
+  --nav-h: clamp(56px, 4.6vw, 100px);
+  --space-1: 0.5em;
+  --space-2: 1em;
+  --space-3: 1.6em;
+  --space-4: 2.4em;
+  --space-section: clamp(80px, 14vh, 220px);
+  --radius-pill: 99px;
+  --rule: 1px;
+
+  /* ---------- motion ---------- */
+  --ease-out: cubic-bezier(0.35, 0, 0, 1);  /* every interface transition */
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1); /* the one page-load sequence (GSAP power3.out) */
+  --dur-quick: 0.25s;   /* hover, focus */
+  --dur-base: 0.4s;     /* menus, reveals that answer a click */
+  --dur-entrance: 1s;   /* headline and copy on load */
+  --dur-draw: 1.4s;     /* the logo outline drawing itself */
+  --dur-fade-3d: 1.2s;  /* the canvas fading in once it is ready */
+  --scroll-lag: 0.1;    /* share of the gap the 3D closes each frame when following scroll */
+}

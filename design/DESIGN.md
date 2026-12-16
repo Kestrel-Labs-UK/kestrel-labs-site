@@ -135,7 +135,7 @@ Left for later stages: the favicon file needs literal colours, because a browser
 
 ## What the rough version does not settle
 
-- The logo. The outline stays for now; the owner finds it too thin beside the wordmark. Replacements are on `logo/compare.html` (A solid, B facets, C fine line). Decide before the stage 4a Home recordings.
+- The logo. Settled at the stage 4a checkpoint: the owner keeps the outline. Replacements stay on `logo/compare.html` (A solid, B facets, C fine line) for later.
 
 - Copy is a working draft; the owner edits it at stage 4b.
 - Navigation on phones shows three links in a row; a menu button may replace them if About and Projects need more room.

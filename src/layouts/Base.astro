@@ -1,0 +1,63 @@
+---
+// Every page: head, fixed navigation, the page, the footer.
+import "../styles/global.css";
+import Mark from "../components/Mark.astro";
+
+interface Props {
+  title?: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} · Kestrel Labs` : "Kestrel Labs";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/", label: "Home", className: "nav-home" },
+  { href: "/about/", label: "About" },
+  { href: "/projects/", label: "Projects" },
+  { href: "https://github.com/Kestrel-Labs-UK/kestrel-labs-site", label: "GitHub" },
+];
+const isCurrent = (href: string) => (href.replace(/\/$/, "") || "/") === path;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta name="generator" content={Astro.generator} />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/" aria-label="Kestrel Labs, home">
+      <Mark class="brand-mark" />
+      <span class="brand-word">Kestrel Labs</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        {links.map((l) => (
+          <li class={l.className}>
+            <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </header>
+
+  <slot />
+
+  <footer class="foot">
+    <a href="https://github.com/Kestrel-Labs-UK">GitHub</a>
+  </footer>
+</body>
+</html>
+
+<script>
+  import "../scripts/site.js";
+</script>

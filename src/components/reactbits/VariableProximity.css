@@ -1,0 +1,5 @@
+/* React Bits VariableProximity, restyled: it takes the heading's own font
+   (Unbounded, from the tokens) instead of loading Roboto Flex from Google Fonts. */
+.variable-proximity {
+  font-family: inherit;
+}

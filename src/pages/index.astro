@@ -1,0 +1,121 @@
+---
+// Home (SPEC.md, "The site"): the one-prompt "before" site turns into this one on
+// scroll, inside the one 3D piece; then the tools, how the site was built, and
+// links to Projects and GitHub. Look and motion: design/DESIGN.md.
+import Base from "../layouts/Base.astro";
+import Mark from "../components/Mark.astro";
+import VariableProximity from "../components/reactbits/VariableProximity.jsx";
+import Magnet from "../components/reactbits/Magnet.jsx";
+import "../styles/home.css";
+import beforeDesktop from "../assets/captures/before-desktop.webp?url";
+import beforePhone from "../assets/captures/before-phone.webp?url";
+
+const tools = [
+  { part: "head", name: "Claude Code", job: "writes every line" },
+  { part: "body", name: "Astro", job: "builds the pages" },
+  { part: "wing", name: "GSAP and Lenis", job: "scroll and motion" },
+  { part: "tip", name: "Three.js", job: "draws this kestrel" },
+  { part: "band", name: "Cloudflare", job: "serves the site" },
+];
+
+const hintMouse = "Move your pointer through the kestrel.";
+const hintTouch = "Drag a finger through the kestrel.";
+const hintRest = "It holds its place, like the real one in a strong wind.";
+
+const method = [
+  { title: "A written spec", text: "Pages, checks and stages agreed in writing before any code." },
+  { title: "A baseline", text: "One prompt, no follow-ups. That site is kept unchanged to compare against." },
+  { title: "Design by proof", text: "Three directions, then the riskiest parts built rough and measured before the look was frozen." },
+  { title: "Checks, then a person", text: "One command tests the build, the design tokens, speed, reduced motion and screen sizes. Each stage ends with a sign-off." },
+];
+---
+<Base description="Kestrel Labs: one UK developer learning to build properly with Claude Code, in public. This site is project one.">
+  <main id="top" data-3d>
+    <div class="stage">
+      <div class="sky" aria-hidden="true">
+        <canvas id="kestrel"></canvas>
+        <svg class="callout-lines"></svg>
+        <Mark variant="large" class="bird-fallback" data-3d-fallback />
+      </div>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="hero-title">Software built with Claude Code, taken apart in&nbsp;public.</h1>
+        <div class="hero-side">
+          <p>Kestrel Labs is one UK developer learning to build properly with Claude Code. This site is project one.</p>
+          {/* The hint is added once the bird is drawn. Until then an invisible copy holds
+              its space, so the intro does not jump when it arrives. */}
+          <span class="hint hint-ghost" aria-hidden="true"><span class="hint-mouse">{hintMouse}</span><span class="hint-touch">{hintTouch}</span> {hintRest}</span>
+          <template id="hint-template">
+            <p class="hint"><span class="hint-mouse">{hintMouse}</span><span class="hint-touch">{hintTouch}</span> {hintRest}</p>
+          </template>
+        </div>
+      </section>
+
+      <section class="before" aria-labelledby="before-title">
+        <div class="before-inner">
+          <div class="before-copy">
+            <div class="beat beat-1">
+              <h2 id="before-title">It started as one prompt.</h2>
+              <p>One sentence to Claude Code and no follow-ups. This is the site it made, captured exactly as it was.</p>
+            </div>
+            <div class="beat beat-2">
+              <h2>Then every piece was rebuilt.</h2>
+              <p>Same tool, same model. What changed is the method: a written spec, checks the code has to pass, and a person who signs off each stage.</p>
+            </div>
+          </div>
+          <picture class="before-still">
+            <source media="(max-width: 760px)" srcset={beforePhone} />
+            <img src={beforeDesktop} alt="The one-prompt Kestrel Labs site: a blue sky over a wheat field, a cartoon kestrel, and the headline 'We build software with Claude Code, and teach your team to do it well.'" loading="lazy" width="1280" height="2537" />
+          </picture>
+        </div>
+      </section>
+
+      <section class="parts" aria-labelledby="parts-title">
+        <div class="parts-inner">
+          <div class="parts-copy">
+            <h2 id="parts-title">Five tools, one kestrel.</h2>
+            <p>Each piece is a tool with one job. Claude Code wrote the code for all of them.</p>
+          </div>
+          <ul class="callouts">
+            {tools.map((t) => (
+              <li class="callout" data-part={t.part}><strong>{t.name}</strong><span>{t.job}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title">
+        <VariableProximity
+          client:visible
+          label="How it was built."
+          fromFontVariationSettings="'wght' 500"
+          toFontVariationSettings="'wght' 860"
+          radius={180}
+          falloff="gaussian"
+        />
+      </h2>
+      <ol class="method">
+        {method.map((m, i) => (
+          <li>
+            <span class="method-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{m.title}</h3>
+            <p>{m.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="next-text">The write-up covers every stage: the plan, what went wrong, and every tool used. The one-prompt site stays online, unchanged, so you can compare the two.</p>
+      <div class="next-links">
+        <Magnet client:visible padding={70} magnetStrength={5} maxOffset={12}>
+          <a class="button" href="/projects/">Read the project</a>
+        </Magnet>
+        <a class="text-link" href="https://github.com/Kestrel-Labs-UK/kestrel-labs-site">Code on GitHub</a>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import "../scripts/home.js";
+</script>
