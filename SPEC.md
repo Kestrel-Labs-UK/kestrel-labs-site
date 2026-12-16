@@ -1,0 +1,253 @@
+# SPEC: Kestrel Labs website, version 1
+
+Written 15 December 2026 from an interview with the owner. Revised the same day after the owner's council review.
+
+## How to use this file
+
+- Build one stage per fresh Claude Code session. Start each with: `Read SPEC.md and notes/build-log.md, then build stage N.` The stages are 1, 2, 3a, 3b, 4a, 4b, 5 and 6.
+- Inside a stage, work without asking for approval of details. Stop at the stage checkpoint, show evidence, and wait for the owner. Evidence means the commands you ran with their output, screenshots, and file paths. "All checks pass" alone is not evidence.
+- If a check cannot be passed, stop, diagnose the cause, and bring the owner the options. Do not lower a check, remove a feature or swap a tool on your own.
+- At every checkpoint, append to `notes/build-log.md`: what was built, tools added and why, problems hit and how they were resolved. Later sessions and the project write-up depend on it.
+- Be ambitious on the visual craft. Scope is fixed by "The site" below; the ambition goes into how good it looks and moves, not into extra features.
+- Do not write CLAUDE.md by hand. See "CLAUDE.md" below.
+
+## What this project is
+
+Kestrel Labs is the owner's brand for building software with Claude Code and making short videos about it. This website is the first project under the brand. It has two jobs:
+
+1. Be a showcase: a site good enough that a visitor thinks "my company's site doesn't look like that".
+2. Be the subject of the first video: "how to take your Claude Code website from this to this", comparing a one-prompt site with the finished one.
+
+Monetisation is undecided and nothing is built for it. The audience is people like the owner: they use or are curious about Claude Code and stop scrolling for a well-made video about it.
+
+## Facts you cannot see from the repo
+
+- The domain `kestrel-labs.co.uk` is registered at Cloudflare Registrar, in the Cloudflare account that will host the site.
+- GitHub organisation: `Kestrel-Labs-UK`, under the owner's existing GitHub login. Repo: `Kestrel-Labs-UK/kestrel-labs-site`, public. All the owner's projects use this organisation.
+- The owner's computer runs Windows (x64).
+- There are no YouTube or TikTok accounts yet. The owner will create them, as `@KestrelLabsUK` if available, shortly before stage 6.
+- The owner is not a designer and has not made video content before.
+- Budget: the build is expected to cost nothing. The cap is £50 a month, and anything paid needs the owner's approval first.
+
+## The site
+
+Three pages: Home, About, Projects.
+
+**Home.** A scroll-driven showpiece. As the visitor scrolls, the "before" site (stage 2) transforms into the finished site. It must use real captures of the stage 2 site, not a mock-up of a bad site. After the transformation: a short section on how the site was built, then links to Projects and GitHub.
+
+**Projects.** One entry in version 1: this website. Each entry has, in order: a project window, the write-up, and a credits list linking to every tool used. The project window is the visual at the top of an entry that shows the project in motion; plain screenshots are not acceptable. For this entry it plays two scroll-through recordings side by side, both made by the capture script: the stage 2 "before" site and the finished Home page. Use the 1920×1080 recordings on desktop and the 1080×1920 recordings on phones. The Home recording must show the version the owner approved at the stage 4a checkpoint. The write-up is the blog; there is no separate blog section. Draft it from `notes/build-log.md` for the owner to edit.
+
+**About.** Starting line: "One UK developer learning to build properly with Claude Code, in public." Ask the owner for their first name at stage 4b. No employer details.
+
+**Footer.** Link to GitHub only. YouTube and TikTok links come later, as a task listed in the video spec.
+
+**Visitor counting.** Cloudflare Web Analytics, which uses no cookies. No other tracking.
+
+**Out of scope. Do not build:** a blog section, email signup, shop, login, comments, a content editor or CMS, a cookie banner, or any Kestrel Labs plugin.
+
+## Look and motion
+
+- Scroll-driven motion throughout, built with GSAP ScrollTrigger and Lenis.
+- One signature 3D or shader piece, generated in code with Three.js. No bought or downloaded 3D models.
+- The logo is a wordmark plus a simple geometric kestrel mark, written as SVG code and animated on the site.
+- At most three React Bits components, each restyled to the identity and credited.
+- No AI-generated video on scroll in version 1.
+- The owner's reference sites are references, not templates. Read them in the browser to note fonts, spacing and animation timing. Never reuse their images, text or code.
+
+## Stack and starting kit
+
+| Tool | Job | Why this one |
+|---|---|---|
+| Astro | Site framework | Built for content sites; no server needed |
+| Cloudflare Workers (static assets) and Cloudflare's Claude Code plugin | Hosting and deploys | The domain is already at Cloudflare; free |
+| frontend-design (Anthropic plugin) | Design quality | Counters the generic AI look |
+| Playwright | Screenshots, checks, scroll recordings | Lets Claude see its own work; also the capture tool |
+| Context7 | Current library docs | Avoids outdated Astro and GSAP code |
+| GSAP and its official agent skills | Scroll motion | The standard; free for commercial use |
+| Lenis | Smooth scrolling | Free; the usual partner to GSAP |
+| Three.js | The one 3D piece | The standard for 3D in a browser |
+| React Bits | Up to three effects | Saves time on text and background effects |
+| Lighthouse | Performance and accessibility scores | Free; returns numbers Claude can read |
+| OBS Studio | Screen recording | Free; works on Windows |
+| Remotion and whisper.cpp | Video edit and captions, stage 6 only | Free for individuals; the video is code |
+
+Install commands known to be correct on 15 December 2026. Check each against the tool's current documentation before running it:
+
+- `/plugin install frontend-design@claude-plugins-official`
+- `/plugin install context7@claude-plugins-official`
+- `claude mcp add playwright -- npx @playwright/mcp@latest`
+
+For the rest, look up the current install instructions.
+
+**When each tool is installed.**
+
+| Stage | Install |
+|---|---|
+| 1 | OBS Studio; Playwright as a code library for the capture script |
+| 2, part A | Nothing. See below |
+| 3a | frontend-design, the Playwright browser tool for Claude, Context7, GSAP and its skills, Lenis, Three.js, Lighthouse |
+| 4a | Astro, React Bits |
+| 5 | Cloudflare's plugin |
+| 6 | Remotion and whisper.cpp, if the video spec confirms them |
+
+Keeping stage 2 clean: no Claude Code plugin, skill or MCP server from this kit is installed until stage 2, part A is complete, and from stage 3a onwards they are installed at project scope, not user scope. OBS and the capture script are recording tools and do not affect the baseline.
+
+**Rule for adding tools.** Add a tool only when you can name the gap it fills. Record the gap and the tool in `notes/build-log.md`. Anything paid needs the owner's approval.
+
+## Checks
+
+These define "done" for stages 4a, 4b and 5. In stage 4a, create one command, `npm run check`, that runs checks 1 to 4 and exits non-zero on any failure. The checks cover every page that exists at that stage.
+
+1. **Clean build.** `astro build` exits 0, and loading each page produces no errors in the browser console.
+2. **Design tokens.** Every colour and font on the site comes from the tokens defined by `design/DESIGN.md`. The check scans the site's own source under `src/` and fails on any colour or font-family value hard-coded outside the tokens file. It does not scan `before/`, `design/directions/`, `node_modules/` or build output. Logo SVGs take their colours from the tokens or `currentColor`. Shader colours are passed in from the tokens, not written into shader code.
+3. **Scores.** Lighthouse with its default mobile settings, on each page: performance at least 80, accessibility at least 90. Lighthouse uses its own emulated phone; the viewports below do not apply to it.
+4. **Reduced motion.** A Playwright test with reduced motion emulated, run at both viewports. For each page, after loading and scrolling from top to bottom:
+   - every heading, paragraph and link inside the main content and the footer has non-zero size and full opacity;
+   - navigation: at desktop the navigation links are visible; at phone either the links or a menu button is visible, and after opening the menu the links are visible;
+   - on pages that contain the 3D piece, the canvas is absent or hidden and its static fallback is visible. Pages without the 3D piece need no fallback.
+
+   The test saves a full-page screenshot as evidence.
+5. **Owner sign-off.** The owner approves by eye, comparing against the frozen reference from stage 3b.
+
+Viewports for screenshots and for checks 1 and 4: desktop 1920×1080 and phone 390×844.
+
+## Capture
+
+Footage is gathered at every stage; how it is cut is decided in stage 6.
+
+- Store everything under `footage/stage-N/`. Keep `footage/` out of git; it is the raw archive.
+- Any capture the site itself displays is copied, compressed for the web, into `src/assets/captures/` and committed. The site never reads from `footage/`.
+- **Screen recordings** (OBS, by the owner): the Claude Code window during the key moments of each stage, at 1920×1080.
+- **Scroll-through recordings** (automatic): a top-to-bottom scroll of the site at 1920×1080, and at 360×640 with device scale factor 3, which outputs 1080×1920 for vertical video.
+- **Screenshots** (automatic): full-page, at both check viewports.
+
+## Stages
+
+### Stage 1: Recording setup
+
+- Create the repo folder, `git init`, add this file, `notes/build-log.md` and a `.gitignore`.
+- Help the owner install OBS, create a scene that captures the Claude Code window at 1920×1080, and test the microphone.
+- Write the capture script: given a URL or local address and a stage number, it produces the scroll-through recordings and screenshots described in "Capture".
+- **Done when:** the owner has a ten-second OBS test clip with clear audio, and the capture script has produced both recordings and both screenshots from any public web page.
+- **Checkpoint:** show the files. Ask the owner before creating the public GitHub repo and pushing.
+
+### Stage 2: The "before" site
+
+Part A is done by the owner by hand, so that the session cannot see this file:
+
+- In a new, empty folder outside the repo, start Claude Code with nothing from the starting kit installed.
+- With OBS recording, type exactly: `Build a website for Kestrel Labs, a brand about building software with Claude Code`
+- No follow-up fixes. If Claude asks a question, answer "your choice".
+- Acceptance test: the result's files, or its built output if it has a build step, render correctly when served by a plain local static file server, with no application-server code running. Opening the files directly does not need to work. If an attempt fails this test, repeat in another empty folder with the same prompt until one passes. Use the first that passes and record how many attempts it took; the write-up and video state that number.
+- Note the model used, and any plugins or skills that were already active on the machine.
+
+Part B is a normal session:
+
+- Copy the result, unchanged, into `before/` in the repo. If it has a build step, also commit its built output, which is what gets hosted.
+- Run the capture script on it.
+- Record the model, the number of attempts and any active plugins in `notes/build-log.md`. The real build must use the same model.
+- **Done when:** `before/` passes the acceptance test from part A when served from the repo, and its recordings and screenshots are in `footage/stage-2/`.
+- **Checkpoint:** show the owner the "before" site.
+
+### Stage 3a: Visual identity, three directions
+
+Needs first: three to five reference sites or videos from the owner.
+
+- Install the stage 3a tools.
+- Read the references in the browser and write what you learn to `design/references.md`.
+- Build three different design directions in `design/directions/`. Each is a working top section of the homepage with its own colours, two fonts, motion style and logo treatment, viewable locally at both viewports.
+- Run the capture script on each direction.
+- **Done when:** all three directions run locally at both viewports.
+- **Checkpoint:** the owner picks one direction, or parts of two. Record the choice and the reasons in `notes/build-log.md`.
+
+### Stage 3b: Visual identity, proof and freeze
+
+- In the chosen direction, build a rough version of the two riskiest parts: the "before" to finished scroll transformation, using the stage 2 captures, and the 3D piece. Run check 3 on it. If performance is below 80, stop, diagnose and bring the owner the options before anything is frozen.
+- Then write `design/DESIGN.md` (colours, fonts, spacing, motion durations and easing) and the tokens file it defines, save the logo SVGs, and save screenshots of the chosen direction at both viewports to `design/reference/`. That folder is the frozen reference for check 5.
+- If the owner dislikes all the logos, stop and report what is missing. A paid tool is an option only with the owner's approval.
+- **Done when:** the rough version meets check 3 and you have shown its scores.
+- **Checkpoint:** the owner approves `design/DESIGN.md`, the logo and the frozen reference.
+
+### Stage 4a: The real build, Home
+
+- Scaffold Astro and install the stage 4a tools.
+- Create `npm run check`. Run `/init` once the scaffold and that command exist, then trim. See "CLAUDE.md".
+- Build Home to "The site" and "Look and motion", using only the tokens from stage 3b.
+- Loop on `npm run check` until it passes. Compare your own screenshots with `design/reference/` at both viewports and fix differences in feel.
+- **Done when:** `npm run check` passes and you have shown its output.
+- **Checkpoint:** the owner reviews Home locally for check 5. If the owner asks for changes, make them and repeat the checkpoint.
+- After the owner approves, run the capture script on Home. These recordings are the ones the Projects window uses, so they must be made after approval, not before.
+
+### Stage 4b: The real build, About and Projects
+
+- Confirm the Home recordings in `footage/stage-4a/` match the approved Home. If Home has changed since, record again first.
+- Build About and Projects, including the project window, using those recordings and the stage 2 recordings.
+- Draft the Projects write-up from `notes/build-log.md`.
+- Loop on `npm run check` until it passes for all three pages.
+- Run the capture script on the whole site.
+- **Done when:** `npm run check` passes for all three pages and you have shown its output.
+- **Checkpoint:** the owner reviews the whole site locally for check 5 and edits the write-up.
+
+### Stage 5: Deploy
+
+- The owner signs in to Cloudflare and connects the GitHub repo to it. Never ask for, type or store the owner's password or tokens; guide the owner through those steps.
+- Deploy to Cloudflare Workers, with a deploy on every push to the main branch.
+- Serve the site at `kestrel-labs.co.uk`, with `www` redirecting to it.
+- Serve the stage 2 site unchanged at `before.kestrel-labs.co.uk`.
+- Turn on Cloudflare Web Analytics.
+- Run check 3 again against the live address, and run the capture script on it.
+- **Done when** you have shown evidence of all of these:
+  - a push to main that triggered a deploy which succeeded without manual steps;
+  - `https://kestrel-labs.co.uk` and `https://before.kestrel-labs.co.uk` both returning the right site;
+  - `www.kestrel-labs.co.uk` redirecting to the main address over HTTPS;
+  - the analytics request firing when a page loads;
+  - the live scores meeting check 3.
+- **Checkpoint:** the owner opens the site on their own phone and signs off.
+
+### Stage 6: Video spec
+
+This stage builds nothing. Interview the owner until you could write the video's spec, then write it to `VIDEO-SPEC.md`. It is done when the owner approves that file. Fixed inputs:
+
+- **Angle:** "from this to this", the stage 2 site against the finished one.
+- **Format:** short vertical video, 1080×1920, for TikTok and YouTube Shorts.
+- **Voice:** the owner's own recorded voiceover. Order of work: agree the script, the owner records, captions are generated from the recording, the video is built around the audio.
+- **Honesty:** the hook can be provocative, but every claim must be true. Do not say "no experience needed".
+- **Planned tools:** Remotion and whisper.cpp. Confirm they are still the right choice.
+- `VIDEO-SPEC.md` must list two tasks to complete before publishing: the owner creates the accounts, and the footer links are added to the site and deployed.
+
+## CLAUDE.md
+
+Do not write it by hand and do not copy this spec into it. Run `/init` in stage 4a, once there is code for it to read, then cut what Claude could work out from the code. Keep it under 200 lines. It should hold the check commands and little else. Afterwards, add a line only when Claude repeats a mistake or the owner repeats a correction.
+
+## Review against this spec
+
+At the end of stages 4a, 4b and 5, run this, replacing N with the stage:
+
+```text
+use a subagent to review the diff against SPEC.md, check that every requirement due by the end of stage N is implemented, ignore anything that belongs to a later stage, report gaps that affect correctness and skip style
+```
+
+What is due at each:
+
+- **4a:** the Home page, everything in "Look and motion", and checks 1 to 4 for Home. Not About, Projects, deployment or visitor counting.
+- **4b:** all three pages as described in "The site", and checks 1 to 4 for all of them. Not deployment or visitor counting.
+- **5:** everything in stage 5's "Done when", including visitor counting.
+
+## The owner's jobs
+
+- Before stage 3a: collect three to five reference sites or videos.
+- Stage 2, part A: run the one-prompt session by hand.
+- Stage 5: sign in to Cloudflare and connect the GitHub repo.
+- Before the video is published: create the YouTube and TikTok accounts.
+- At every checkpoint: review and approve.
+
+## Decisions already made
+
+- The name Kestrel Labs is kept, knowing a US company uses the same name in an unrelated field. No trade mark or company-name checks are planned.
+- There is no pre-set list of features to cut. Problems are diagnosed when they happen.
+- Affiliate links are not part of version 1. Tool links are credits.
+
+## Open items
+
+- How Kestrel Labs makes money.
+- The first Kestrel Labs plugin.
