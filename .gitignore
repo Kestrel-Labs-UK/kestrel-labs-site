@@ -23,3 +23,6 @@ desktop.ini
 
 # npm run check evidence
 check-results/
+
+# Wrangler local state
+.wrangler/

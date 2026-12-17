@@ -1,0 +1,29 @@
+// Cloudflare Workers deploy (SPEC.md, stage 5). Workers Builds runs
+// `npx wrangler deploy` on every push to main; Wrangler runs build.command first.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kestrel-labs-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-17",
+  "build": {
+    // astro build, then the stage 2 copy, then the Worker's routing tests.
+    "command": "npm run build:deploy"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker picks the site by host name, so it must see every request.
+    "run_worker_first": true
+  },
+  // Custom domains: Cloudflare creates the DNS records and certificates on deploy.
+  "routes": [
+    { "pattern": "kestrel-labs.co.uk", "custom_domain": true },
+    { "pattern": "www.kestrel-labs.co.uk", "custom_domain": true },
+    { "pattern": "before.kestrel-labs.co.uk", "custom_domain": true }
+  ],
+  // Only the real addresses: no second copy on workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
+  // No usage data from Wrangler to Cloudflare.
+  "send_metrics": false
+}

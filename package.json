@@ -14,7 +14,10 @@
     "astro": "astro",
     "favicon": "node scripts/build-favicon.mjs",
     "captures": "node scripts/build-captures.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "build:deploy": "astro build && node scripts/add-before.mjs && npm run test:worker",
+    "test:worker": "node --test worker/",
+    "deploy:dry-run": "wrangler deploy --dry-run"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -30,6 +33,7 @@
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "chrome-launcher": "^1.2.3",
-    "lighthouse": "^13.8.0"
+    "lighthouse": "^13.8.0",
+    "wrangler": "^4.175.0"
   }
 }

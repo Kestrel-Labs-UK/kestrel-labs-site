@@ -7,13 +7,20 @@
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
-    "gsap-skills@gsap-skills": true
+    "gsap-skills@gsap-skills": true,
+    "cloudflare@cloudflare": true
   },
   "extraKnownMarketplaces": {
     "gsap-skills": {
       "source": {
         "source": "github",
         "repo": "greensock/gsap-skills"
+      }
+    },
+    "cloudflare": {
+      "source": {
+        "source": "github",
+        "repo": "cloudflare/skills"
       }
     }
   }
