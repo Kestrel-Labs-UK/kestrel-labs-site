@@ -1,6 +1,6 @@
 # SPEC: Kestrel Labs website, version 1
 
-Written 15 December 2026 from an interview with the owner. Revised the same day after the owner's council review. Revised 17 December 2026 to add stages 5b and 5c, after the owner reviewed the live site.
+Written 15 December 2026 from an interview with the owner. Revised the same day after the owner's council review. Revised 17 December 2026 to add stages 5b and 5c, after the owner reviewed the live site, and again the same day to add items 6 and 7 to stage 5c, at the stage 5b checkpoint.
 
 ## How to use this file
 
@@ -224,18 +224,22 @@ Measured on the live site on 17 December 2026: 96% of the text on About and 82% 
 
 ### Stage 5c: Revision, apply and fix
 
-Still on the `revision-1` branch. The work is these five items and nothing else:
+Still on the `revision-1` branch. The work is these seven items and nothing else:
 
 1. **Text treatment.** Write the chosen treatment into `design/DESIGN.md` and the tokens file, then apply it to all three pages through the tokens.
 2. **Home, "It started as one prompt".** At desktop widths the area above the heading is empty. Fill it with the stage 2 prompt, set large, with exactly this text: `Build a website for Kestrel Labs, a brand about building software with Claude Code`. Phones have no gap; include the prompt there only if it reads well.
 3. **About, "How I work".** Rebuild it as a full-width piece in three steps with large step numbers. Each step arrives on scroll as the existing kestrel outline draws. No new 3D and no new sections.
 4. **Projects write-up.** Give each stage one image from that stage's existing captures, compressed into `src/assets/captures/`, with alt text. Do not change the words.
 5. **Projects headings.** Six headings near the bottom of Projects read as empty to a script. Find out why. Fix it if it is a fault; otherwise note the reason in `notes/build-log.md`.
+6. **Projects, the space beside the write-up.** At desktop widths, the left side of the write-up is empty below the contents list for the whole scroll. Fill it: the contents list and the current stage's image from item 4 stay on screen together in the left columns, and the image changes to each stage as the reader reaches it. No empty column between that panel and the text. On phones the images sit in the text.
+7. **More visual interest on About and Projects.** One signature moment on each page, built from the site's own pieces (the kestrel mark's 13 facets, the glass-shard look, the palette). No new 3D and no new sections. Each keeps check 3 and has a still version with reduced motion.
+   - Projects: when the stage image from item 6 changes, the old image breaks into shards cut along the kestrel's facets and the new one assembles, echoing Home's transformation.
+   - About: as the three steps from item 3 arrive, the kestrel goes beyond its outline: its 13 facets fill in with their solid shades, so by the third step it is the solid kestrel.
 
 Rules for the revision:
 
-- Ideas outside the five items, from Claude or the owner, go into `notes/later.md` and are not built. The one exception is a fault, meaning the site does not do what this spec says.
-- There are at most two rounds. Round one is the five items. Round two is only what the owner rejects at the checkpoint below. Anything still open after round two goes into `notes/later.md`.
+- Ideas outside the seven items, from Claude or the owner, go into `notes/later.md` and are not built. The one exception is a fault, meaning the site does not do what this spec says.
+- There are at most two rounds. Round one is the seven items. Round two is only what the owner rejects at the checkpoint below. Anything still open after round two goes into `notes/later.md`.
 
 Steps:
 
@@ -275,7 +279,7 @@ What is due at each:
 - **4a:** the Home page, everything in "Look and motion", and checks 1 to 5 for Home. Not About, Projects, deployment or visitor counting.
 - **4b:** all three pages as described in "The site", and checks 1 to 5 for all of them. Not deployment or visitor counting.
 - **5:** everything in stage 5's "Done when", including visitor counting.
-- **5c:** the five items in stage 5c, checks 1 to 5 for all three pages, and the live scores. Nothing from `notes/later.md`.
+- **5c:** the seven items in stage 5c, checks 1 to 5 for all three pages, and the live scores. Nothing from `notes/later.md`.
 
 ## The owner's jobs
 
