@@ -680,3 +680,12 @@ What waits, and why:
 - **More effects in general**: `notes/later.md`.
 
 For stage 5c: preload Instrument Sans's latin file if a font-swap shift shows; move the font package from `design/` to the root; mark key figures in the write-up without changing its words.
+
+### Spec change after the checkpoint
+
+The owner then asked for more than stage 5c's five items covered: the empty space beside the write-up "needs to move", and the inner pages need "a bit more wow factor than just the kestrel moving a little bit". They said yes to a SPEC.md change, and to nothing else changing. Two items were added to stage 5c, and its counts went from five to seven:
+
+- **Item 6, Projects, the space beside the write-up**: at desktop widths a panel in the left columns holds the contents list and the current stage's image (from item 4), changing as each stage is reached; no empty column between it and the text. Phones keep the images in the text.
+- **Item 7, more visual interest**: one signature moment per page from the site's own pieces, no new 3D and no new sections, each with a still version and within check 3. Projects: the stage image breaks into shards cut along the kestrel's facets and the next assembles, echoing Home. About: as the three steps arrive, the kestrel's 13 facets fill in with their solid shades.
+
+The two designs in item 7 are Claude's proposal for the owner's "more wow". The owner can change them before stage 5c starts. `notes/later.md` notes both ideas as moved into the revision.

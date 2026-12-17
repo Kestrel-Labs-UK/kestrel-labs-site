@@ -8,10 +8,10 @@ Ideas that came up during the revision (stages 5b and 5c) but are not among stag
 - Cause: layout, not text. The contents list sits in columns 1 to 3, column 4 is empty, and the text starts at column 5 and keeps a reading measure of about 70 to 75 characters, which leaves the right of columns 5 to 11 empty at desktop widths.
 - What 5b did within its scope: treatment A's larger text and contents list fill some of it.
 - Partly touched by stage 5c item 4: each stage gets an image, which could use the full width of the column.
-- Waiting because a layout change to the write-up is not one of the five items. Moving it into the revision needs the owner's yes to a SPEC.md change.
+- **Moved into the revision**: the owner said yes to a SPEC.md change the same day, and it is now stage 5c item 6.
 
 ## More "wow" on the inner pages
 
 - Raised by the owner at the stage 4a checkpoint (Home "could have more wow factor and show off a little more") and again at the stage 5b checkpoint: About's kestrel "doesn't do anything", against a site that is "supposed to be more interesting".
 - Within the revision: stage 5c item 3 makes the kestrel outline draw as each step of "How I work" arrives. The live About already draws the kestrel on scroll; the first-round treatment pages were still pictures, which is why it looked dead there. They now run the site's scroll scripts.
-- Anything beyond that (new effects, new 3D) waits: SPEC.md rules out new 3D and new sections in item 3.
+- **Moved into the revision**: the owner asked for "a bit more wow factor than just the kestrel moving a little bit" and said yes to a SPEC.md change. It is now stage 5c item 7: one signature moment on About and one on Projects, built from the site's own pieces, still with no new 3D and no new sections.
