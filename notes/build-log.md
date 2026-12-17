@@ -794,3 +794,20 @@ The owner approved stage 5c at round one (17 December 2026), with no round two. 
 - **Home recorded**: `node capture.mjs http://127.0.0.1:4329/ 5c --name home`. Desktop 2560×1440, 834 frames, 13.9 s; phone 1080×1920, 945 frames, 15.7 s; plus the three screenshots, in `footage/stage-5c/`.
 - **Projects window updated**: `scripts/build-captures.mjs` now reads Home from `footage/stage-5c/`, and `npm run captures` re-encoded the web copies. Home desktop is now 4.1 MB WebM and 2.4 MB MP4; Home phone is 1.9 MB WebM and 1.3 MB MP4. The window's note now reads "as approved at stage 5c". The write-up's sentence "The Home recording shows the version I approved at the end of stage 4a" would no longer be true, so "4a" is now "5c". That is the one change to the write-up's words.
 - **`npm run check` on the final code**: PASS. Build, tokens (27 files), console 9 of 9, reduced motion 9 of 9, screen sizes 30 of 30. Lighthouse performance 99 to 100 and accessibility 100 on all nine runs; layout shift 0 to 0.018. Output: `footage/stage-5c/npm-run-check-final.txt`.
+
+### Merge and deploy
+
+- `revision-1` fast-forwarded into `main` (d98364f to 3612e69, 8 commits) and pushed at the owner's say-so. Cloudflare's check run on 3612e69: "Workers Builds: kestrel-labs-site", started 15:25:52, finished 15:26:34 UTC, completed, success, build ID 2e8ff7e1-1ebf-4b47-824b-f6ef80035092.
+- `npm run check:live`:
+  - **First run, about a minute after the build: 11 of 13.** Home and About each logged 404s, the first naming `_astro/kestrel.BOYOtR-g.js`. That is the old build's file name (the new one is `kestrel.B_WMz7vV.js`), so that test's browser was briefly served the old page, which asked for files the new deploy had replaced.
+  - **Two runs straight after: 13 of 13 PASS.** The three pages are byte for byte the same as `dist/`, `before.` keeps the stage 2 hash, the redirects hold, and the analytics report fires on each main page and not on `before.`.
+  - If a visitor had the old page open across a deploy, its next lazy-loaded file would 404. That is how every deploy behaves; it is not new in 5c.
+- **Check 3 live**, Lighthouse, default mobile settings, three cold runs per page against `https://kestrel-labs.co.uk/`:
+
+  | Page | Performance | Accessibility | Largest paint | Layout shift |
+  |---|---|---|---|---|
+  | `/` | 100 ×3 | 100 ×3 | 1.0 s | 0 to 0.006 |
+  | `/about/` | 100 ×3 | 100 ×3 | 1.0 s | 0.018 |
+  | `/projects/` | 100 ×3 | 100 ×3 | 1.6 to 1.7 s | 0 |
+
+  Reports in `footage/stage-5c/lighthouse-live/`. Stage 5c is complete; next is stage 6, the video spec.
