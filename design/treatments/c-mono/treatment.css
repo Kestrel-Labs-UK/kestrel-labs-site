@@ -1,0 +1,32 @@
+/* Treatment C: Geist Mono, tuned. For comparison: paragraphs stay monospace.
+   They get lighter, quieter (frost-dim) and more open, and headings get heavier,
+   so the two no longer look alike. Ember on step numbers, key figures and your
+   place in the contents. */
+
+:root {
+  /* type */
+  --text-body: clamp(14px, 0.38vw + 9.5px, 18px);
+  --text-h2-prose: clamp(22px, 2.03vw, 58px); /* the write-up's stage headings; 16px on phones before, smaller than body text */
+  --text-h3: clamp(18px, 0.6vw + 10.5px, 27px);
+  --text-step: var(--text-h3);
+  --leading-body: 1.75;
+  --weight-text: 370;
+  --weight-heading: 600;
+  /* which colour each kind of text uses */
+  --ink-heading: var(--color-frost);
+  --ink-text: var(--color-frost-dim);
+  --ink-label: var(--color-frost-dim);
+  --ink-accent: var(--color-ember);
+}
+
+body { font-weight: var(--weight-text); letter-spacing: -0.01em; }
+
+h2, h3 { color: var(--ink-heading); font-weight: var(--weight-heading); }
+.prose h2 { font-size: var(--text-h2-prose); }
+.principles p, .prose p, .prose li { color: var(--ink-text); }
+
+.principle-num { color: var(--ink-accent); font-size: var(--text-step); font-weight: 500; }
+.prose .fig { color: var(--ink-accent); font-weight: 600; }
+
+.label, .toc a { color: var(--ink-label); }
+.toc a.is-current, .toc a.is-current span { color: var(--ink-accent); }

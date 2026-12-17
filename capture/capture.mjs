@@ -1,17 +1,21 @@
 // Capture script for Kestrel Labs (see SPEC.md, "Capture").
 //
 // Usage:
-//   node capture.mjs <url-or-folder> <stage> [--name label] [--path sub/page/] [--speed 0.6] [--fps 60]
+//   node capture.mjs <url-or-folder> <stage> [--name label] [--path sub/page/] [--into sub] [--shots-only [--reduced]] [--speed 0.6] [--fps 60]
 //
 //   <url-or-folder>  A web address (https://..., http://localhost:4321) or a local
 //                    folder, which is served by a plain static file server.
-//   <stage>          1, 2, 3a, 3b, 4a, 4b, 5 or 6. Files go to footage/stage-<stage>/.
+//   <stage>          1, 2, 3a, 3b, 4a, 4b, 5, 5b, 5c or 6. Files go to footage/stage-<stage>/.
 //   --name           Label at the start of each file name. Default: the host name.
 //   --path           With a folder: the page to capture inside it, e.g. directions/a/.
 //                    (Leave off the leading "/": Git Bash on Windows rewrites
 //                    arguments that start with "/" into Windows paths.)
 //                    The whole folder is still served, so pages can load files from
 //                    elsewhere in it. Default: the folder's own index.html.
+//   --into           A subfolder of footage/stage-<stage>/ for the files, e.g. before.
+//   --shots-only     Take the three screenshots and skip the recordings.
+//   --reduced        With --shots-only: emulate reduced motion, so the screenshots
+//                    show every text at rest instead of mid-animation.
 //   --speed          Scroll speed in screen heights per second. Default 0.6.
 //   --fps            Frame rate of the recordings. Default 60.
 //
@@ -38,7 +42,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const STAGES = ["1", "2", "3a", "3b", "4a", "4b", "5", "6"];
+const STAGES = ["1", "2", "3a", "3b", "4a", "4b", "5", "5b", "5c", "6"];
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const RECORDINGS = [
@@ -57,13 +61,16 @@ const EASE_S = 0.8; // time spent speeding up at the start and slowing down at t
 
 function parseArgs(argv) {
   const positional = [];
-  const opts = { speed: 0.6, fps: 60, name: null, path: null };
+  const opts = { speed: 0.6, fps: 60, name: null, path: null, into: null, shotsOnly: false, reduced: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--name") opts.name = argv[++i];
     else if (a === "--speed") opts.speed = Number(argv[++i]);
     else if (a === "--fps") opts.fps = Number(argv[++i]);
     else if (a === "--path") opts.path = argv[++i];
+    else if (a === "--into") opts.into = argv[++i];
+    else if (a === "--shots-only") opts.shotsOnly = true;
+    else if (a === "--reduced") opts.reduced = true;
     else if (a.startsWith("--")) fail(`Unknown option ${a}`);
     else positional.push(a);
   }
@@ -74,12 +81,14 @@ function parseArgs(argv) {
   if (!(opts.fps >= 1 && opts.fps <= 120)) fail("--fps must be between 1 and 120.");
   if (opts.name && !/^[\w.-]+$/.test(opts.name)) fail("--name may use letters, digits, '.', '-' and '_' only.");
   if (opts.path && !/^\/?[\w.-][\w./-]*$/.test(opts.path)) fail("--path is a page inside the folder, like directions/a/, using letters, digits, '.', '-', '_' and '/' only.");
+  if (opts.reduced && !opts.shotsOnly) fail("--reduced only works with --shots-only: recordings show the motion.");
+  if (opts.into && !/^[\w-]+$/.test(opts.into)) fail("--into is one folder name, using letters, digits, '-' and '_' only.");
   return { target, stage, ...opts };
 }
 
 function fail(msg) {
   console.error(`capture: ${msg}`);
-  console.error("Usage: node capture.mjs <url-or-folder> <stage> [--name label] [--path sub/page/] [--speed 0.6] [--fps 60]");
+  console.error("Usage: node capture.mjs <url-or-folder> <stage> [--name label] [--path sub/page/] [--into sub] [--shots-only [--reduced]] [--speed 0.6] [--fps 60]");
   process.exit(1);
 }
 
@@ -116,13 +125,13 @@ async function serveFolder(root) {
 
 // ---------- page helpers ----------
 
-async function newPage(browser, spec, { clock }) {
+async function newPage(browser, spec, { clock, reduced = false }) {
   const context = await browser.newContext({
     viewport: spec.viewport,
     deviceScaleFactor: spec.scale,
     isMobile: spec.mobile,
     hasTouch: spec.mobile,
-    reducedMotion: "no-preference",
+    reducedMotion: reduced ? "reduce" : "no-preference",
   });
   const page = await context.newPage();
   if (clock) await page.clock.install();
@@ -231,8 +240,8 @@ async function record(browser, url, spec, opts, outFile) {
   }
 }
 
-async function screenshot(browser, url, spec, outFile) {
-  const { context, page } = await newPage(browser, spec, { clock: false });
+async function screenshot(browser, url, spec, outFile, reduced) {
+  const { context, page } = await newPage(browser, spec, { clock: false, reduced });
   try {
     await load(page, url);
     await preload(page);
@@ -261,7 +270,7 @@ async function main() {
   }
 
   const name = args.name ?? (server ? path.basename(path.resolve(args.target)) : new URL(url).hostname.replace(/^www\./, ""));
-  const outDir = path.join(REPO_ROOT, "footage", `stage-${args.stage}`);
+  const outDir = path.join(REPO_ROOT, "footage", `stage-${args.stage}`, args.into ?? "");
   await mkdir(outDir, { recursive: true });
 
   console.log(`Capturing ${url} -> ${outDir}`);
@@ -270,10 +279,10 @@ async function main() {
   try {
     for (const spec of SCREENSHOTS) {
       const out = path.join(outDir, `${name}_${spec.label}.png`);
-      await screenshot(browser, url, spec, out);
+      await screenshot(browser, url, spec, out, args.reduced);
       written.push(out);
     }
-    for (const spec of RECORDINGS) {
+    for (const spec of args.shotsOnly ? [] : RECORDINGS) {
       const out = path.join(outDir, `${name}_${spec.label}.mp4`);
       await record(browser, url, spec, args, out);
       written.push(out);

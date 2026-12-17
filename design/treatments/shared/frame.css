@@ -1,0 +1,18 @@
+/* Stage 5b frame, shared by every treatment and the current site: turns the two
+   pieces of real markup into two screens. Layout only; nothing here is part of a
+   treatment. Colours and fonts from the site's tokens. */
+
+.screen-about { padding-top: calc(var(--nav-h) + clamp(32px, 7vh, 120px)); min-height: 100svh; }
+.screen-about .about-section { padding-top: 0; }
+/* the contents list as it stands while stage 3b is being read */
+.screen-writeup .toc-progress { transform: scaleY(0.56); }
+
+.treatment-switch {
+  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) max(var(--margin), (100vw - var(--max)) / 2 + var(--margin));
+  border-top: var(--rule) solid color-mix(in srgb, var(--color-frost) 14%, transparent);
+  background: var(--color-night); font-family: var(--font-body); font-size: var(--text-small); color: var(--color-frost-dim);
+}
+.treatment-switch a { text-decoration: underline; text-underline-offset: 0.3em; }
+.treatment-switch a:hover { color: var(--color-frost); }
+.treatment-switch [aria-current] { color: var(--color-frost); }

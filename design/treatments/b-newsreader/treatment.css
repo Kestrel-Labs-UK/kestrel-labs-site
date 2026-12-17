@@ -1,0 +1,47 @@
+/* Treatment B: Newsreader.
+   Paragraphs in a serif made for reading on screens, larger and in full frost,
+   so the write-up reads like an article. The first paragraph after a heading is
+   a little larger. Ember carries the step numbers (large, light Unbounded), key
+   figures and your place in the contents. Monospace stays for small labels. */
+@import "/node_modules/@fontsource-variable/newsreader/opsz.css";
+
+:root {
+  /* type */
+  --font-text: "Newsreader Variable", Georgia, serif; /* SIL OFL, self-hosted, optical sizes */
+  --text-body: clamp(18px, 0.5vw + 11px, 24px);
+  --text-lead: 1.12em;
+  --text-h2-prose: clamp(24px, 1.8vw, 52px); /* the write-up's stage headings; 16px on phones before, smaller than body text */
+  --text-h3: clamp(18px, 0.6vw + 10.5px, 27px);
+  --text-step: clamp(30px, 2.3vw, 64px);
+  --measure: 31em;             /* about 70 to 75 characters a line */
+  --leading-body: 1.62;
+  --weight-text: 400;
+  --weight-heading: 520;
+  --weight-step: 300;
+  /* which colour each kind of text uses */
+  --ink-heading: var(--color-frost);
+  --ink-text: var(--color-frost);
+  --ink-label: var(--color-frost-dim);
+  --ink-accent: var(--color-ember);
+}
+
+body { font-family: var(--font-text); font-weight: var(--weight-text); }
+/* small labels keep the monospace */
+.nav-links, .label, .toc ol, .foot, .button, code { font-family: var(--font-body); }
+
+h2, h3 { color: var(--ink-heading); font-weight: var(--weight-heading); }
+.prose h2 { font-size: var(--text-h2-prose); }
+.principles p, .prose p, .prose li { color: var(--ink-text); }
+/* the measure: 64ch suited the monospace; a proportional face packs more letters into a ch */
+.prose { max-width: var(--measure); }
+.prose h2 + p { font-size: var(--text-lead); }
+
+.principle-num {
+  font-family: var(--font-display); font-size: var(--text-step); font-weight: var(--weight-step);
+  line-height: 1; letter-spacing: -0.03em; color: var(--ink-accent);
+}
+.prose .fig { color: var(--ink-accent); font-weight: 560; font-variant-numeric: lining-nums tabular-nums; }
+
+.label, .toc a { color: var(--ink-label); }
+.toc a.is-current { color: var(--ink-heading); }
+.toc a.is-current span { color: var(--ink-accent); }

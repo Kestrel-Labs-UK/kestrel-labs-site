@@ -1,0 +1,40 @@
+/* Treatment A: Instrument Sans.
+   Paragraphs in a proportional sans, in quiet frost-dim, so the frost headings
+   stand clear of them. Ember marks the two things worth finding: step numbers
+   and key figures. Monospace stays for small labels. No new colours. */
+@import "/node_modules/@fontsource-variable/instrument-sans/wght.css";
+
+:root {
+  /* type */
+  --font-text: "Instrument Sans Variable", system-ui, sans-serif; /* SIL OFL, self-hosted */
+  --text-body: clamp(16px, 0.42vw + 10px, 21px);
+  --text-h2-prose: clamp(22px, 1.8vw, 52px); /* the write-up's stage headings; 16px on phones before, smaller than body text */
+  --text-h3: clamp(18px, 0.6vw + 10.5px, 27px);
+  --measure: 34em;             /* about 70 to 75 characters a line */
+  --leading-body: 1.6;
+  --weight-text: 400;
+  --weight-heading: 560;
+  /* which colour each kind of text uses */
+  --ink-heading: var(--color-frost);
+  --ink-text: var(--color-frost-dim);
+  --ink-label: var(--color-frost-dim);
+  --ink-accent: var(--color-ember);
+}
+
+body { font-family: var(--font-text); font-weight: var(--weight-text); }
+/* small labels keep the monospace */
+.nav-links, .label, .toc ol, .principle-num, .foot, .button, code { font-family: var(--font-body); }
+
+h2, h3 { color: var(--ink-heading); font-weight: var(--weight-heading); }
+.prose h2 { font-size: var(--text-h2-prose); }
+.principles p, .prose p, .prose li { color: var(--ink-text); }
+/* the measure: 64ch suited the monospace; a proportional face packs more letters into a ch */
+.prose { max-width: var(--measure); }
+.prose strong { color: var(--ink-heading); }
+
+.principle-num { color: var(--ink-accent); font-size: var(--text-small); }
+.prose .fig { color: var(--ink-accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.label, .toc a { color: var(--ink-label); }
+.toc a.is-current { color: var(--ink-heading); }
+.toc a.is-current span { color: var(--ink-accent); }
