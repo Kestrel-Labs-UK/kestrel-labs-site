@@ -594,3 +594,72 @@ Check 3 again on the live 0bce806, three cold runs per page: `/` 99, 99, 99; `/a
 - Open `https://kestrel-labs.co.uk` on your own phone, including Projects (the clips) and `https://before.kestrel-labs.co.uk`, and sign off.
 - Moving the Cloudflare login from your personal Google account to the business one: add the business login as a member, then create a new build token under it before removing the personal login, because the Workers Builds token belongs to the login that connected the repo (community reports say builds fail once that login is gone). Push any commit afterwards to confirm deploys still run.
 - Open items: the empty 404 on unknown paths; whether `before.` visits should be counted.
+
+## Stage 5b: Revision, choose the text treatment (17 December 2026)
+
+The owner reviewed the live site and added stages 5b and 5c to SPEC.md (one bounded revision, at most two rounds). The owner's SPEC edit was committed as the first commit on the branch. Nothing in this log records the stage 5 checkpoint sign-off; the SPEC revision says the owner reviewed the live site.
+
+### Built
+
+- **Branch `revision-1`**, from `main` at d98364f. Nothing pushed.
+- **"Before" screenshots**, `footage/stage-5b/before/`: Home, About and Projects at 2560×1440, 1920×1080 and 390×844, full page, from a local build of `main` (the live site is byte for byte the same build, shown in stage 5; capturing locally keeps test visits out of the analytics). Like every earlier full-page capture they catch scrubbed text part-way through its rise and the fixed sky only behind the first screen, so `footage/stage-5b/before-reduced/` adds the same nine with reduced motion, where every text is at rest. Stage 5c's "after" set should be taken both ways.
+- **Three text treatments**, `design/treatments/` (see its README for every value), plus the current site unchanged for comparison. Each page is the same two screens, copied from the built site: About's "How I work" and stage 3b of the Projects write-up. A page loads the site's real stylesheets from `src/styles/`, a shared frame that lays the two pieces out as two screens, then its own `treatment.css`, which starts with its choices as tokens. View with `node serve.mjs` in `design/`, at `http://localhost:5180/treatments/`.
+
+  | | A: Instrument Sans | B: Newsreader | C: Geist Mono, tuned |
+  |---|---|---|---|
+  | Paragraphs | proportional sans, 16 to 20.8 px, frost-dim | serif with optical sizes, 18 to 23.8 px, frost; first paragraph after a heading 1.12 times larger | monospace kept, lighter (370), 14 to 18 px, frost-dim, line height 1.75 |
+  | Headings | Unbounded 560, frost | Unbounded 520, frost | Unbounded 600, frost |
+  | Ember | step numbers (small, monospace), key figures, the current number in the contents | step numbers (large, light Unbounded), key figures, the current number in the contents | step numbers (heading size, monospace), key figures, the current item in the contents |
+
+  All three keep monospace for small labels (navigation, contents, labels, footer, buttons, code), raise the write-up's stage headings to 22 to 24 px on phones (they were 16 px, no bigger than the paragraphs), and step the "How I work" titles up to 18 to 27 px. No new colours; haze is not used for text (2.95:1 on dusk).
+- **Capture script**: stages 5b and 5c; `--into <subfolder>`; `--shots-only` (the three screenshots, no recordings); `--reduced` (with `--shots-only`, screenshots with reduced motion).
+- **`design/serve.mjs`**: a read-only `/site/styles/` route to `src/styles/`, pointing each bare package `@import` at `design/node_modules/`, so the treatments use the live site CSS rather than a copy.
+
+### Checks
+
+- `src/` is unchanged on this branch (`git diff main -- src public astro.config.mjs` is empty), so `npm run check` results from stage 5 stand; check 2 does not scan `design/`. The treatment CSS still takes every colour and font from tokens.
+- Every treatment page at 2560×1440, 1920×1080 and 390×844: no console errors, no failed requests, no sideways overflow, and the intended fonts loaded (computed styles read back: for example B's paragraphs "Newsreader Variable" 20.6 px at 1920).
+- **Check 3 on each page**, Lighthouse 13.8.0 with default mobile settings, installed Chrome, three cold runs each (`runLighthouse` from `scripts/lighthouse.mjs`, against `node serve.mjs`):
+
+  | Page | Performance | Accessibility | Layout shift |
+  |---|---|---|---|
+  | current | 100 ×3 | 100 ×3 | 0 |
+  | A: Instrument Sans | 100 ×3 | 100 ×3 | 0.017 |
+  | B: Newsreader | 100 ×3 | 100 ×3 | 0 |
+  | C: Geist Mono, tuned | 100 ×3 | 100 ×3 | 0 |
+
+  Reports and log in `footage/stage-5b/lighthouse/`. A's small shift is Instrument Sans swapping in after first paint; if A is chosen, preload its latin file in 5c. Lighthouse cannot measure text over the sky's gradient, so contrast was worked out from the tokens: on night to dusk, frost 16.2 to 10.1, frost-dim 9.3 to 5.8, ember 11.2 to 7.0. All pass AA for body text.
+
+### Problems and fixes
+
+- **The measure.** The write-up's column was `64ch`, which suits monospace. With a proportional face a `ch` holds more letters, and A and B ran to about 100 to 110 characters a line. A and B now set it in `em` (34em and 31em, about 70 to 75 characters).
+- **Stage headings on phones** were 16 px (`--text-h2` at its 26 px floor × 0.62), smaller than B's 20 px paragraphs. Each treatment has a `--text-h2-prose` with a 22 to 24 px floor.
+- **Key figures** have no markup in the write-up. On the treatment pages they are wrapped in `<span class="fig">`, with the words unchanged. If a treatment that colours them is chosen, stage 5c needs a way to mark them in the Markdown without changing its words.
+- Node would not import Playwright from a Windows path (`C:/...`) in a scratch script; it needs a `file:///` URL.
+
+### Tools added
+
+| Tool | Gap it fills |
+|---|---|
+| Fontsource Newsreader 5.3.1 (in `design/`, SIL OFL) | B's paragraph font: a serif made for reading on screens, with optical sizes. Served from the site itself. |
+| Fontsource Instrument Sans (already in `design/` from stage 3a, SIL OFL) | A's paragraph font. |
+
+Nothing was added to the site itself. The chosen font moves to the root `package.json` in stage 5c.
+
+### Footage
+
+`footage/stage-5b/`. Run from `capture/`, with `node serve.mjs` running in `design/`: `node capture.mjs http://localhost:5180/treatments/<name>/ 5b --name treatment-<name>`, about 70 s each.
+
+| Page | Desktop 2560×1440 | Phone 1080×1920 |
+|---|---|---|
+| current | 4.1 s, 1.4 MB | 6.9 s, 2.9 MB |
+| A: Instrument Sans | 4.1 s, 1.3 MB | 7.0 s, 2.9 MB |
+| B: Newsreader | 4.2 s, 1.8 MB | 7.7 s, 3.3 MB |
+| C: Geist Mono, tuned | 4.1 s, 1.4 MB | 7.4 s, 3.0 MB |
+
+Plus full-page screenshots of each at 2560×1440, 1920×1080 and 390×844; `before/` and `before-reduced/` (above); `lighthouse/`; and `compare/`, labelled sheets of all four side by side for each screen at each viewport (`about_1920.png`, `writeup_390.png` and so on), with the single screenshots in `compare/raw/`.
+
+### For the owner at the checkpoint
+
+- Look at the treatments: `cd design`, `node serve.mjs`, then `http://localhost:5180/treatments/`. The links at the foot of each page switch between them. Or open the sheets in `footage/stage-5b/compare/`.
+- Pick one treatment, or parts of two (for example B's paragraphs with A's quieter colours). Choice and reasons go here.
