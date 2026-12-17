@@ -12,8 +12,11 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // The Worker picks the site by host name, so it must see every request.
-    "run_worker_first": true
+    // The Worker picks the site by host name, so it sees every page request.
+    // Astro's hashed files (scripts, fonts, videos) and the favicon skip it: asset
+    // requests are free and unlimited, while Worker runs count against the free
+    // plan's daily limit. That leaves about one Worker run per page view.
+    "run_worker_first": ["/*", "!/_astro/*", "!/favicon.svg"]
   },
   // Custom domains: Cloudflare creates the DNS records and certificates on deploy.
   "routes": [

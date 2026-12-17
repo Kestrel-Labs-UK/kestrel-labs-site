@@ -61,9 +61,7 @@ test("the stage 2 copy is not reachable on the main address", async () => {
   }
 });
 
-test("hashed build files are cached for a year, pages are not", async () => {
-  const asset = await get("https://kestrel-labs.co.uk/_astro/index.abc123.js");
-  assert.equal(asset.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
+test("main site pages pass through with the asset server's own headers", async () => {
   const page = await get("https://kestrel-labs.co.uk/");
   assert.equal(page.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
 });

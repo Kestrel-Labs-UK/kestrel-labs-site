@@ -1,6 +1,7 @@
 // The Cloudflare Worker in front of the site (wrangler.jsonc). It runs before
-// every asset (run_worker_first) because the static files alone cannot tell
-// hosts apart:
+// the assets (run_worker_first) because the static files alone cannot tell
+// hosts apart. Astro's hashed files under /_astro/ and the favicon skip it (see
+// wrangler.jsonc); their long cache header is set in public/_headers.
 //
 //   kestrel-labs.co.uk          the built site (dist/)
 //   www.kestrel-labs.co.uk      301 to the same path on kestrel-labs.co.uk
@@ -16,8 +17,6 @@ const APEX = "kestrel-labs.co.uk";
 const WWW = `www.${APEX}`;
 const BEFORE = `before.${APEX}`;
 const BEFORE_DIR = "/_before/";
-
-const IMMUTABLE = "public, max-age=31536000, immutable";
 
 export default {
   async fetch(request, env) {
@@ -36,14 +35,7 @@ export default {
     // The stage 2 copy is only reachable on its own address.
     if (url.pathname === BEFORE_DIR.slice(0, -1) || url.pathname.startsWith(BEFORE_DIR)) return notFound();
 
-    const response = await env.ASSETS.fetch(request);
-    // Astro puts a content hash in every file name under /_astro/, so these never change.
-    if (response.ok && url.pathname.startsWith("/_astro/")) {
-      const cached = new Response(response.body, response);
-      cached.headers.set("Cache-Control", IMMUTABLE);
-      return cached;
-    }
-    return response;
+    return env.ASSETS.fetch(request);
   },
 };
 

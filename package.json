@@ -17,7 +17,8 @@
     "check": "node scripts/check.mjs",
     "build:deploy": "astro build && node scripts/add-before.mjs && npm run test:worker",
     "test:worker": "node --test worker/",
-    "deploy:dry-run": "wrangler deploy --dry-run"
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "check:live": "node scripts/check-live.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

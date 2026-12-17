@@ -471,3 +471,105 @@ The owner approved the whole site as version 1 on 16 December 2026, reviewed in 
 
 - First name: "Luke", as shown on About, which the owner reviewed.
 - Write-up: kept as drafted for now. Its line "then edited by me" was removed, because no edit has happened yet. Add it back if the owner edits the write-up.
+
+## Stage 5: Deploy (17 December 2026)
+
+### Built
+
+- **One Cloudflare Worker, `kestrel-labs-site`**, serves all three addresses from the static build (`wrangler.jsonc`, `worker/index.js`):
+
+  | Address | What it serves |
+  |---|---|
+  | `https://kestrel-labs.co.uk` | the site (`dist/`) |
+  | `https://www.kestrel-labs.co.uk` | 301 to the same path and query on `kestrel-labs.co.uk` |
+  | `https://before.kestrel-labs.co.uk` | the stage 2 site, `before/index.html` byte for byte; any other path is a 404, as in stage 2 |
+  | any `http://` address | 301 to `https://`, `www` straight to the main address |
+
+  The stage 2 copy lives at `dist/_before/` in the deploy and is a 404 on the main address. The three custom domains are declared in `wrangler.jsonc`, so Cloudflare created their DNS records and certificates on the first deploy; the zone had no records for them before.
+- **Deploy build**, `npm run build:deploy` (Wrangler runs it before every deploy): `astro build`, then `scripts/add-before.mjs` copies `before/index.html` into `dist/_before/` and refuses to if its SHA-256 is not the one recorded in stage 2, then the Worker's routing tests (`worker/index.test.mjs`, 8 tests, `npm run test:worker`). A failure anywhere stops the deploy. `.gitattributes` already keeps `before/` out of line-ending conversion, so Cloudflare's Linux checkout gets the same bytes.
+- **Worker runs kept to about one per page view.** The Worker runs first for page requests, because only it can tell the hosts apart, but not for `/_astro/*` (every script, font and video Astro builds, all with a content hash in the name) or the favicon. Those come straight from the asset server, which is free and unlimited; Worker runs count against the free plan's 100,000 a day. `public/_headers` gives `/_astro/*` a one-year immutable cache. Side effect, harmless: those hashed files also answer on the `www` and `before` hosts.
+- **Web Analytics**: the owner turned on Cloudflare Web Analytics for the zone with automatic setup, so Cloudflare adds its snippet to pages as they are served; nothing was added to the site's source, and local checks are unaffected. On `before.` the Worker sends `Cache-Control: no-transform`, which stops the injection: the stage 2 site is served unchanged and is not counted. Remove that header if the owner wants its visits counted.
+- **`npm run check:live`**, `scripts/check-live.mjs`: the stage 5 evidence as a repeatable check against the live site. Each page byte for byte against a local build of the same commit, `before.` against the stage 2 hash, five redirect cases, and in a real browser, the analytics report on each page (judged while the page is still open), none on `before.`, and no console errors.
+- **Cloudflare's Claude Code plugin** (`cloudflare@cloudflare`, from the `cloudflare/skills` marketplace), project scope, as the spec lists for stage 5. Its `wrangler`, `cf-cli`, `frameworks-on-cloudflare` and `workers-best-practices` skills were read for this stage. Its MCP server needs the owner's OAuth and was not connected; nothing in this stage needed Cloudflare API access from Claude.
+
+### The owner's steps
+
+Done by the owner in their own browser; no password or token passed through the session. Workers & Pages, Create application, import from GitHub: Cloudflare's GitHub app installed on `Kestrel-Labs-UK` for `kestrel-labs-site` only, Worker name `kestrel-labs-site`, build command empty (Wrangler runs `build.command`), deploy command `npx wrangler deploy`, production branch `main`. Then Web Analytics, add site, `kestrel-labs.co.uk`, automatic setup. The first deploy ran when the repo was connected, from commit 6c9e6a1.
+
+### Why Wrangler and not `cf`
+
+Cloudflare's plugin recommends its new `cf` CLI (1.0) over Wrangler for projects with no Cloudflare config. Not used: Workers Builds' documentation only gives Wrangler deploy commands, Cloudflare's Astro guide deploys a static Astro site with `wrangler.jsonc`, and `cloudflare.config.ts` has no assets directory, so a Worker script in front of a prebuilt `dist/` is not expressible without moving the build to Vite's plugin.
+
+### Not taken from the best-practice skill
+
+It says to turn on Workers Logs and Traces for production. Not done: they record every visitor's request, and the spec allows Web Analytics and no other tracking. Turn them on briefly if a production fault ever needs them.
+
+### Checks
+
+Local, before the first push (`node --test worker/`, `wrangler deploy --dry-run`, `wrangler dev` with the real assets): every host and path above behaves as listed. `wrangler dev` rewrites request URLs to the first route's host over http, so each host was tested with `--local-protocol https --local-upstream <host>`.
+
+`npm run check` on the final code (after the Worker-runs fix): PASS. Build exit 0; tokens 26 files, 0 problems; console 9 of 9; reduced motion 9 of 9; screen sizes 30 of 30; Lighthouse three cold runs per page, all performance 100 and accessibility 100. Log: `footage/stage-5/stage5-final-check.log`.
+
+Live, against commit 6c9e6a1 (`npm run check:live`, all 13 rows PASS):
+
+| Check | Result |
+|---|---|
+| `/`, `/about/`, `/projects/` | 200, byte for byte the same as a local `astro build` of the same commit, so Cloudflare's Linux build matches Windows |
+| `before.kestrel-labs.co.uk` | 200, 26,511 bytes, SHA-256 `8bfb6441f85a…`, the stage 2 hash |
+| `https://www.` `/` and `/projects/?from=check`, `http://www.` `/about/`, `http://` main, `http://before.` | each one 301 to the right `https://` address |
+| Analytics on each main page | beacon script from `static.cloudflareinsights.com`, then `POST https://kestrel-labs.co.uk/cdn-cgi/rum` 204 |
+| Analytics on `before.` | no requests |
+| Console errors | none on any page |
+
+The spec review subagent separately measured the report firing about 10 ms after `load`, no cookies or local storage, and the same `before.` bytes under desktop Chrome and iPhone Safari user agents.
+
+**Check 3 live**, Lighthouse 13.8.0, default mobile settings, installed Chrome, three cold runs per page (`node scripts/lighthouse.mjs https://kestrel-labs.co.uk/`):
+
+| Page | Performance | Accessibility | First paint | Largest paint | Blocking | Layout shift |
+|---|---|---|---|---|---|---|
+| `/` | 99, 99, 99 | 100 ×3 | 0.9 s | 2.2 s | 0 ms | 0 to 0.002 |
+| `/about/` | 100 ×3 | 100 ×3 | 0.9 s | 0.9 s | 0 ms | 0.019 to 0.024 |
+| `/projects/` | 100 ×3 | 100 ×3 | 0.9 s | 1.7 to 1.8 s | 0 ms | 0 |
+
+Home's largest paint is 2.2 s live against 1.8 s locally: the real network. Lighthouse's final screenshot shows the glass kestrel drawn. Reports in `footage/stage-5/lighthouse-live/`.
+
+### Spec review
+
+The review subagent from SPEC.md found no gaps in what is due at stage 5. It confirmed the Linux build path (lockfile has the linux-x64 builds of every native package; `.node-version` 24 meets Astro's minimum; only esbuild and workerd have install scripts, and neither is needed for the build) and that the first deploy ran the whole build command, tests included. It raised:
+
+- **Risk, fixed:** the Worker first ran on every request (`run_worker_first: true`), about 10 to 17 runs per page view, so the free plan's daily limit would be reached at roughly 6,000 to 7,000 page views a day, after which Cloudflare shows an error instead of the site. Plausible on the day the video goes out. Now about one run per page view (see Built).
+- **Fixed:** `check:live` closed the page before judging the analytics report, so a report sent only on leaving would have passed.
+- **Left:** unknown paths on the main site get an empty 404 with no page. The spec asks for no 404 page.
+
+### Footage
+
+`footage/stage-5/`, captured from the live site (commit 6c9e6a1). Run from `capture/`: `node capture.mjs https://kestrel-labs.co.uk/ 5 --name home`, the same for `/about/` (`about`), `"https://kestrel-labs.co.uk/projects/?capture"` (`projects`) and `https://before.kestrel-labs.co.uk/` (`before-live`).
+
+| Page | Desktop 2560×1440 | Phone 1080×1920 | Time to run |
+|---|---|---|---|
+| Home | 13.8 s, 15 MB | 15.8 s, 8.0 MB | 4 min 9 s |
+| About | 4.1 s, 1.7 MB | 6.4 s, 2.5 MB | 1 min 6 s |
+| Projects | 10.9 s, 8.4 MB | 22.0 s, 17 MB | 3 min 38 s |
+| Before (live) | 6.7 s, 2.6 MB | 20.7 s, 6.4 MB | 3 min 45 s |
+
+Plus full-page screenshots of each at 2560×1440, 1920×1080 and 390×844, the live Lighthouse reports, and the check logs. Same lengths as the 4b and stage 2 recordings. Frames from the middle show the 3D running from the live host (the before panel shattering on Home, the clips moving in the Projects window).
+
+### Tools added
+
+| Tool | Gap it fills |
+|---|---|
+| Cloudflare's Claude Code plugin (project scope) | Spec, stage 5. Current Cloudflare guidance; its skills shaped the CLI choice and the Worker review. |
+| Wrangler 4.175.0 (dev) | Builds and deploys the Worker and its assets; Workers Builds runs it on every push. Pinned so the build uses the version tested here. |
+| Cloudflare Workers Builds (dashboard) | Deploy on every push to `main`, without a token stored in GitHub. |
+| Cloudflare Web Analytics | Visitor counting (spec), no cookies. |
+
+### Problems and fixes
+
+- **The Worker would not start in `wrangler dev`**: "Incorrect type for map entry 'APEX'". workerd treats every named export of the main module as an entry point, so exported constants broke it. The dry run had not caught it. Constants are now module-private.
+- **`wrangler dev` sent every request to https.** It rewrites the URL to the first route's host over http, so the Worker's http-to-https rule fired. Dev-only; tested per host with the flags above.
+- **`npm run check` clears `check-results/`**, which deleted a log written there mid-run. Logs now go to `footage/stage-5/`.
+- **`curl` showed no analytics snippet.** Cloudflare injects it only for browser requests; with a browser user agent the page is 15,911 bytes against 15,544, and the browser test confirms the report.
+- **No GitHub status on 6c9e6a1.** That deploy came from connecting the repo, not from a push.
+
+### Push-triggered deploy
+
