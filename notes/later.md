@@ -1,6 +1,6 @@
 # Later
 
-Ideas that came up during the revision (stages 5b and 5c) but are not among stage 5c's five items. Per SPEC.md they are not built in this revision unless they are faults. Each says who raised it, when, and why it waits.
+Ideas that came up during the revision (stages 5b and 5c) but are not among stage 5c's items (five at first, seven after the owner's SPEC change). Per SPEC.md they are not built in this revision unless they are faults. Each says who raised it, when, and why it waits.
 
 ## Projects write-up: empty space beside the text
 

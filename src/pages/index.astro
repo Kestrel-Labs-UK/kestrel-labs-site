@@ -18,6 +18,9 @@ const tools = [
   { part: "band", name: "Cloudflare", job: "serves the site" },
 ];
 
+// The one prompt that made the "before" site (stage 2), exactly as typed.
+const prompt = "Build a website for Kestrel Labs, a brand about building software with Claude Code";
+
 const hintMouse = "Move your pointer through the kestrel.";
 const hintTouch = "Drag a finger through the kestrel.";
 const hintRest = "It holds its place, like the real one in a strong wind.";
@@ -53,6 +56,9 @@ const method = [
 
       <section class="before" aria-labelledby="before-title">
         <div class="before-inner">
+          {/* The stage 2 prompt, word for word (SPEC.md, stage 5c item 2). It types itself
+              out with the scroll as the before site assembles; still with reduced motion. */}
+          <p class="prompt"><span class="sr-only">The prompt: </span><span class="prompt-mark" aria-hidden="true">&gt;</span><span class="prompt-text">{prompt}</span></p>
           <div class="before-copy">
             <div class="beat beat-1">
               <h2 id="before-title">It started as one prompt.</h2>

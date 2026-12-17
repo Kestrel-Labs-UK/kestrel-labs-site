@@ -1,7 +1,9 @@
 ---
 // About (SPEC.md, "The site"): starts with the owner's line, gives their first
-// name, no employer details. The large outline mark draws itself as the page
-// is scrolled, the scroll version of the logo's drawing on load.
+// name, no employer details. "How I work" is a full-width piece in three steps
+// (stage 5c, item 3): as each step arrives on scroll, its part of the kestrel
+// outline draws and its facets fill in with their solid shades, so by the third
+// step the outline has become the solid kestrel (item 7).
 import Base from "../layouts/Base.astro";
 import Mark from "../components/Mark.astro";
 import "../styles/inner.css";
@@ -18,31 +20,30 @@ const principles = [
 ---
 <Base title="About" description="One UK developer learning to build properly with Claude Code, in public.">
   <div class="page-sky" aria-hidden="true"></div>
-  <main id="top" class="wrap about">
-    <div class="about-mark-col" aria-hidden="true">
-      <div class="about-mark"><Mark variant="large" /></div>
-    </div>
+  <main id="top" class="about">
+    <header class="wrap page-head">
+      <p class="eyebrow">About</p>
+      <h1 class="page-title">One UK developer learning to build properly with Claude Code, in public.</h1>
+      <p class="page-intro">I'm {firstName}. Kestrel Labs is where I build software with Claude Code and show exactly how it was made: the plan, the mistakes, and every tool used.</p>
+    </header>
 
-    <div class="about-body">
-      <header class="page-head">
-        <p class="eyebrow">About</p>
-        <h1 class="page-title">One UK developer learning to build properly with Claude Code, in public.</h1>
-        <p class="page-intro">I'm {firstName}. Kestrel Labs is where I build software with Claude Code and show exactly how it was made: the plan, the mistakes, and every tool used.</p>
-      </header>
-
-      <section class="about-section" aria-labelledby="how-title">
-        <h2 id="how-title" data-rise>How I work</h2>
-        <ol class="principles">
+    <section class="how" aria-labelledby="how-title">
+      <div class="how-stage">
+        <h2 id="how-title" class="how-title">How I work</h2>
+        <div class="how-mark" aria-hidden="true"><Mark variant="large" facets /></div>
+        <ol class="steps">
           {principles.map((p, i) => (
-            <li data-rise>
-              <span class="principle-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
             </li>
           ))}
         </ol>
-      </section>
+      </div>
+    </section>
 
+    <div class="wrap about-more">
       <section class="about-section" aria-labelledby="why-title">
         <h2 id="why-title" data-rise>Why a kestrel</h2>
         <p class="about-lead" data-rise>A kestrel holds still in a strong wind while it works out exactly where to go. Look hard first, then move.</p>

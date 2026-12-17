@@ -3,12 +3,17 @@
 // geometry (src/scripts/kestrel/mark.js) and the tail band filled in ember.
 // Lines are currentColor, the band is the ember token (DESIGN.md, Logo).
 // "nav" is the drawn-on-load logo; "large" is the thin-stroke version for big sizes.
+// With `facets`, the 13 solid facets sit under the outline in their shades (the
+// same as the favicon and the solid 3D bird); About fills them in on scroll.
+import { PARTS } from "../scripts/kestrel/mark.js";
+
 interface Props {
   variant?: "nav" | "large";
+  facets?: boolean;
   class?: string;
   [attribute: string]: unknown;
 }
-const { variant = "nav", class: className, ...rest } = Astro.props;
+const { variant = "nav", facets = false, class: className, ...rest } = Astro.props;
 const stroke = variant === "nav" ? 2.4 : 0.8;
 const OUTLINE = [
   "50,6 54.5,11.5 50,17 45.5,11.5",
@@ -18,8 +23,17 @@ const OUTLINE = [
   "45.5,54 50,60 54.5,54 58,79 58.6,84.5 50,89 41.4,84.5 42,79",
 ];
 const BAND = "42,79 50,82 58,79 58.6,84.5 50,89 41.4,84.5";
+// Facet shades (DESIGN.md, The 3D piece): head, left body half and tips frost; right
+// body half, inner wings and left tail half frost-dim; mid wings and right tail half haze; band ember.
+const SHADE = { head: "frost", "body-l": "frost", "body-r": "dim", wing: "dim", wing2: "haze", tip: "frost", "tail-l": "dim", "tail-r": "haze", band: "ember" };
+const shadeOf = (p: { id: string; role: string }) => SHADE[(p.role === "body" || p.role === "tail" ? p.id : p.role) as keyof typeof SHADE];
 ---
 <svg class={className} viewBox="-2 0 104 92" aria-hidden="true" {...rest}>
+  {facets && (
+    <g class="mark-facets">
+      {PARTS.map((p) => <polygon class={`facet facet-${shadeOf(p)}`} data-part={p.id} points={p.pts.map((q) => q.join(",")).join(" ")} />)}
+    </g>
+  )}
   <g class="mark-lines" fill="none" stroke="currentColor" stroke-width={stroke} stroke-linejoin="round">
     {OUTLINE.map((points) => <polygon points={points} />)}
   </g>

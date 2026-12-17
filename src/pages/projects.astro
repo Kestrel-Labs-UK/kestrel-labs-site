@@ -2,7 +2,9 @@
 // Projects (SPEC.md, "The site"): one entry in version 1, this website. In order:
 // the project window (the two scroll-through recordings side by side), the
 // write-up (the blog; drafted from notes/build-log.md), and the credits list.
+import { getImage } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import Mark from "../components/Mark.astro";
 import "../styles/inner.css";
 import "../styles/projects.css";
 import * as WriteUp from "../writeups/this-website.md";
@@ -41,6 +43,47 @@ const facts = [
 ];
 
 const headings = WriteUp.getHeadings().filter((h) => h.depth === 2);
+
+// One image per stage, from that stage's own captures (stage 5c, item 4; made by
+// scripts/build-stage-images.mjs). On phones and tablets each sits in the text under
+// its stage's heading; on desktop the panel beside the text shows the current one
+// (item 6), and the change between two breaks into shards (item 7).
+import stage1 from "../assets/captures/stage-1.webp";
+import stage2 from "../assets/captures/stage-2.webp";
+import stage3a from "../assets/captures/stage-3a.webp";
+import stage3b from "../assets/captures/stage-3b.webp";
+import stage4a from "../assets/captures/stage-4a.webp";
+import stage4b from "../assets/captures/stage-4b.webp";
+const stageImages = [
+  { stage: "stage-1-", src: stage1, caption: "Stage 1, from the screen recording",
+    alt: "A frame from the stage 1 screen recording: Claude reports that it checked whether OBS changes the voice and it does not, with what it measured." },
+  { stage: "stage-2-", src: stage2, caption: "Stage 2, the one-prompt site",
+    alt: "The first screen of the one-prompt site: the headline 'We build software with Claude Code, and teach your team to do it well', a cartoon kestrel over a wheat field, then a white section of four steps." },
+  { stage: "stage-3a-", src: stage3a, caption: "Stage 3a, directions A, B and C",
+    alt: "The three directions side by side: A, a solid grey kestrel in pieces on pale grey; B, a kestrel of glass shards in a dusk sky; C, a flat black kestrel on a dotted blue print." },
+  { stage: "stage-3b-", src: stage3b, caption: "Stage 3b, the rough version",
+    alt: "The rough version mid-scroll: the panel showing the one-prompt site breaks into glass shards beside the heading 'Then every piece was rebuilt.'" },
+  { stage: "stage-4a-", src: stage4a, caption: "Stage 4a, Home",
+    alt: "Home's second scene: the kestrel apart in solid pieces, with labels naming Claude Code, Astro, GSAP and Lenis, Three.js and Cloudflare." },
+  { stage: "stage-4b-", src: stage4b, caption: "Stage 4b, this page",
+    alt: "The top of this page at stage 4b: the title, the facts, and the window with the before and after sites side by side." },
+];
+const figures = await Promise.all(stageImages.map(async (f) => {
+  const img = await getImage({ src: f.src, widths: [640, 1024, 1600], format: "webp", quality: 80, sizes: "(max-width: 1100px) 100vw, 1600px" });
+  return { ...f, img, full: img.src };
+}));
+
+// The write-up's HTML, cut at each stage heading so a stage's figure can follow its
+// heading. The words are the Markdown's own, unchanged.
+const html = await WriteUp.compiledContent();
+const sections = html.split(/(?=<h2 id=")/).filter((part) => part.trim()).map((part) => {
+  const id = part.match(/^<h2 id="([^"]+)"/)?.[1] ?? "";
+  const headEnd = part.indexOf("</h2>") + "</h2>".length;
+  const figure = figures.find((f) => id.startsWith(f.stage));
+  return { id, head: id ? part.slice(0, headEnd) : "", body: id ? part.slice(headEnd) : part, figure };
+});
+// What the desktop panel shows for each section: a stage's image, or the kestrel before the first stage and after the last.
+const panelFor = Object.fromEntries(sections.map((s) => [s.id, s.figure ? figures.indexOf(s.figure) : -1]));
 
 // Every tool used, linked (SPEC.md). Grouped by the job it did.
 const credits = [
@@ -130,21 +173,48 @@ const credits = [
 
     {/* ---------- the write-up ---------- */}
     <section class="wrap writeup" aria-labelledby="writeup-title">
-      <aside class="toc">
-        <h2 id="writeup-title" class="label">The write-up</h2>
-        <nav aria-label="Write-up sections">
-          <div class="toc-list">
-          <span class="toc-progress" aria-hidden="true"></span>
-          <ol>
-            {headings.map((h, i) => (
-              <li><a href={`#${h.slug}`} data-toc={h.slug}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{h.text}</a></li>
-            ))}
-          </ol>
+      <aside class="writeup-panel">
+        <div class="toc">
+          <h2 id="writeup-title" class="label">The write-up</h2>
+          <nav aria-label="Write-up sections">
+            <div class="toc-list">
+            <span class="toc-progress" aria-hidden="true"></span>
+            <ol>
+              {headings.map((h, i) => (
+                <li><a href={`#${h.slug}`} data-toc={h.slug}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{h.text}</a></li>
+              ))}
+            </ol>
+            </div>
+          </nav>
+        </div>
+        {/* Desktop only: the current stage's image. The same images, with their alt text,
+            sit in the text (visually hidden at desktop, so screen readers still reach them),
+            so this one is hidden from screen readers. Above 1100 px the in-text images ask
+            for the 1600 px file, the one the panel uses, so nothing downloads twice. */}
+        <div class="panel" aria-hidden="true" data-panel={JSON.stringify(panelFor)}
+          data-images={JSON.stringify(figures.map((f) => ({ src: f.full, caption: f.caption })))}>
+          <div class="panel-frame">
+            <div class="panel-screen" data-showing="mark">
+              <Mark variant="large" facets class="panel-mark" />
+              <img class="panel-img" alt="" width="1600" height="900" decoding="async" hidden />
+            </div>
           </div>
-        </nav>
+          <div class="panel-caption">The plan</div>
+        </div>
       </aside>
       <article class="prose">
-        <WriteUp.Content />
+        {sections.map((sec) => (
+          <>
+            <Fragment set:html={sec.head} />
+            {sec.figure && (
+              <figure class="stage-figure">
+                <img src={sec.figure.img.src} srcset={sec.figure.img.srcSet.attribute} sizes={sec.figure.img.attributes.sizes} width="1600" height="900" alt={sec.figure.alt} loading="lazy" decoding="async" />
+                <figcaption>{sec.figure.caption}</figcaption>
+              </figure>
+            )}
+            <Fragment set:html={sec.body} />
+          </>
+        ))}
       </article>
     </section>
 

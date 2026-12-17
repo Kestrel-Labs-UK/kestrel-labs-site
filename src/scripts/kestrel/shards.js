@@ -20,7 +20,7 @@ export function rng(seed) {
 }
 
 const area2 = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
-const centroid = (t) => [(t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][1] + t[1][1] + t[2][1]) / 3];
+export const centroid = (t) => [(t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][1] + t[1][1] + t[2][1]) / 3];
 const ccw = (t) => (area2(...t) < 0 ? [t[0], t[2], t[1]] : t);
 
 // Part centres and exploded offsets, for the callouts.
@@ -32,7 +32,7 @@ export const PART_INFO = Object.fromEntries(PARTS.map((p) => {
 
 // The panel: a jittered grid, each cell cut on a random diagonal. Coordinates are
 // -0.5..0.5 on both axes (y up); the shader scales them to the panel's size.
-function panelTriangles(cols, rows, rand) {
+export function panelTriangles(cols, rows, rand) {
   const grid = [];
   for (let j = 0; j <= rows; j++) {
     for (let i = 0; i <= cols; i++) {
@@ -81,7 +81,7 @@ export function birdTriangles(count, rand) {
 // Sort into bands top to bottom, then left to right inside each band, so a
 // shard's two shapes sit in roughly the same place: the morph reads as the page
 // breaking up and re-forming, not as noise.
-function banded(list, bandSize, pos) {
+export function banded(list, bandSize, pos) {
   const byY = [...list].sort((a, b) => pos(b)[1] - pos(a)[1]);
   const out = [];
   for (let i = 0; i < byY.length; i += bandSize) out.push(...byY.slice(i, i + bandSize).sort((a, b) => pos(a)[0] - pos(b)[0]));
@@ -89,7 +89,7 @@ function banded(list, bandSize, pos) {
 }
 
 // Turn the bird triangle's corner order so each corner meets the nearest panel corner.
-function alignCorners(birdPts, panelPts, aspect) {
+export function alignCorners(birdPts, panelPts, aspect) {
   const norm = (pts, sx, sy) => { const c = centroid(pts); const v = pts.map(([x, y]) => [(x - c[0]) * sx, (y - c[1]) * sy]); const s = Math.max(...v.map((q) => Math.hypot(...q))) || 1; return v.map(([x, y]) => [x / s, y / s]); };
   const pb = norm(birdPts, 1, 1), pp = norm(panelPts, 1, aspect);
   let best = birdPts, bestD = Infinity;

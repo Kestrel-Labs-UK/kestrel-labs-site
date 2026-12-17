@@ -2,6 +2,8 @@
 
 Frozen at the stage 3b checkpoint. Stage 4a builds the site from this file, `tokens.css` and the reference screenshots in `reference/`. Check 6 compares the finished site against them.
 
+Revised in stage 5c (17 December 2026): the owner's chosen text treatment, A (Instrument Sans, `design/treatments/a-instrument/`), is written into "Colour", "Type" and the tokens, and the revision's new pieces into "Motion". `tokens.css` here and `src/styles/tokens.css` are the same file.
+
 The direction is B, "hover", with A's exploded labels as the second scroll scene (owner's choice at stage 3a). The idea: a kestrel holds still in moving air. Everything is quiet around one loud thing, a kestrel made of glass shards.
 
 The rough version that proves it is `proof/` (run it with `npm run proof:dev` in `design/`).
@@ -19,14 +21,25 @@ The rough version that proves it is `proof/` (run it with `npm run proof:dev` in
 | `--color-haze` | `#6E80B9` | Horizon; the closing band |
 | `--color-frost` | `#EEF2FB` | Text and the glass on dark; light buttons |
 | `--color-frost-dim` | `#AEB9D9` | Quiet text, idle links, second facet shade |
-| `--color-ember` | `#FFBE7A` | The last of the sun: tail band, the one rule beside the hint, callout dots, the rim light in 3D. Never text. |
+| `--color-ember` | `#FFBE7A` | The last of the sun: tail band, the one rule beside the hint, callout dots, the rim light in 3D. On text only as `--ink-accent` (below). |
 | `--color-white` | `#FFFFFF` | Hover state of a frost button only |
 
 Rules:
 
-- Cold blues with one warm light. Ember appears in small amounts only; if a screen has more than one ember element besides the tail band, remove one.
+- Cold blues with one warm light. Ember appears in small amounts only. On text it marks the few things worth finding: About's step numbers, the write-up's key figures, the current place in the contents, and the prompt's mark and caret on Home. Never on paragraphs or links.
 - The sky behind every scroll scene: `linear-gradient(night 0%, dusk 60%, mix(dusk 55%, haze) 100%)` with an ember glow at 22% strength rising from below the bottom edge. The horizon was darkened from plain haze in stage 3b so body text at the bottom of the screen passes contrast (see below).
 - Translucent colours are made with `color-mix(in srgb, var(--token) N%, transparent)`, never with a written rgba value.
+
+Text colours (stage 5c, treatment A). Each kind of text takes its colour from one token:
+
+| Token | Value | Use |
+|---|---|---|
+| `--ink-heading` | frost | Headings, bold words in text |
+| `--ink-text` | frost-dim | Paragraphs on About and Projects, so the frost headings stand clear of them. Home's text over the sky stays frost: frost-dim would fall under 4.5:1 at the horizon |
+| `--ink-label` | frost-dim | Small monospace labels |
+| `--ink-accent` | ember | Step numbers, key figures, the place in the contents |
+
+Haze is never text on the sky (2.95:1 on dusk).
 
 Contrast, measured (WCAG ratio):
 
@@ -39,26 +52,32 @@ Contrast, measured (WCAG ratio):
 | night on haze (closing band) | 4.7 |
 | frost on the sky's lightest point behind text (sampled from screenshots, 1920×1080 and phone) | 4.7 |
 | frost on plain haze | 3.4: not allowed for body text |
+| ember on night / on dusk | 11.2 / 7.0 |
 
 ## Type
 
-Two families, both free (SIL Open Font License), self-hosted from Fontsource, variable weight, latin subsets load first:
+Three families, all free (SIL Open Font License), self-hosted from Fontsource, variable weight, latin subsets load first:
 
-- **Unbounded** (`--font-display`): headings, the wordmark, callout names. Wide, geometric, slightly soft; it reads as engineered without looking like a terminal.
-- **Geist Mono** (`--font-body`): body text, navigation, buttons, small labels. The site is about code; the mono body is the second voice.
+- **Unbounded** (`--font-display`): headings, the wordmark, callout names, About's step numbers. Wide, geometric, slightly soft; it reads as engineered without looking like a terminal.
+- **Instrument Sans** (`--font-text`, from stage 5c): paragraphs and all running text. A proportional sans that reads easily at length; its latin file is preloaded so nothing shifts when it arrives.
+- **Geist Mono** (`--font-label`; `--font-body` before stage 5c): navigation, buttons, the footer, small labels, the contents list, code, and the prompt on Home. The site is about code; the monospace stays as its second voice, in small doses.
 
 | Token | Value | Use |
 |---|---|---|
 | `--text-hero` | `clamp(30px, 3.7vw, 104px)` | Hero headline, weight 480, line height 1.04, tracking -0.035em |
 | `--text-h2` | `clamp(26px, 2.9vw, 84px)` | Scene headings, line height 1.1, tracking -0.03em |
 | `--text-h2-band` | `clamp(30px, 4vw, 112px)` | Closing band heading, weight 500, line height 1, tracking -0.04em |
-| `--text-h3` | `clamp(16px, 0.55vw + 10px, 24px)` | Callout names, weight 500 |
-| `--text-body` | `clamp(14px, 0.4vw + 9.5px, 19px)` | Body, line height 1.55 |
-| `--text-small` | `clamp(12px, 0.3vw + 8px, 16px)` | Callout jobs |
+| `--text-h2-prose` | `clamp(24px, 2.1vw, 60px)` | The write-up's stage headings |
+| `--text-h3` | `clamp(19px, 0.8vw + 10px, 32px)` | Step titles, callout names, credit names |
+| `--text-body` | `clamp(17px, 0.5vw + 10.4px, 24px)` | Paragraphs: 17 / 20 / 23.2 px at 390 / 1920 / 2560, line height 1.6 |
+| `--text-small` | `clamp(12px, 0.3vw + 8px, 16px)` | Small labels, callout jobs, captions |
+| `--text-toc` | `clamp(13px, 0.3vw + 9.5px, 19px)` | The write-up's contents list |
+| `--text-step` | `clamp(56px, 6vw, 168px)` | About's step numbers, Unbounded weight 300, ember |
+| `--text-prompt` | `clamp(15px, 2vw, 56px)` | The one prompt, set large on Home |
 | `--text-nav` | `clamp(13px, 0.3vw + 9px, 17px)` | Navigation, footer |
 | `--text-wordmark` | `clamp(13px, 0.42vw + 8px, 19px)` | Wordmark: weight 560, tracking 0.06em, capitals (the only capitals on the site) |
 
-Headlines use `text-wrap: balance`. Reading text stays under about 40 characters a line in side columns and 60 in full columns.
+Headings use weight 560 (`--weight-heading`); the hero headline keeps 480. Headlines use `text-wrap: balance`. Long reading text is held to `--measure` (34em, about 70 to 75 characters a line).
 
 ## Space and layout
 
@@ -84,11 +103,21 @@ Short and hard-eased for the interface, physical for the 3D, scrubbed for scroll
 | `--dur-entrance` | 1 s | Headline and intro on load |
 | `--dur-draw` | 1.4 s | The logo outline drawing itself |
 | `--dur-fade-3d` | 1.2 s | The canvas fading in once drawn |
+| `--dur-shatter` | 1.1 s | Projects: one stage image breaking into the kestrel and assembling the next |
 | `--scroll-lag` | 0.1 | Share of the distance the 3D closes each frame when following the scroll |
 
 - **One entrance:** the logo outline draws itself (stagger 0.08 s), the ember band fades in at 0.9 s, the headline rises 24 px and fades in from 0.1 s, the intro fades in from 0.4 s. Nothing else animates on load. The headline is HTML and paints at once; the 3D fades in when ready. No loading screen.
 - **Scroll:** Lenis smooth scrolling (lerp 0.1) driving GSAP ScrollTrigger. Scene text is scrubbed (moves with the scroll, no easing of its own): 30 px rise and fade in, 30 px rise and fade out.
 - **Hover:** links change colour; pill buttons brighten and grow to 1.03.
+- **Scrubbed text uses opacity, never visibility,** so text that has not risen yet stays readable to screen readers and its links stay focusable (stage 5c).
+
+### Added in stage 5c
+
+| Where | What moves | With reduced motion |
+|---|---|---|
+| Home, scene 1 | The stage 2 prompt, set large in monospace above the heading, types itself out with the scroll as the before site assembles; an ember caret follows the last letter. Phones show it under the panel when the screen is at least 740 px tall. | The prompt is simply there |
+| About, "How I work" | Pinned for about two and a half screens. Each of the three steps rises in, its part of the kestrel outline draws (head and body, then wings, then tail), then that part's facets fill in with their solid shades, so by the third step the outline is the solid kestrel. On phones the steps take turns in one place. | The steps in a row (stacked on phones) and the kestrel solid |
+| Projects, the write-up | A panel in the left columns holds the contents list and the current stage's image. When the stage changes, the image breaks into Home's own shards, which gather into the kestrel's 13 facets and fly out again as the next image (`--dur-shatter`, 1.1 s). The kestrel shows before the first stage and after the last. Phones and tablets have no panel: each image sits in the text under its stage heading. | The image is swapped without moving |
 
 ### The 3D piece
 
@@ -105,7 +134,7 @@ One shard system, about 440 glass shards on desktop and 240 on phones, each a th
 Rules for the piece:
 
 - Lit by a cool moon light from above left and the ember sun low behind on the right; it reflects a sky worked out in the shader from the colour tokens.
-- Facet shades when solid: head, left body half and tips frost; right body half, inner wings and left tail half frost-dim; mid wings and right tail half haze; tail band ember.
+- Facet shades when solid: head, left body half and tips frost; right body half, inner wings and left tail half frost-dim; mid wings and right tail half haze; tail band ember. The same shades are used wherever the solid mark appears: the favicon, About's kestrel and the Projects panel (`Mark.astro` with `facets`).
 - Text never goes inside the canvas. The callouts are HTML labels placed beside the pieces.
 - Performance: per-frame motion runs in the vertex shader, and the whole piece runs in a web worker on an OffscreenCanvas, so the page's main thread only sends scroll and pointer numbers. Browsers without OffscreenCanvas run it on the main thread.
 

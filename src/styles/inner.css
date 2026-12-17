@@ -35,7 +35,7 @@
 .page-head { padding-top: calc(var(--nav-h) + clamp(48px, 12vh, 200px)); padding-bottom: clamp(40px, 8vh, 140px); row-gap: var(--space-3); }
 .eyebrow {
   grid-column: 1 / -1; display: flex; align-items: center; gap: 0.9em;
-  font-size: var(--text-small); color: var(--color-frost-dim); letter-spacing: 0.04em;
+  font-size: var(--text-small); color: var(--ink-label); letter-spacing: 0.04em;
 }
 .eyebrow::before { content: ""; width: 2.4em; border-top: var(--rule) solid var(--color-frost-dim); }
 .page-title {
@@ -46,24 +46,27 @@
 
 /* ---------- long-form text ---------- */
 
-.prose { display: grid; gap: var(--space-2); max-width: 64ch; }
+.prose { display: grid; gap: var(--space-2); max-width: var(--measure); }
+.prose p, .prose li { color: var(--ink-text); }
 .prose h2 {
-  font-size: calc(var(--text-h2) * 0.62); line-height: 1.15; letter-spacing: -0.02em;
+  font-size: var(--text-h2-prose); line-height: 1.15; letter-spacing: -0.02em;
   margin-top: var(--space-4);
 }
 .prose h2:first-child { margin-top: 0; }
-.prose h3 { font-size: var(--text-h3); font-weight: 500; line-height: 1.25; margin-top: var(--space-2); }
+.prose h3 { font-size: var(--text-h3); line-height: 1.25; margin-top: var(--space-2); }
 .prose a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--color-frost-dim); transition: text-decoration-color var(--dur-quick) var(--ease-out); }
 .prose a:hover { text-decoration-color: var(--color-frost); }
 .prose ul { display: grid; gap: var(--space-1); }
 .prose ul li { padding-left: 1.4em; position: relative; }
 .prose ul li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.7em; border-top: var(--rule) solid var(--color-frost-dim); }
-.prose strong { font-weight: var(--weight-strong); }
+.prose strong { font-weight: var(--weight-strong); color: var(--ink-heading); }
+/* key figures, marked in the write-up's Markdown with <span class="fig"> */
+.prose .fig { color: var(--ink-accent); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
 .prose blockquote {
   margin: var(--space-1) 0; padding-left: 1.1em; border-left: var(--rule) solid var(--color-frost-dim);
   font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.4; font-weight: 400;
 }
-.label { font-size: var(--text-small); color: var(--color-frost-dim); letter-spacing: 0.04em; }
+.label { font-size: var(--text-small); color: var(--ink-label); letter-spacing: 0.04em; }
 
 @media (max-width: 760px) {
   .page-title, .page-intro { grid-column: 1 / -1; }

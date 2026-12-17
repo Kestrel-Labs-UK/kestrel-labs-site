@@ -3,6 +3,7 @@
 
 @import "@fontsource-variable/unbounded/wght.css";
 @import "@fontsource-variable/geist-mono/wght.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
 @import "lenis/dist/lenis.css";
 @import "./tokens.css";
 
@@ -13,7 +14,7 @@ html {
 }
 body {
   margin: 0; min-height: 100svh; overflow-x: clip;
-  font-family: var(--font-body); font-size: var(--text-body); line-height: var(--leading-body);
+  font-family: var(--font-text); font-weight: var(--weight-text); font-size: var(--text-body); line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p, ul, ol, picture { margin: 0; padding: 0; }
@@ -23,6 +24,9 @@ img, svg, canvas { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
 h1, h2, h3 { font-family: var(--font-display); font-weight: var(--weight-display); text-wrap: balance; }
+h2, h3 { color: var(--ink-heading); font-weight: var(--weight-heading); }
+/* small labels keep the monospace (DESIGN.md, Type) */
+.nav-links, .foot, .button, .eyebrow, .label, code { font-family: var(--font-label); }
 h2 { font-size: var(--text-h2); line-height: 1.1; letter-spacing: -0.03em; }
 
 .sr-only {
@@ -45,6 +49,11 @@ h2 { font-size: var(--text-h2); line-height: 1.1; letter-spacing: -0.03em; }
 .brand { display: flex; align-items: center; gap: 0.75em; }
 .brand-mark { width: clamp(34px, 2.2vw, 56px); height: auto; overflow: visible; color: var(--color-frost); }
 .mark-band { fill: var(--color-ember); }
+/* the mark's 13 solid facets, when drawn (Mark.astro with facets) */
+.facet-frost { fill: var(--color-frost); }
+.facet-dim { fill: var(--color-frost-dim); }
+.facet-haze { fill: var(--color-haze); }
+.facet-ember { fill: var(--color-ember); }
 .brand-word {
   font-family: var(--font-display); font-weight: var(--weight-wordmark); font-size: var(--text-wordmark);
   letter-spacing: var(--tracking-wordmark); text-transform: uppercase;

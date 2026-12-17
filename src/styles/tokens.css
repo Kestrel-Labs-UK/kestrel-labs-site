@@ -1,7 +1,8 @@
 /* Kestrel Labs design tokens. The only place a colour or font family is
    written down. Everything else, including the Three.js scene, reads these
    custom properties. Defined and explained in design/DESIGN.md.
-   Stage 4a copies this file unchanged to src/styles/tokens.css. */
+   design/tokens.css is the same file; keep the two identical.
+   Revised in stage 5c with the owner's chosen text treatment (A, Instrument Sans). */
 
 :root {
   /* ---------- colour ---------- */
@@ -10,29 +11,43 @@
   --color-haze: #6E80B9;       /* horizon; the closing band */
   --color-frost: #EEF2FB;      /* text and the glass on dark */
   --color-frost-dim: #AEB9D9;  /* quiet text, idle links, second facet shade */
-  --color-ember: #FFBE7A;      /* the last of the sun: tail band, one rule, the rim light. Never text. */
+  --color-ember: #FFBE7A;      /* the last of the sun: tail band, one rule, the rim light; on text only as --ink-accent */
   --color-white: #FFFFFF;      /* hover state of a frost button only */
 
+  /* which colour each kind of text uses (stage 5c, treatment A) */
+  --ink-heading: var(--color-frost);    /* headings, bold words in text */
+  --ink-text: var(--color-frost-dim);   /* paragraphs on About and Projects; Home's text over the sky stays frost */
+  --ink-label: var(--color-frost-dim);  /* small monospace labels */
+  --ink-accent: var(--color-ember);     /* step numbers, key figures, the place in the contents */
+
   /* ---------- type ---------- */
-  --font-display: "Unbounded Variable", system-ui, sans-serif;
-  --font-body: "Geist Mono Variable", ui-monospace, monospace;
+  --font-display: "Unbounded Variable", system-ui, sans-serif;      /* headings, wordmark, step numbers */
+  --font-text: "Instrument Sans Variable", system-ui, sans-serif;   /* paragraphs and running text */
+  --font-label: "Geist Mono Variable", ui-monospace, monospace;     /* small labels, navigation, buttons, code, the prompt */
 
   --text-hero: clamp(30px, 3.7vw, 104px);
   --text-h2: clamp(26px, 2.9vw, 84px);
   --text-h2-band: clamp(30px, 4vw, 112px);
-  --text-h3: clamp(16px, 0.55vw + 10px, 24px);
-  --text-body: clamp(14px, 0.4vw + 9.5px, 19px);
+  --text-h2-prose: clamp(24px, 2.1vw, 60px);         /* the write-up's stage headings */
+  --text-h3: clamp(19px, 0.8vw + 10px, 32px);
+  --text-body: clamp(17px, 0.5vw + 10.4px, 24px);    /* 17 / 20 / 23.2 px at 390 / 1920 / 2560 */
   --text-small: clamp(12px, 0.3vw + 8px, 16px);
+  --text-toc: clamp(13px, 0.3vw + 9.5px, 19px);      /* the write-up's contents list */
   --text-nav: clamp(13px, 0.3vw + 9px, 17px);
   --text-wordmark: clamp(13px, 0.42vw + 8px, 19px);
+  --text-step: clamp(56px, 6vw, 168px);              /* About's large step numbers */
+  --text-prompt: clamp(15px, 2vw, 56px);            /* the one prompt, set large on Home */
 
   --weight-display: 480;
+  --weight-heading: 560;
+  --weight-text: 400;
   --weight-wordmark: 560;
   --weight-strong: 600;
   --leading-display: 1.04;
-  --leading-body: 1.55;
+  --leading-body: 1.6;
   --tracking-display: -0.035em;
   --tracking-wordmark: 0.06em;
+  --measure: 34em;             /* reading text: about 70 to 75 characters a line */
 
   /* ---------- space and layout ---------- */
   --max: 2560px;                            /* content stops growing here; backgrounds keep going */
@@ -55,5 +70,6 @@
   --dur-entrance: 1s;   /* headline and copy on load */
   --dur-draw: 1.4s;     /* the logo outline drawing itself */
   --dur-fade-3d: 1.2s;  /* the canvas fading in once it is ready */
+  --dur-shatter: 1.1s;  /* Projects: one stage image breaking into the kestrel and assembling the next */
   --scroll-lag: 0.1;    /* share of the gap the 3D closes each frame when following scroll */
 }

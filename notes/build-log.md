@@ -689,3 +689,93 @@ The owner then asked for more than stage 5c's five items covered: the empty spac
 - **Item 7, more visual interest**: one signature moment per page from the site's own pieces, no new 3D and no new sections, each with a still version and within check 3. Projects: the stage image breaks into shards cut along the kestrel's facets and the next assembles, echoing Home. About: as the three steps arrive, the kestrel's 13 facets fill in with their solid shades.
 
 The two designs in item 7 are Claude's proposal for the owner's "more wow". The owner can change them before stage 5c starts. `notes/later.md` notes both ideas as moved into the revision.
+
+## Stage 5c: Revision, apply and fix (17 December 2026)
+
+Round one: the seven items in SPEC.md, on `revision-1`, nothing pushed. Work paused once at the owner's request while they were using the PC, then resumed.
+
+### Built
+
+1. **Text treatment A** (Instrument Sans, as revised at the 5b checkpoint) is now in `src/styles/tokens.css` (copied to `design/tokens.css`) and `design/DESIGN.md`, and all three pages take it from the tokens:
+   - New tokens: `--ink-heading`, `--ink-text`, `--ink-label`, `--ink-accent` (which palette colour each kind of text uses; no new colours), `--font-text` (Instrument Sans), `--font-label` (Geist Mono, the old `--font-body`, renamed because it now sets labels only), `--text-h2-prose`, `--text-h3`, `--text-body`, `--text-toc`, `--weight-heading` 560, `--weight-text` 400, `--leading-body` 1.6, `--measure` 34em.
+   - Monospace stays on navigation, the contents list, labels, the footer, buttons and code. Ember marks step numbers, key figures and the current number in the contents.
+   - Key figures in the write-up are wrapped in `<span class="fig">` in the Markdown. The words are unchanged.
+   - The font is preloaded in `Base.astro`, as stage 5b planned, so it swaps in with no layout shift.
+2. **Home, the prompt.** `Build a website for Kestrel Labs, a brand about building software with Claude Code` now sits large in the empty area above "It started as one prompt.", in the label font with an ember `>`. It types itself out as the scene scrolls in, with an ember caret, and a screen reader gets the whole sentence at once. On phones it sits under the panel. It is hidden only on phones shorter than 740 px with motion on, where it would touch the panel. Reduced motion shows it whole.
+3. **About, "How I work"**, full width: the title, the kestrel across the middle columns, and three steps with ember step numbers in light Unbounded (`--text-step`, 56 to 168 px). With motion, the section pins for 3.4 screens. Each step rises in as its part of the outline draws: head and body, then wings, then tail. On phones the steps take turns in one place. Under reduced motion it is one still layout with the kestrel solid. "Why a kestrel" and "So far" now sit side by side below it. No new 3D and no new sections.
+4. **Stage images**: six WebP files, 1600×900, made from each stage's own captures by `npm run stage-images` (`scripts/build-stage-images.mjs`), between 27 and 113 KB each. The build makes 640, 1024 and 1600 px versions of each. The plan and "What's next" have no captures, so the panel shows the kestrel for those. Each image has alt text and a caption.
+
+   | Stage | Source |
+   |---|---|
+   | 1 | the OBS test recording at 6 s, cropped to the conversation (the Claude app's sidebar shows names of the owner's other projects) |
+   | 2 | the top screen of the stage 2 "before" screenshot |
+   | 3a | the three direction recordings at 0.8 s, centre strips side by side |
+   | 3b | the rough Home recording at 5 s, mid-shatter |
+   | 4a | the stage 4a Home recording at 10 s, the five tools |
+   | 4b | the top of the stage 4b Projects screenshot |
+5. **Projects headings: a fault, fixed.** At load at 1920×1080, the Credits heading, its five group headings and all 24 credit links had `visibility: hidden`. The scroll rises in `page.js` used GSAP's `autoAlpha`, which hides text until it has risen, and that removes it from the accessibility tree. A screen reader could not reach the credits. The same applied to About's last two sections and to Home's scene text, some of which stayed hidden even at the foot of the page. The rises now animate opacity only (`page.js`, `home.js`). After the fix, on all three pages, no text in `main` has `visibility: hidden` at load, and Projects' accessibility tree has all 16 headings and 26 links (`footage/stage-5c/item5-accessibility-tree.txt`). DESIGN.md now has the rule.
+6. **The write-up panel.** At desktop widths (over 1100 px) the left six columns (seven from 1600 px) hold one sticky panel: the contents list, then the current stage's image filling the space below it at 16:9, with its caption. The text runs in the right columns with no empty column between. Phones and tablets have no panel: the images sit in the text under each stage heading.
+7. **Signature moments.**
+   - **Projects** (`src/scripts/shatter.js`, a 2D canvas loaded only when the write-up comes near): when the stage changes, the old image breaks into triangles cut along the kestrel's 13 facets, using Home's shard pairing (`src/scripts/kestrel/shards.js`, which now exports four helpers and is otherwise unchanged). The shards fly into the kestrel shape and the new image assembles from them, over `--dur-shatter` (1.1 s). With reduced motion the image swaps with no movement.
+   - **About**: `Mark.astro` gains a `facets` option that draws the 13 facets under the outline in the four shades Home uses. Each part's facets fill as its step arrives, and by step 3 it is the solid kestrel.
+
+### Checks
+
+`npm run check` (full, three Lighthouse runs), final run after the spec review fix: **PASS**. Output: `footage/stage-5c/npm-run-check.txt`. The run before the fix also passed, with the same results apart from Home at 99, 100, 99 and a largest paint of 0.9 to 2.0 s.
+
+| Check | Result |
+|---|---|
+| 1a build | exit 0 |
+| 2 tokens | 27 files, 0 problems |
+| 1b console | 9 of 9 |
+| 4 reduced motion | 9 of 9 |
+| 5 screen sizes | 30 of 30 |
+| 3 `/` | performance 99 ×3; accessibility 100 ×3; largest paint 2.0 s; layout shift 0 |
+| 3 `/about/` | performance 99 ×3; accessibility 100 ×3; largest paint 2.0 s; layout shift 0 |
+| 3 `/projects/` | performance 99 ×3; accessibility 100 ×3; largest paint 2.1 s; layout shift 0 |
+
+- **Largest paint is later than in stage 5** on About (0.9 s then, 2.0 s now) and Projects (1.7 to 1.8 s, now 2.1 s), still scoring 99:
+  - About's title now runs the full width, so it is the largest element, and it fades in with the page entrance.
+  - On Projects it is still the window's poster image, now loading alongside the stage images.
+- **Layout shift on About** was 0.043 in the first version. The pinned layout was added by script after the first paint. A `js` class is now set in the head before paint, and the pinned layout is plain CSS under it.
+
+Each page checked by eye at four or five sizes between 390×844 and 2560×1440 (About also at 1366×768 and 768×1024, Home and Projects at 1280×720 and 1024×768): no console errors, nothing wider than the screen.
+
+### Problems and fixes
+
+- About's kestrel drew larger than its grid area, with the tail over the steps. The SVG is now absolutely positioned inside a sized box.
+- On phones the steps overlapped mid-swap. The previous step now leaves before the next arrives.
+- The prompt's caret wrapped to a line of its own on phones. It is now drawn on the last letter.
+- The prompt was still typing at the moment the scene settles. Typing now ends earlier in the scroll.
+- The first 3a image, from full-page screenshots, had no 3D in it (the canvas does not render in a full-page capture). It now uses frames from the recordings. The 3b and 4a frame times were moved to where the shatter and the five tools show.
+- The image script had the night colour written in as a hex value. It now reads it from `tokens.css`.
+- The panel caption was a `<p>`, which check 4 would count as hidden text when the panel is hidden on phones. It is now a `div`, and the panel is `aria-hidden` because the same images and captions are in the text.
+
+### Tools added
+
+| Tool | Gap it fills |
+|---|---|
+| `@fontsource-variable/instrument-sans` 5.3.1 (root `package.json`, SIL OFL) | the paragraph font chosen in 5b, served from the site |
+| `scripts/build-stage-images.mjs` (`npm run stage-images`) | makes the six stage images from existing footage with the capture kit's ffmpeg, so they can be rebuilt |
+
+### Footage
+
+`footage/stage-5c/`:
+- `after/` and `after-reduced/`: the nine full-page shots, matching stage 5b's `before/` and `before-reduced/`, made with `node capture.mjs http://127.0.0.1:4329/<page> 5c --name <page> --into after --shots-only [--reduced]`.
+- `moments/`: the pinned and scrubbed scenes mid-scroll at 1920×1080 (motion and reduced) and 390×844. They show the prompt typing, About's steps one to three and the solid kestrel, the panel at every stage, and one frame 0.42 s into a shatter.
+- `compare/`: one before/after sheet per item. The before side is cut from stage 5b's reduced-motion pages, where all text is at rest.
+
+### Spec review
+
+The subagent ran SPEC.md's prompt for 5c, read-only, with no builds. Its verdict: items 1, 2, 3, 5, 6 and 7 are implemented, and checks 1 to 5 pass. It found one gap, under item 4.
+
+- **Item 4, alt text at desktop** (fixed). Above 1100 px the in-text figures, which carry the alt text, were `display: none`, and the panel image is `aria-hidden` with empty alt. So at desktop widths a screen reader got none of the six images. Check 4 does not test images, which is why the check still passed.
+  - At desktop the in-text figures are now visually hidden in the `.sr-only` way, so they stay in the accessibility tree. Their `sizes` above 1100 px asks for the 1600 px file, the one the panel already loads, so nothing downloads twice.
+  - Measured after the fix at 1920×1080, 1280×720 and 390×844: six named images in the tree, six image files fetched, nothing wider than the screen.
+  - `npm run check` was rerun after the fix (above).
+- **Item 7, Projects, for the owner to judge.** The image breaks on Home's jittered triangle grid, and each shard lands as a piece of one of the 13 facets. That matches the design in DESIGN.md and the proposal at the 5b checkpoint, but the break-up itself is not facet-shaped. If the owner reads "cut along the kestrel's facets" literally, this is a round-two change.
+- **Not due yet**: the live scores, the new `design/reference/` screenshots, the Home recording and the Projects window update, and the merge and deploy. All come after the owner's approval.
+
+### For the owner at the checkpoint
+
+Review locally: `npm run build`, then `npm run preview`. Look at Home's second scene, About's "How I work", and the Projects write-up at desktop and phone widths, with and without reduced motion. Changes asked for now are round two.

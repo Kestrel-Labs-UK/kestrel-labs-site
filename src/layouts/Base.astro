@@ -2,6 +2,9 @@
 // Every page: head, fixed navigation, the page, the footer.
 import "../styles/global.css";
 import Mark from "../components/Mark.astro";
+// The paragraph font's latin file, preloaded so it is in place before first paint
+// and nothing shifts when it swaps in (stage 5b measured a 0.017 shift without it).
+import textFont from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 
 interface Props {
   title?: string;
@@ -24,8 +27,11 @@ const isCurrent = (href: string) => (href.replace(/\/$/, "") || "/") === path;
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {/* Scripts will run: layouts that depend on them (About's pinned steps) are set before first paint, so nothing shifts. */}
+  <script is:inline>document.documentElement.classList.add("js");</script>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
+  <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:title" content={fullTitle} />

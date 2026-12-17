@@ -10,9 +10,9 @@ The checks were agreed up front, so "done" was never a feeling:
 
 - the site builds, and no page logs an error;
 - every colour and font comes from one tokens file;
-- Lighthouse on a phone scores at least 80 for speed and 90 for accessibility;
+- Lighthouse on a phone scores at least <span class="fig">80</span> for speed and <span class="fig">90</span> for accessibility;
 - with reduced motion turned on, everything is still readable;
-- nothing spills off the side at ten screen widths from 360 to 2560.
+- nothing spills off the side at ten screen widths from <span class="fig">360 to 2560</span>.
 
 ## Stage 1: Recording setup
 
@@ -28,7 +28,7 @@ The "before" site on the left of the window above is what Claude Code made from 
 
 One thing did help it. The Claude app has its own built-in design guidance, and Claude read it before writing a line. That is part of the app, not something I added, but it shaped the result.
 
-It took about four minutes and the first attempt passed. Honestly, it is better than I expected from one prompt. It is also clearly the "before": the menu runs off the side on phones, and the contact email is on a domain I do not own. It stays online unchanged so you can compare the two.
+It took <span class="fig">about four minutes</span> and the first attempt passed. Honestly, it is better than I expected from one prompt. It is also clearly the "before": the menu runs off the side on phones, and the contact email is on a domain I do not own. It stays online unchanged so you can compare the two.
 
 ## Stage 3a: Three directions
 
@@ -46,15 +46,15 @@ I chose B as the base, with A's labelled pieces as the scroll scene. B sells the
 
 Before freezing the look, Claude built a rough version of the two riskiest parts. The first is the transformation on Home: the glass kestrel breaks apart, its shards become a panel showing the real one-prompt site, and then it shatters back into the bird. The second is the 3D piece itself.
 
-The first speed score was 77 to 80 on a phone. The cause was the browser starting its graphics, which froze the page for a moment. Moving the whole 3D piece into a background worker took it to 100, and it keeps scrolling smooth on slow phones.
+The first speed score was <span class="fig">77 to 80</span> on a phone. The cause was the browser starting its graphics, which froze the page for a moment. Moving the whole 3D piece into a background worker took it to <span class="fig">100</span>, and it keeps scrolling smooth on slow phones.
 
-One more catch: body text near the bottom of the screen sat on the lightest part of the sky, too low in contrast. Lighthouse scored it 100 anyway, because it cannot measure text over a gradient. Claude measured it from screenshots and darkened the horizon.
+One more catch: body text near the bottom of the screen sat on the lightest part of the sky, too low in contrast. Lighthouse scored it <span class="fig">100</span> anyway, because it cannot measure text over a gradient. Claude measured it from screenshots and darkened the horizon.
 
 ## Stage 4a: Home
 
 The real build. Astro for the pages, and one command, `npm run check`, that runs all five checks and fails if any of them does. To make sure the checks can actually fail, Claude planted faults on purpose (a hard-coded colour, a hidden heading, a paragraph wider than the screen) and confirmed each one was caught.
 
-Two small effects come from React Bits: the closing heading on Home thickens near your pointer, and its button leans towards it. Final scores on a phone, three cold runs: 100 for speed and 100 for accessibility.
+Two small effects come from React Bits: the closing heading on Home thickens near your pointer, and its button leans towards it. Final scores on a phone, three cold runs: <span class="fig">100</span> for speed and <span class="fig">100</span> for accessibility.
 
 ## Stage 4b: About and this page
 
