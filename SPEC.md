@@ -1,10 +1,10 @@
 # SPEC: Kestrel Labs website, version 1
 
-Written 15 December 2026 from an interview with the owner. Revised the same day after the owner's council review.
+Written 15 December 2026 from an interview with the owner. Revised the same day after the owner's council review. Revised 17 December 2026 to add stages 5b and 5c, after the owner reviewed the live site.
 
 ## How to use this file
 
-- Build one stage per fresh Claude Code session. Start each with: `Read SPEC.md and notes/build-log.md, then build stage N.` The stages are 1, 2, 3a, 3b, 4a, 4b, 5 and 6.
+- Build one stage per fresh Claude Code session. Start each with: `Read SPEC.md and notes/build-log.md, then build stage N.` The stages are 1, 2, 3a, 3b, 4a, 4b, 5, 5b, 5c and 6.
 - Inside a stage, work without asking for approval of details. Stop at the stage checkpoint, show evidence, and wait for the owner. Evidence means the commands you ran with their output, screenshots, and file paths. "All checks pass" alone is not evidence.
 - If a check cannot be passed, stop, diagnose the cause, and bring the owner the options. Do not lower a check, remove a feature or swap a tool on your own.
 - At every checkpoint, append to `notes/build-log.md`: what was built, tools added and why, problems hit and how they were resolved. Later sessions and the project write-up depend on it.
@@ -35,7 +35,7 @@ Three pages: Home, About, Projects.
 
 **Home.** A scroll-driven showpiece. As the visitor scrolls, the "before" site (stage 2) transforms into the finished site. It must use real captures of the stage 2 site, not a mock-up of a bad site. After the transformation: a short section on how the site was built, then links to Projects and GitHub.
 
-**Projects.** One entry in version 1: this website. Each entry has, in order: a project window, the write-up, and a credits list linking to every tool used. The project window is the visual at the top of an entry that shows the project in motion; plain screenshots are not acceptable. For this entry it plays two scroll-through recordings side by side, both made by the capture script: the stage 2 "before" site and the finished Home page. Use the 2560×1440 recordings on desktop and the 1080×1920 recordings on phones. The Home recording must show the version the owner approved at the stage 4a checkpoint. The write-up is the blog; there is no separate blog section. Draft it from `notes/build-log.md` for the owner to edit.
+**Projects.** One entry in version 1: this website. Each entry has, in order: a project window, the write-up, and a credits list linking to every tool used. The project window is the visual at the top of an entry that shows the project in motion; plain screenshots are not acceptable. For this entry it plays two scroll-through recordings side by side, both made by the capture script: the stage 2 "before" site and the finished Home page. Use the 2560×1440 recordings on desktop and the 1080×1920 recordings on phones. The Home recording must show the version the owner approved most recently: the stage 4a checkpoint, then the stage 5c checkpoint once that stage is complete. The write-up is the blog; there is no separate blog section. Draft it from `notes/build-log.md` for the owner to edit.
 
 **About.** Starting line: "One UK developer learning to build properly with Claude Code, in public." Ask the owner for their first name at stage 4b. No employer details.
 
@@ -109,7 +109,7 @@ These define "done" for stages 4a, 4b and 5. In stage 4a, create one command, `n
 
    The test saves a full-page screenshot as evidence.
 5. **Screen sizes.** A Playwright test loads each page at widths 360, 390, 768, 1024, 1280, 1366, 1440, 1536, 1920 and 2560, at a height of 900, and fails if the page is wider than the window at any of them, so nothing spills off the side.
-6. **Owner sign-off.** The owner approves by eye, comparing against the frozen reference from stage 3b.
+6. **Owner sign-off.** The owner approves by eye, comparing against the frozen reference in `design/reference/`. It is first saved in stage 3b and saved again in stage 5c.
 
 Viewports for screenshots and for checks 1 and 4: desktop 2560×1440, desktop 1920×1080 and phone 390×844.
 
@@ -206,7 +206,48 @@ Needs first: three to five reference sites or videos from the owner.
   - the live scores meeting check 3.
 - **Checkpoint:** the owner opens the site on their own phone and signs off.
 
+### Stage 5b: Revision, choose the text treatment
+
+Why this stage exists: the owner approved each stage without a finished site to compare against. Reviewing the live site showed problems that were not visible earlier. Stages 5b and 5c are one bounded revision. The list below is fixed.
+
+Measured on the live site on 17 December 2026: 96% of the text on About and 82% on Projects is one colour, `--color-frost`. `--color-ember` is used on no text. Every paragraph is set in the monospace font, including the 1,024-word write-up. Headings and paragraphs look alike and nothing invites reading.
+
+- Work on a branch named `revision-1`. Do not push to main in this stage.
+- Save "before" screenshots of all three pages at all three viewports to `footage/stage-5b/before/`.
+- Build three text treatments in `design/treatments/`. Each shows the same two screens, About's "How I work" and one stage of the Projects write-up, viewable locally at all three viewports.
+- A treatment may change only these: which palette colour each kind of text uses, the use of `--color-ember` on text such as step numbers, links and key figures, the paragraph font, and text sizes and weights. No new colours. A new font must be free for commercial use and served from the site itself.
+- Two of the treatments set paragraphs in a proportional font and keep monospace for small labels. One keeps monospace paragraphs, for comparison.
+- Text must stay readable and professional. Each treatment must keep accessibility at 90 or above in check 3.
+- Run the capture script on each treatment.
+- **Done when:** all three treatments run locally at all three viewports and you have shown their screenshots and accessibility scores.
+- **Checkpoint:** the owner picks one treatment, or parts of two. Record the choice and the reasons in `notes/build-log.md`.
+
+### Stage 5c: Revision, apply and fix
+
+Still on the `revision-1` branch. The work is these five items and nothing else:
+
+1. **Text treatment.** Write the chosen treatment into `design/DESIGN.md` and the tokens file, then apply it to all three pages through the tokens.
+2. **Home, "It started as one prompt".** At desktop widths the area above the heading is empty. Fill it with the stage 2 prompt, set large, with exactly this text: `Build a website for Kestrel Labs, a brand about building software with Claude Code`. Phones have no gap; include the prompt there only if it reads well.
+3. **About, "How I work".** Rebuild it as a full-width piece in three steps with large step numbers. Each step arrives on scroll as the existing kestrel outline draws. No new 3D and no new sections.
+4. **Projects write-up.** Give each stage one image from that stage's existing captures, compressed into `src/assets/captures/`, with alt text. Do not change the words.
+5. **Projects headings.** Six headings near the bottom of Projects read as empty to a script. Find out why. Fix it if it is a fault; otherwise note the reason in `notes/build-log.md`.
+
+Rules for the revision:
+
+- Ideas outside the five items, from Claude or the owner, go into `notes/later.md` and are not built. The one exception is a fault, meaning the site does not do what this spec says.
+- There are at most two rounds. Round one is the five items. Round two is only what the owner rejects at the checkpoint below. Anything still open after round two goes into `notes/later.md`.
+
+Steps:
+
+- Loop on `npm run check` until it passes for all three pages.
+- Save "after" screenshots matching the stage 5b "before" set to `footage/stage-5c/after/`.
+- **Done when:** `npm run check` passes for all three pages and you have shown its output with the before and after screenshots side by side for each item.
+- **Checkpoint:** the owner reviews the branch locally for check 6. Changes requested here are round two; make them and repeat the checkpoint once.
+- After the owner approves: save new screenshots to `design/reference/`, run the capture script on Home, update the Projects window with the new Home recordings, then merge to main. Show that the deploy succeeded and that the live address still meets check 3.
+
 ### Stage 6: Video spec
+
+Needs first: stage 5c complete.
 
 This stage builds nothing. Interview the owner until you could write the video's spec, then write it to `VIDEO-SPEC.md`. It is done when the owner approves that file. Fixed inputs:
 
@@ -223,7 +264,7 @@ Do not write it by hand and do not copy this spec into it. Run `/init` in stage 
 
 ## Review against this spec
 
-At the end of stages 4a, 4b and 5, run this, replacing N with the stage:
+At the end of stages 4a, 4b, 5 and 5c, run this, replacing N with the stage:
 
 ```text
 use a subagent to review the diff against SPEC.md, check that every requirement due by the end of stage N is implemented, ignore anything that belongs to a later stage, report gaps that affect correctness and skip style
@@ -234,12 +275,14 @@ What is due at each:
 - **4a:** the Home page, everything in "Look and motion", and checks 1 to 5 for Home. Not About, Projects, deployment or visitor counting.
 - **4b:** all three pages as described in "The site", and checks 1 to 5 for all of them. Not deployment or visitor counting.
 - **5:** everything in stage 5's "Done when", including visitor counting.
+- **5c:** the five items in stage 5c, checks 1 to 5 for all three pages, and the live scores. Nothing from `notes/later.md`.
 
 ## The owner's jobs
 
 - Before stage 3a: collect three to five reference sites or videos.
 - Stage 2, part A: run the one-prompt session by hand.
 - Stage 5: sign in to Cloudflare and connect the GitHub repo.
+- Stage 5b: pick the text treatment.
 - Before the video is published: create the YouTube and TikTok accounts.
 - At every checkpoint: review and approve.
 
@@ -248,6 +291,7 @@ What is due at each:
 - The name Kestrel Labs is kept, knowing a US company uses the same name in an unrelated field. No trade mark or company-name checks are planned.
 - There is no pre-set list of features to cut. Problems are diagnosed when they happen.
 - Affiliate links are not part of version 1. Tool links are credits.
+- The revision after launch is capped at two rounds. Later ideas go into `notes/later.md`.
 
 ## Open items
 
