@@ -7,9 +7,10 @@
 :root {
   /* type */
   --font-text: "Instrument Sans Variable", system-ui, sans-serif; /* SIL OFL, self-hosted */
-  --text-body: clamp(16px, 0.42vw + 10px, 21px);
-  --text-h2-prose: clamp(22px, 1.8vw, 52px); /* the write-up's stage headings; 16px on phones before, smaller than body text */
-  --text-h3: clamp(18px, 0.6vw + 10.5px, 27px);
+  --text-body: clamp(17px, 0.5vw + 10.4px, 24px);     /* 17 / 20 / 23.2 px at 390 / 1920 / 2560 */
+  --text-h2-prose: clamp(24px, 2.1vw, 60px); /* the write-up's stage headings; 16px on phones before, smaller than body text */
+  --text-h3: clamp(19px, 0.8vw + 10px, 32px);
+  --text-toc: clamp(13px, 0.3vw + 9.5px, 19px);      /* the contents list; was --text-small */
   --measure: 34em;             /* about 70 to 75 characters a line */
   --leading-body: 1.6;
   --weight-text: 400;
@@ -36,5 +37,6 @@ h2, h3 { color: var(--ink-heading); font-weight: var(--weight-heading); }
 .prose .fig { color: var(--ink-accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .label, .toc a { color: var(--ink-label); }
+.toc ol, .toc .label { font-size: var(--text-toc); }
 .toc a.is-current { color: var(--ink-heading); }
 .toc a.is-current span { color: var(--ink-accent); }

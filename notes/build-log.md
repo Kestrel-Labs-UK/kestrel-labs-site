@@ -659,7 +659,24 @@ Nothing was added to the site itself. The chosen font moves to the root `package
 
 Plus full-page screenshots of each at 2560×1440, 1920×1080 and 390×844; `before/` and `before-reduced/` (above); `lighthouse/`; and `compare/`, labelled sheets of all four side by side for each screen at each viewport (`about_1920.png`, `writeup_390.png` and so on), with the single screenshots in `compare/raw/`.
 
-### For the owner at the checkpoint
+### Checkpoint
 
-- Look at the treatments: `cd design`, `node serve.mjs`, then `http://localhost:5180/treatments/`. The links at the foot of each page switch between them. Or open the sheets in `footage/stage-5b/compare/`.
-- Pick one treatment, or parts of two (for example B's paragraphs with A's quieter colours). Choice and reasons go here.
+The owner chose **treatment A, Instrument Sans** (17 December 2026), with two comments:
+
+- **Too much empty space**: "all that blue space", and "way too much blue space on the left between" the write-up's contents list and its text.
+- **The kestrel no longer moves**: "the kestrel doesn't do anything anymore ... there's no effects on there", against a site that is "supposed to be more interesting".
+
+What was done, within stage 5b's scope (text only):
+
+- **A revised: larger text.** Paragraphs 17 to 23.2 px (were 16 to 20.8), stage headings 24 to 60 px, "How I work" titles 19 to 32 px, the contents list 13 to 19 px (was the small-label size). The measure stays 34em, so lines keep about 70 to 75 characters while the text block grows wider. Sheets: `footage/stage-5b/compare/a-revised_*.png`, first round against revised; the first-round single screenshots are kept in `compare/raw-first-round/`.
+- **The kestrel.** The live About page still draws its kestrel on scroll. The first-round treatment pages had no scripts, so it sat there drawn. They now run the site's own scroll scripts (`design/treatments/shared/motion.js`, using `site.js` and `page.js` from `src/scripts/` through a new read-only `/site/scripts/` route in `design/serve.mjs`). Measured at 1920×1080 on every treatment page: 49% drawn on arrival, 85% after 400 px, 100% as the write-up arrives; no console errors or warnings. Because these pages are two screens long, the draw ends as the write-up arrives rather than at the foot of the page.
+- **Check 3 again**, all four pages (all now run the motion), three cold runs each: performance 100 and accessibility 100 on every run, layout shift 0 on every run (A's 0.017 is gone). Reports in `footage/stage-5b/lighthouse-revised/`.
+- **Revised A captured**: `node capture.mjs http://localhost:5180/treatments/a-instrument/ 5b --name treatment-a-instrument-revised`. Desktop 4.1 s, 248 frames, 1.5 MB; phone 7.4 s, 446 frames, 3.1 MB; screenshots at the three viewports. Frames from the desktop recording show the kestrel half drawn, then completing as the page scrolls.
+
+What waits, and why:
+
+- **About's empty space and a kestrel that does more** are stage 5c item 3: "How I work" becomes full width, with large step numbers, each step arriving as the kestrel draws.
+- **The write-up's empty space** is layout (contents in columns 1 to 3, column 4 empty, text from column 5 at a reading measure), which no text treatment can close. It is not one of stage 5c's five items, so it is in `notes/later.md`; moving it into the revision needs the owner's yes to a SPEC.md change. Item 4's per-stage images will fill some of the column.
+- **More effects in general**: `notes/later.md`.
+
+For stage 5c: preload Instrument Sans's latin file if a font-swap shift shows; move the font package from `design/` to the root; mark key figures in the write-up without changing its words.
