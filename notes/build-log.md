@@ -573,3 +573,24 @@ Plus full-page screenshots of each at 2560×1440, 1920×1080 and 390×844, the l
 
 ### Push-triggered deploy
 
+
+Commit 0bce806 (the Worker-runs fix and this log) was pushed to `main` at 00:51:18 UTC with nothing done in the dashboard. Cloudflare's GitHub app posted its check run on the commit:
+
+| Field | Value |
+|---|---|
+| Name | Workers Builds: kestrel-labs-site |
+| App | Cloudflare Workers and Pages |
+| Commit | 0bce806eeb731766024a2657c4bb3929bbc114dc |
+| Started, finished | 00:51:48, 00:52:41 UTC |
+| Result | completed, success |
+| Build ID | 688de1d3-556f-4968-946c-3330ba9d7b85 |
+
+The new version was live by 00:52:42: `before.kestrel-labs.co.uk/_astro/…` changed from 404 (old Worker) to 200 (new routing), and `/_astro/*` on the main address now carries the one-year cache header from `_headers`. `npm run check:live` against 0bce806: 13 of 13 PASS.
+
+Check 3 again on the live 0bce806, three cold runs per page: `/` 99, 99, 99; `/about/` and `/projects/` 100 ×3; accessibility 100 on every run. Largest paint 2.2 s, 0.9 s and 1.5 to 1.8 s. Reports in `footage/stage-5/lighthouse-live-0bce806/`.
+
+### For the owner at the checkpoint
+
+- Open `https://kestrel-labs.co.uk` on your own phone, including Projects (the clips) and `https://before.kestrel-labs.co.uk`, and sign off.
+- Moving the Cloudflare login from your personal Google account to the business one: add the business login as a member, then create a new build token under it before removing the personal login, because the Workers Builds token belongs to the login that connected the repo (community reports say builds fail once that login is gone). Push any commit afterwards to confirm deploys still run.
+- Open items: the empty 404 on unknown paths; whether `before.` visits should be counted.
