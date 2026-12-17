@@ -779,3 +779,18 @@ The subagent ran SPEC.md's prompt for 5c, read-only, with no builds. Its verdict
 ### For the owner at the checkpoint
 
 Review locally: `npm run build`, then `npm run preview`. Look at Home's second scene, About's "How I work", and the Projects write-up at desktop and phone widths, with and without reduced motion. Changes asked for now are round two.
+
+### Checkpoint
+
+The owner approved stage 5c at round one (17 December 2026), with no round two. They called it "significantly better as a final project for the video". They will keep improving the site over time, outside this project: for the video, this is the end point.
+
+### After approval
+
+- **Frozen reference saved again**, `design/reference/`: 81 screenshots, WebP at quality 90, 9.1 MB, taken with `capture/scene-shots.mjs` from the approved build at 2560×1440, 1920×1080 and 390×844. They replace the stage 3b set, which is still in git history.
+  - Home: the same moments as stage 3b (0, 1.4, 2.3, 3.4, 5.6 and 7 screens, plus 0, 1.2, 2.4 and 3.6 with reduced motion).
+  - About: 0, 1, 1.8, 2.6, 3 and 3.8 screens (the three steps and the solid kestrel), plus three with reduced motion.
+  - Projects: the top, then the plan, stage 1, stage 3b and "What's next" at each viewport's own positions, plus three with reduced motion.
+  - Files are named `<page>_<viewport>_at-<screens>[_reduced].webp`. No console errors and nothing wider than the screen in any shot.
+- **Home recorded**: `node capture.mjs http://127.0.0.1:4329/ 5c --name home`. Desktop 2560×1440, 834 frames, 13.9 s; phone 1080×1920, 945 frames, 15.7 s; plus the three screenshots, in `footage/stage-5c/`.
+- **Projects window updated**: `scripts/build-captures.mjs` now reads Home from `footage/stage-5c/`, and `npm run captures` re-encoded the web copies. Home desktop is now 4.1 MB WebM and 2.4 MB MP4; Home phone is 1.9 MB WebM and 1.3 MB MP4. The window's note now reads "as approved at stage 5c". The write-up's sentence "The Home recording shows the version I approved at the end of stage 4a" would no longer be true, so "4a" is now "5c". That is the one change to the write-up's words.
+- **`npm run check` on the final code**: PASS. Build, tokens (27 files), console 9 of 9, reduced motion 9 of 9, screen sizes 30 of 30. Lighthouse performance 99 to 100 and accessibility 100 on all nine runs; layout shift 0 to 0.018. Output: `footage/stage-5c/npm-run-check-final.txt`.

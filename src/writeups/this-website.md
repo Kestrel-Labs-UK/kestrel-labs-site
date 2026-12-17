@@ -58,7 +58,7 @@ Two small effects come from React Bits: the closing heading on Home thickens nea
 
 ## Stage 4b: About and this page
 
-This page and About. The window at the top plays the two scroll recordings side by side, made by the same capture script: phone versions on phones, desktop versions everywhere else. The Home recording shows the version I approved at the end of stage 4a.
+This page and About. The window at the top plays the two scroll recordings side by side, made by the same capture script: phone versions on phones, desktop versions everywhere else. The Home recording shows the version I approved at the end of stage 5c.
 
 This write-up was drafted by Claude from the build log.
 

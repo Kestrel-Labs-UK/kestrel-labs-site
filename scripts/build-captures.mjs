@@ -6,7 +6,7 @@
 //
 // Sources (made by capture/capture.mjs):
 //   footage/stage-2/before_scroll_{desktop_2560x1440,phone_1080x1920}.mp4   the one-prompt site
-//   footage/stage-4a/home_scroll_{desktop_2560x1440,phone_1080x1920}.mp4   Home as approved at 4a
+//   footage/stage-5c/home_scroll_{desktop_2560x1440,phone_1080x1920}.mp4   Home as approved at 5c
 //
 // Desktop copies are 1600x900: each pane of the window is at most about 1250 px
 // wide on a 2560 screen. Phone copies are 540x960: a pane on a phone is about
@@ -27,8 +27,8 @@ mkdirSync(OUT, { recursive: true });
 const SOURCES = [
   { name: "before-scroll-desktop", src: "footage/stage-2/before_scroll_desktop_2560x1440.mp4", size: "1600:900", crf: 27 },
   { name: "before-scroll-phone", src: "footage/stage-2/before_scroll_phone_1080x1920.mp4", size: "540:960", crf: 27 },
-  { name: "home-scroll-desktop", src: "footage/stage-4a/home_scroll_desktop_2560x1440.mp4", size: "1600:900", crf: 27 },
-  { name: "home-scroll-phone", src: "footage/stage-4a/home_scroll_phone_1080x1920.mp4", size: "540:960", crf: 27 },
+  { name: "home-scroll-desktop", src: "footage/stage-5c/home_scroll_desktop_2560x1440.mp4", size: "1600:900", crf: 27 },
+  { name: "home-scroll-phone", src: "footage/stage-5c/home_scroll_phone_1080x1920.mp4", size: "540:960", crf: 27 },
 ];
 
 const run = (args) => {
