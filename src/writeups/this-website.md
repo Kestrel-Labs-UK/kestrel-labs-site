@@ -64,4 +64,4 @@ This write-up was drafted by Claude from the build log.
 
 ## What's next
 
-Stage 5 puts the site live on Cloudflare at kestrel-labs.co.uk, with the one-prompt site at before.kestrel-labs.co.uk. Stage 6 plans the video. Every stage is logged in the repo, along with the spec it was built from.
+Stage 5 put the site live on Cloudflare at kestrel-labs.co.uk, with the one-prompt site at before.kestrel-labs.co.uk. Stage 6 planned the video. The spec the site was built from is in the repo.

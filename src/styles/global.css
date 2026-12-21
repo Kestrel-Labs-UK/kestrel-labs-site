@@ -79,6 +79,7 @@ h2 { font-size: var(--text-h2); line-height: 1.1; letter-spacing: -0.03em; }
   padding-block: var(--space-4);
   padding-inline: max(var(--margin), (100vw - var(--max)) / 2 + var(--margin));
   font-size: var(--text-nav);
+  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3);
 }
 .foot a { color: var(--color-frost-dim); transition: color var(--dur-quick) var(--ease-out); }
 .foot a:hover { color: var(--color-frost); }

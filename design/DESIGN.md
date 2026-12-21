@@ -2,11 +2,10 @@
 
 Frozen at the stage 3b checkpoint. Stage 4a builds the site from this file, `tokens.css` and the reference screenshots in `reference/`. Check 6 compares the finished site against them.
 
-Revised in stage 5c (17 December 2026): the owner's chosen text treatment, A (Instrument Sans, `design/treatments/a-instrument/`), is written into "Colour", "Type" and the tokens, and the revision's new pieces into "Motion". `tokens.css` here and `src/styles/tokens.css` are the same file.
+Revised in stage 5c (17 December 2026): the owner's chosen text treatment, A (Instrument Sans), is written into "Colour", "Type" and the tokens, and the revision's new pieces into "Motion". `tokens.css` here and `src/styles/tokens.css` are the same file.
 
 The direction is B, "hover", with A's exploded labels as the second scroll scene (owner's choice at stage 3a). The idea: a kestrel holds still in moving air. Everything is quiet around one loud thing, a kestrel made of glass shards.
 
-The rough version that proves it is `proof/` (run it with `npm run proof:dev` in `design/`).
 
 ## Tokens
 
@@ -144,8 +143,6 @@ With reduced motion set, there is no canvas, no smooth scrolling and no entrance
 
 ## Logo
 
-Generated from the mark's geometry by `logo/build-logos.mjs`; see them together on `logo/index.html` (served by `node serve.mjs`, at `/logo/`).
-
 | File | Use |
 |---|---|
 | `logo/mark-outline.svg` | The site's logo, in the navigation at 34 to 56 px, drawn on load. Lines `currentColor`, tail band ember. |
@@ -164,7 +161,7 @@ Left for later stages: the favicon file needs literal colours, because a browser
 
 ## What the rough version does not settle
 
-- The logo. Settled at the stage 4a checkpoint: the owner keeps the outline. Replacements stay on `logo/compare.html` (A solid, B facets, C fine line) for later.
+- The logo. Settled at the stage 4a checkpoint: the owner keeps the outline.
 
 - Copy is a working draft; the owner edits it at stage 4b.
 - Navigation on phones shows three links in a row; a menu button may replace them if About and Projects need more room.

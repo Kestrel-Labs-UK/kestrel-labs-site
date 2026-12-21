@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-`SPEC.md` is the source of truth, built one stage per session; `notes/build-log.md` records each stage. Read both first. `SPEC.md` is edit-locked: changes need the owner's yes.
+`SPEC.md` is the source of truth. Read it first. `SPEC.md` is edit-locked: changes need the owner's yes.
 
 ## Checks
 

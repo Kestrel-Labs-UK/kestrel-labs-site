@@ -8,6 +8,9 @@
 //   4. Reduced motion: tests/reduced-motion.spec.mjs.
 //   5. Screen sizes: tests/screen-sizes.spec.mjs.
 //
+// Before them, the private-details guard (stage 7): scripts/check-private.mjs fails
+// on any key, email address, phone number or Windows home path in a file in git.
+//
 // Every check runs even if an earlier one fails, except that nothing can run
 // without a build. Evidence (screenshots, Lighthouse reports) goes to check-results/.
 //
@@ -19,6 +22,7 @@ import { rm, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { preview } from "astro";
 import { checkTokens } from "./check-tokens.mjs";
+import { checkPrivate } from "./check-private.mjs";
 import { runLighthouse, THRESHOLDS } from "./lighthouse.mjs";
 import { ROOT, RESULTS, builtPages } from "../tests/pages.mjs";
 
@@ -42,6 +46,13 @@ function run(cmd, cmdArgs, env = {}) {
 
 await rm(RESULTS, { recursive: true, force: true });
 await mkdir(RESULTS, { recursive: true });
+
+// ---------- private-details guard ----------
+heading("Guard: private details");
+const priv = await checkPrivate();
+for (const f of priv.findings) console.log(`  ${f.file}:${f.line}  ${f.what}: ${f.match}`);
+console.log(`Scanned ${priv.scanned} files in git; ${priv.findings.length} private detail(s).`);
+record("guard", "no keys, emails, phones or home paths in git", priv.findings.length === 0, `${priv.scanned} files, ${priv.findings.length} findings`);
 
 // ---------- 1a. clean build ----------
 heading("Check 1a: astro build");

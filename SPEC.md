@@ -1,10 +1,10 @@
 # SPEC: Kestrel Labs website, version 1
 
-Written 15 December 2026 from an interview with the owner. Revised the same day after the owner's council review. Revised 17 December 2026 to add stages 5b and 5c, after the owner reviewed the live site, and again the same day to add items 6 and 7 to stage 5c, at the stage 5b checkpoint.
+Written 15 December 2026 from an interview with the owner. Revised the same day after the owner's council review. Revised 17 December 2026 to add stages 5b and 5c, after the owner reviewed the live site, and again the same day to add items 6 and 7 to stage 5c, at the stage 5b checkpoint. Revised 21 December 2026 to add stage 7, the close-out. After stage 7 the build log and working notes are kept privately, so the paths in this file that point to `notes/` describe how the build ran.
 
 ## How to use this file
 
-- Build one stage per fresh Claude Code session. Start each with: `Read SPEC.md and notes/build-log.md, then build stage N.` The stages are 1, 2, 3a, 3b, 4a, 4b, 5, 5b, 5c and 6.
+- Build one stage per fresh Claude Code session. Start each with: `Read SPEC.md and notes/build-log.md, then build stage N.` The stages are 1, 2, 3a, 3b, 4a, 4b, 5, 5b, 5c, 6 and 7.
 - Inside a stage, work without asking for approval of details. Stop at the stage checkpoint, show evidence, and wait for the owner. Evidence means the commands you ran with their output, screenshots, and file paths. "All checks pass" alone is not evidence.
 - If a check cannot be passed, stop, diagnose the cause, and bring the owner the options. Do not lower a check, remove a feature or swap a tool on your own.
 - At every checkpoint, append to `notes/build-log.md`: what was built, tools added and why, problems hit and how they were resolved. Later sessions and the project write-up depend on it.
@@ -257,10 +257,62 @@ This stage builds nothing. Interview the owner until you could write the video's
 
 - **Angle:** "from this to this", the stage 2 site against the finished one.
 - **Format:** short vertical video, 1080×1920, for TikTok and YouTube Shorts.
-- **Voice:** the owner's own recorded voiceover. Order of work: agree the script, the owner records, captions are generated from the recording, the video is built around the audio.
+- **Voice:** a generated voice, chosen by the owner by ear, with the owner's own recording as the fallback (changed 20 December 2026; `VIDEO-SPEC.md` has the detail). Order of work: agree the script, generate the voice, captions are generated from that audio, the video is built around the audio.
 - **Honesty:** the hook can be provocative, but every claim must be true. Do not say "no experience needed".
 - **Planned tools:** Remotion and whisper.cpp. Confirm they are still the right choice.
 - `VIDEO-SPEC.md` must list two tasks to complete before publishing: the owner creates the accounts, and the footer links are added to the site and deployed.
+
+### Stage 7: Close-out
+
+Needs first: the first video is published.
+
+Why this stage exists: version 1 of the site is live and the repo is public. Viewers and employers will open it. It must read as a finished product: what was built, and what someone needs to build the same. It is not a diary of every attempt. This stage tidies the repo, checks it for private details, labels it version 1 and stops.
+
+There are three places a file can end up:
+
+- **The public repo.** What a visitor needs to understand the site and rebuild it.
+- **The private folder.** `kestrel-private/kestrel-labs-site/`, beside this repo on the owner's computer and never inside it. It holds the working notes, the experiments and the raw footage.
+- **Deleted.** Only files a tool can make again.
+
+Rules for this stage:
+
+- Nothing is moved or deleted until the owner approves the list at checkpoint 1.
+- Anything that is not in git is moved, never deleted. Deleting it is permanent. `footage/` is the main case.
+- The site must behave exactly as before. The only site changes allowed are fixes to links that would otherwise point at a file that has left the repo.
+- Git history is kept. It is checked, not rewritten. If the check finds a private detail in the history, stop and bring the owner the options. Do not rewrite history on your own.
+
+Part A is an audit. It changes nothing.
+
+- List every top-level file and folder, in git or not, with a proposed action (keep, move to private, or delete) and a one-line reason. Start from the defaults in the table below.
+- Search every file in git, and every commit in the history including each commit's author name and email, for private details: passwords, keys and tokens; email addresses; phone numbers; the owner's Windows user name and home path; and anything personal beyond the first name on the About page. Report where each one is. Never print a secret in full.
+- Check what depends on what. Nothing that the site, the checks or the deploy uses may be on the move or delete list. Check the site's own text and links for any that point at a file about to leave.
+- **Checkpoint 1:** show the list, the findings and the dependencies. The owner approves or changes the list.
+
+| Default | Items |
+|---|---|
+| Keep | The site's code and config, `before/` with the one prompt, `SPEC.md`, `design/DESIGN.md` and the tokens file, the checks and their tests, `CLAUDE.md`, `.claude/settings.json` and `.mcp.json` once they pass the private-details search, and the new `README.md` |
+| Move to private | `notes/`, `VIDEO-SPEC.md`, `video/`, `footage/`, `brand/`, `design/directions/`, `design/treatments/`, and `capture/` unless the checks use it |
+| Delete | Generated output that is not in git: `dist/`, `.astro/`, `.wrangler/`, `check-results/` and test reports |
+
+Part B happens after the owner approves the list.
+
+- Create the private folder and move the approved items into it, keeping their folder structure. Confirm each file exists in its new place before removing it from the repo. Moving `VIDEO-SPEC.md` is approved by this stage; do not edit its contents.
+- Write `lessons.md` in the private folder, from the build log. It has one short entry for each thing that was tried and judged: the design directions, the text treatments, the hooks, the openings, the voices and the tools. Each entry says what it was, the owner's verdict in their own words, what was done instead, and where the evidence sits in the private folder. Add an entry for the published video with its numbers so far. The owner does not review footage for this.
+- Fix every private detail found in the current files.
+- Add a guard so it cannot happen again: `npm run check` fails if a file in git contains a key, an email address, a phone number or a Windows home path. Use a free tool or a short script, and record which.
+- Write `README.md` for a visitor. It covers: what this is, the two live addresses, the one prompt, the four steps as Home gives them, the tools with links, how to run the site and its checks, and that `SPEC.md` is the plan it was built from. Keep it short. It makes no claim that the site's write-up does not already make.
+- Run `npm run check` and a build. Compare the built site with the live one. They must match, apart from approved link fixes.
+- Append the last entry to the build log in its new place.
+- **Checkpoint 2:** show the final file tree, the check output, the README, where `lessons.md` is, and a list of what moved where. The owner approves.
+- After the owner approves: commit, tag the commit `v1.0`, and push. Confirm the deploy succeeded, that both live addresses still load, and that the live scores still meet check 3. Ask the owner before changing any setting on GitHub, such as the repo's description.
+- **Done when** you have shown evidence of all of these:
+  - the repo's files match the approved list;
+  - the private-details search passes on the current files, and each finding in the history is either resolved or accepted by the owner;
+  - `npm run check` passes, including the new guard;
+  - the `v1.0` tag is pushed and the deploy succeeded;
+  - both live addresses load.
+
+After this stage nothing more is built under this spec. Version 2, when it happens, starts with a new spec. The private folder is temporary: its footage is deleted once its lessons have been taken into the owner's knowledge base and the owner says so.
 
 ## CLAUDE.md
 
@@ -268,7 +320,7 @@ Do not write it by hand and do not copy this spec into it. Run `/init` in stage 
 
 ## Review against this spec
 
-At the end of stages 4a, 4b, 5 and 5c, run this, replacing N with the stage:
+At the end of stages 4a, 4b, 5, 5c and 7, run this, replacing N with the stage:
 
 ```text
 use a subagent to review the diff against SPEC.md, check that every requirement due by the end of stage N is implemented, ignore anything that belongs to a later stage, report gaps that affect correctness and skip style
@@ -280,6 +332,7 @@ What is due at each:
 - **4b:** all three pages as described in "The site", and checks 1 to 5 for all of them. Not deployment or visitor counting.
 - **5:** everything in stage 5's "Done when", including visitor counting.
 - **5c:** the seven items in stage 5c, checks 1 to 5 for all three pages, and the live scores. Nothing from `notes/later.md`.
+- **7:** the repo's files against the list the owner approved at checkpoint 1: nothing kept that was due to leave, nothing removed that the site, the checks or the deploy needs, and the README's statements against the site's write-up.
 
 ## The owner's jobs
 
@@ -288,6 +341,7 @@ What is due at each:
 - Stage 5: sign in to Cloudflare and connect the GitHub repo.
 - Stage 5b: pick the text treatment.
 - Before the video is published: create the YouTube and TikTok accounts.
+- Stage 7: approve the keep, move and delete list, then approve the finished repo.
 - At every checkpoint: review and approve.
 
 ## Decisions already made
@@ -296,6 +350,8 @@ What is due at each:
 - There is no pre-set list of features to cut. Problems are diagnosed when they happen.
 - Affiliate links are not part of version 1. Tool links are credits.
 - The revision after launch is capped at two rounds. Later ideas go into `notes/later.md`.
+- The public repo is a finished product, not a diary. Working notes, experiments and footage are kept privately (21 December 2026).
+- Git history is kept, after it has been checked for private details.
 
 ## Open items
 
