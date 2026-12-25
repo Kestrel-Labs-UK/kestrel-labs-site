@@ -1,6 +1,7 @@
 // Private-details guard (SPEC.md, stage 7). Fails if a file in git, or a new file
 // git would add, contains a key or token, an email address, a phone number or a
-// Windows home path. A short script rather than a tool: it needs nothing installed,
+// home path (Windows or Mac), or if a commit not yet on GitHub has a personal or
+// made-up address on it. A short script rather than a tool: it needs nothing installed,
 // and it runs as part of npm run check.
 //
 // Text files (UTF-8, or UTF-16 as Windows PowerShell writes it) are scanned for all
@@ -26,6 +27,8 @@ const ALLOWED = [{ file: "before/index.html", what: "email address", match: /^he
 const HOME_PATHS = [
   // A drive letter (or Git Bash's /c), then Users and a name, with either slash, escaped or not
   { what: "Windows home path", re: /(?:\b[A-Za-z]:|\/[A-Za-z])(?:\\\\?|\/)+Users(?:\\\\?|\/)+[^\\/\s"'`<>]+/gi },
+  // A Mac: /Users, then a name
+  { what: "Mac home path", re: /(?<![A-Za-z0-9:_.-])\/Users\/(?!Shared\b)[^\/\s"'`<>()|\\\[\]]+/g },
   // Users and a name between backslashes, with no drive, as in a relative path
   { what: "Windows home path", re: /\\{1,2}Users\\{1,2}[^\\/\s"'`<>]+/gi },
 ];
@@ -89,6 +92,14 @@ export async function checkPrivate() {
         findings.push({ file, line, what: rule.what, match: mask(m[0]) });
       }
     }
+  }
+  // Commits that are not on GitHub yet: git can make up an address from the computer's
+  // own name, and once pushed it is public. Only GitHub's no-reply addresses pass.
+  let log = "";
+  try { log = execFileSync("git", ["log", "--format=%h%x09%ae%x09%ce", "HEAD", "--not", "--remotes"], { cwd: ROOT, encoding: "utf8" }); } catch { /* no commits yet */ }
+  for (const row of log.split("\n").filter(Boolean)) {
+    const [hash, ...emails] = row.split("\t");
+    for (const email of new Set(emails)) if (!/noreply(?:\.github)?\.com$|@noreply\.|noreply@/.test(email)) findings.push({ file: `commit ${hash}`, line: "author", what: "email address", match: mask(email) });
   }
   return { scanned, findings };
 }

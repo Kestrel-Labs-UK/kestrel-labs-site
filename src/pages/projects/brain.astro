@@ -1,0 +1,80 @@
+---
+// Project 02: the brain (SPEC-2.md). Its repo is private, so nothing here links to
+// it, and its film shows dots with every name hidden.
+import ProjectPage from "../../components/ProjectPage.astro";
+import * as WriteUp from "../../writeups/brain.md";
+
+import desktopMp4 from "../../assets/captures/brain-desktop.mp4?url";
+import desktopWebm from "../../assets/captures/brain-desktop.webm?url";
+import desktopPoster from "../../assets/captures/brain-desktop.webp?url";
+import phoneMp4 from "../../assets/captures/brain-phone.mp4?url";
+import phoneWebm from "../../assets/captures/brain-phone.webm?url";
+import phonePoster from "../../assets/captures/brain-phone.webp?url";
+
+import rough from "../../assets/captures/brain-rough.webp";
+import shape from "../../assets/captures/brain-shape.webp";
+import rings from "../../assets/captures/brain-rings.webp";
+import galaxy from "../../assets/captures/brain-galaxy.webp";
+const stageImages = [
+  { stage: "who-says-so", src: rings, caption: "The same dots as rings",
+    alt: "The brain's dots arranged as three rings, each stretch coloured by topic: gold, pink, green, purple and blue, round a small white cluster." },
+  { stage: "the-glowing-screen", src: rough, caption: "The rough version I picked, nearly all filler",
+    alt: "The first rough brain: a brain made of coloured dots, with its five topics labelled, and a line saying it has 168 real dots from 6 notes and 17,000 filler dots." },
+  { stage: "the-test-that-counted", src: shape, caption: "The finished brain, one dot for each line",
+    alt: "The finished brain seen from the side, made of thousands of glowing green, pink, purple, blue and gold dots." },
+  { stage: "what-went-wrong", src: galaxy, caption: "The same dots as a galaxy",
+    alt: "The same dots arranged as a spiral galaxy, each arm a mix of the topic colours." },
+];
+
+const panes = [
+  {
+    key: "brain", label: "The real thing", note: "One dot for each line of a note", address: "Kestrel brain",
+    desktop: desktopMp4, phone: phoneMp4, desktopWebm: desktopWebm, phoneWebm: phoneWebm, desktopPoster: desktopPoster, phonePoster: phonePoster,
+    alt: "Thousands of glowing dots form a turning brain, open out into rings, and gather into the brain again.",
+  },
+];
+
+const facts = [
+  { term: "Built with", value: "Claude Code, Opus 5.6" },
+  { term: "When", value: "21 to 22 December 2026" },
+  { term: "In the film", value: "462 notes, 14,494 dots" },
+  { term: "Status", value: "Finished" },
+];
+
+const credits = [
+  { group: "Building", tools: [
+    { name: "Claude Code", job: "Builds the brain and writes the notes, with Opus 5.6", href: "https://claude.com/claude-code" },
+    { name: "Obsidian", job: "Opens the notes and shows how they link", href: "https://obsidian.md" },
+    { name: "GitHub", job: "Keeps every version, in a private repo", href: "https://github.com" },
+  ] },
+  { group: "Watching videos", tools: [
+    { name: "claude-watch", job: "Downloads a video and takes the pictures", href: "https://github.com/taoufik123-collab/claude-watch" },
+    { name: "yt-dlp", job: "Fetches videos and their captions", href: "https://github.com/yt-dlp/yt-dlp" },
+    { name: "FFmpeg", job: "Cuts a video into pictures and sound", href: "https://ffmpeg.org" },
+    { name: "whisper.cpp", job: "Turns speech into text, offline", href: "https://github.com/ggml-org/whisper.cpp" },
+    { name: "Deno", job: "Helps yt-dlp with YouTube", href: "https://deno.com" },
+    { name: "vidIQ", job: "The backup watcher", href: "https://vidiq.com" },
+  ] },
+  { group: "Look and motion", tools: [
+    { name: "WebGL", job: "Draws the dots, with no added libraries", href: "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API" },
+    { name: "Geist Mono", job: "The words on the screen", href: "https://vercel.com/font" },
+    { name: "Playwright", job: "Filmed the screen for this page", href: "https://playwright.dev" },
+  ] },
+];
+---
+<ProjectPage
+  name="The brain"
+  description="Project two: a memory for Claude Code. A folder of linked notes about what worked, what failed and who says so, drawn as a glowing brain."
+  number="02"
+  title="A brain that Claude reads before it starts."
+  intro="A folder of linked notes about what worked, what failed and who says so. Claude Code writes them, and reads them before every new project."
+  {facts}
+  shape="single"
+  {panes}
+  windowLabel="the brain's own screen, turning and changing shape"
+  windowNote="Filmed from the brain's own screen, one picture at a time. The names of the notes are hidden."
+  writeUp={WriteUp}
+  {stageImages}
+  {credits}
+  creditsIntro="Every tool used to build, feed and film the brain."
+/>

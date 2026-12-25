@@ -20,7 +20,8 @@ const links = [
   { href: "/projects/", label: "Projects" },
   { href: "https://github.com/Kestrel-Labs-UK/kestrel-labs-site", label: "GitHub" },
 ];
-const isCurrent = (href: string) => (href.replace(/\/$/, "") || "/") === path;
+// A project's own page counts as Projects.
+const isCurrent = (href: string) => { const h = href.replace(/\/$/, "") || "/"; return h === path || (h !== "/" && path.startsWith(`${h}/`)); };
 ---
 <!doctype html>
 <html lang="en-GB">

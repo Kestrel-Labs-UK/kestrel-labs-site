@@ -38,6 +38,8 @@
   font-size: var(--text-small); color: var(--ink-label); letter-spacing: 0.04em;
 }
 .eyebrow::before { content: ""; width: 2.4em; border-top: var(--rule) solid var(--color-frost-dim); }
+.eyebrow a { transition: color var(--dur-quick) var(--ease-out); }
+.eyebrow a:hover { color: var(--ink-heading); }
 .page-title {
   grid-column: 1 / span 9;
   font-size: var(--text-hero); line-height: var(--leading-display); letter-spacing: var(--tracking-display);
@@ -59,6 +61,9 @@
 .prose ul { display: grid; gap: var(--space-1); }
 .prose ul li { padding-left: 1.4em; position: relative; }
 .prose ul li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.7em; border-top: var(--rule) solid var(--color-frost-dim); }
+.prose ol { display: grid; gap: var(--space-1); counter-reset: step; }
+.prose ol li { padding-left: 1.8em; position: relative; counter-increment: step; }
+.prose ol li::before { content: counter(step); position: absolute; left: 0; color: var(--ink-accent); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
 .prose strong { font-weight: var(--weight-strong); color: var(--ink-heading); }
 /* key figures, marked in the write-up's Markdown with <span class="fig"> */
 .prose .fig { color: var(--ink-accent); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }

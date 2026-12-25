@@ -1,0 +1,115 @@
+---
+// Project 01: this website (SPEC.md, "The site"). The write-up was drafted from
+// the build log. Until SPEC-2.md it was the whole of /projects/.
+import ProjectPage from "../../components/ProjectPage.astro";
+import * as WriteUp from "../../writeups/this-website.md";
+
+import beforeDesktop from "../../assets/captures/before-scroll-desktop.mp4?url";
+import beforePhone from "../../assets/captures/before-scroll-phone.mp4?url";
+import homeDesktop from "../../assets/captures/home-scroll-desktop.mp4?url";
+import homePhone from "../../assets/captures/home-scroll-phone.mp4?url";
+import beforeDesktopWebm from "../../assets/captures/before-scroll-desktop.webm?url";
+import beforePhoneWebm from "../../assets/captures/before-scroll-phone.webm?url";
+import homeDesktopWebm from "../../assets/captures/home-scroll-desktop.webm?url";
+import homePhoneWebm from "../../assets/captures/home-scroll-phone.webm?url";
+import beforeDesktopPoster from "../../assets/captures/before-scroll-desktop.webp?url";
+import beforePhonePoster from "../../assets/captures/before-scroll-phone.webp?url";
+import homeDesktopPoster from "../../assets/captures/home-scroll-desktop.webp?url";
+import homePhonePoster from "../../assets/captures/home-scroll-phone.webp?url";
+
+import stage1 from "../../assets/captures/stage-1.webp";
+import stage2 from "../../assets/captures/stage-2.webp";
+import stage3a from "../../assets/captures/stage-3a.webp";
+import stage3b from "../../assets/captures/stage-3b.webp";
+import stage4a from "../../assets/captures/stage-4a.webp";
+import stage4b from "../../assets/captures/stage-4b.webp";
+const stageImages = [
+  { stage: "stage-1-", src: stage1, caption: "Stage 1, from the screen recording",
+    alt: "A frame from the stage 1 screen recording: Claude reports that it checked whether OBS changes the voice and it does not, with what it measured." },
+  { stage: "stage-2-", src: stage2, caption: "Stage 2, the one-prompt site",
+    alt: "The first screen of the one-prompt site: the headline 'We build software with Claude Code, and teach your team to do it well', a cartoon kestrel over a wheat field, then a white section of four steps." },
+  { stage: "stage-3a-", src: stage3a, caption: "Stage 3a, directions A, B and C",
+    alt: "The three directions side by side: A, a solid grey kestrel in pieces on pale grey; B, a kestrel of glass shards in a dusk sky; C, a flat black kestrel on a dotted blue print." },
+  { stage: "stage-3b-", src: stage3b, caption: "Stage 3b, the rough version",
+    alt: "The rough version mid-scroll: the panel showing the one-prompt site breaks into glass shards beside the heading 'Then every piece was rebuilt.'" },
+  { stage: "stage-4a-", src: stage4a, caption: "Stage 4a, Home",
+    alt: "Home's second scene: the kestrel apart in solid pieces, with labels naming Claude Code, Astro, GSAP and Lenis, Three.js and Cloudflare." },
+  { stage: "stage-4b-", src: stage4b, caption: "Stage 4b, this page",
+    alt: "The top of this page at stage 4b: the title, the facts, and the window with the before and after sites side by side." },
+];
+
+const panes = [
+  {
+    key: "before", label: "Before", note: "One prompt, no follow-ups", address: "before.kestrel-labs.co.uk",
+    desktop: beforeDesktop, phone: beforePhone, desktopWebm: beforeDesktopWebm, phoneWebm: beforePhoneWebm, desktopPoster: beforeDesktopPoster, phonePoster: beforePhonePoster,
+    alt: "Scrolling through the one-prompt site: a bright sky over a wheat field, a cartoon kestrel, then white sections of services and notes.",
+  },
+  {
+    key: "after", label: "After", note: "This site, as approved at stage 5c", address: "kestrel-labs.co.uk",
+    desktop: homeDesktop, phone: homePhone, desktopWebm: homeDesktopWebm, phoneWebm: homePhoneWebm, desktopPoster: homeDesktopPoster, phonePoster: homePhonePoster,
+    alt: "Scrolling through this site's Home page: a glass kestrel in a dusk sky breaks into a panel showing the one-prompt site, re-forms, then comes apart into five labelled pieces.",
+  },
+];
+
+const facts = [
+  { term: "Built with", value: "Claude Code, Opus 5.5" },
+  { term: "When", value: "December 2026" },
+  { term: "Stages", value: "8, one session each" },
+  { term: "Status", value: "Live" },
+];
+
+// Every tool used, linked (SPEC.md). Grouped by the job it did.
+const credits = [
+  { group: "Building", tools: [
+    { name: "Claude Code", job: "Wrote every line, with Opus 5.5", href: "https://claude.com/claude-code" },
+    { name: "Astro", job: "Builds the pages", href: "https://astro.build" },
+    { name: "Vite", job: "Bundles the code, inside Astro", href: "https://vite.dev" },
+    { name: "frontend-design plugin", job: "Design guidance for Claude", href: "https://github.com/anthropics/claude-plugins-official" },
+    { name: "Context7", job: "Current library docs for Claude", href: "https://context7.com" },
+  ] },
+  { group: "Look and motion", tools: [
+    { name: "Three.js", job: "The glass kestrel", href: "https://threejs.org" },
+    { name: "GSAP and ScrollTrigger", job: "Scroll-driven motion", href: "https://gsap.com" },
+    { name: "GSAP skills", job: "GreenSock's guidance for Claude", href: "https://github.com/greensock/gsap-skills" },
+    { name: "Lenis", job: "Smooth scrolling", href: "https://github.com/darkroomengineering/lenis" },
+    { name: "React Bits: Variable Proximity", job: "The heading that thickens near your pointer", href: "https://reactbits.dev/text-animations/variable-proximity" },
+    { name: "React Bits: Magnet", job: "The button that leans towards your pointer", href: "https://reactbits.dev/animations/magnet" },
+    { name: "React", job: "Runs the two React Bits effects", href: "https://react.dev" },
+    { name: "@astrojs/react", job: "Lets Astro load those React islands", href: "https://docs.astro.build/en/guides/integrations-guide/react/" },
+    { name: "Unbounded", job: "Headings and the wordmark", href: "https://fonts.google.com/specimen/Unbounded" },
+    { name: "Geist Mono", job: "Body text", href: "https://vercel.com/font" },
+    { name: "Fontsource", job: "Serves both fonts from this site", href: "https://fontsource.org" },
+  ] },
+  { group: "Checks", tools: [
+    { name: "Playwright", job: "Browser checks, screenshots and the scroll recordings", href: "https://playwright.dev" },
+    { name: "Lighthouse", job: "Speed and accessibility scores", href: "https://developer.chrome.com/docs/lighthouse/overview" },
+    { name: "chrome-launcher", job: "Starts a fresh browser for every Lighthouse run", href: "https://github.com/GoogleChrome/chrome-launcher" },
+    { name: "Google Chrome", job: "The browser Lighthouse runs in", href: "https://www.google.com/chrome/" },
+    { name: "Python and Pillow", job: "Measured text contrast over the sky from screenshots", href: "https://python-pillow.github.io" },
+  ] },
+  { group: "Recording", tools: [
+    { name: "OBS Studio", job: "Screen recording", href: "https://obsproject.com" },
+    { name: "FFmpeg", job: "Turns frames into video", href: "https://ffmpeg.org" },
+  ] },
+  { group: "Hosting", tools: [
+    { name: "Cloudflare", job: "Hosting and deploys", href: "https://www.cloudflare.com" },
+  ] },
+];
+---
+<ProjectPage
+  name="This website"
+  description="Project one: this website, from a one-prompt baseline to the finished site. The write-up, and every tool used."
+  number="01"
+  title="This website, from one prompt to this."
+  intro="The Kestrel Labs site, built with Claude Code in eight stages. On the left, what one prompt made. On the right, where the method got to."
+  {facts}
+  shape="pair"
+  {panes}
+  windowLabel="the before and after sites scrolling side by side"
+  windowNote="Both are real scroll-throughs of the two sites, recorded frame by frame by the capture script."
+  writeUp={WriteUp}
+  {stageImages}
+  {credits}
+  creditsIntro="Every tool used to build, check and record this site."
+  code="https://github.com/Kestrel-Labs-UK/kestrel-labs-site"
+/>

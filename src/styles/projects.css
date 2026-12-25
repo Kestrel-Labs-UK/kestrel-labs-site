@@ -24,8 +24,14 @@
 }
 .window { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
 .pane { margin: 0; display: grid; gap: var(--space-2); transform-style: preserve-3d; will-change: transform; }
-.pane-before { transform-origin: 100% 50%; }
-.pane-after { transform-origin: 0% 50%; }
+.window-pair .pane:first-child { transform-origin: 100% 50%; }
+.window-pair .pane:last-child { transform-origin: 0% 50%; }
+.window-single { grid-template-columns: minmax(0, 1fr); }
+.window-single .pane { transform-origin: 50% 100%; }
+/* phone-shaped videos, spread across the page and never taller than the window */
+.window-tall { grid-template-columns: repeat(3, minmax(0, calc(76svh * 9 / 16))); justify-content: space-between; }
+.window-tall .pane { align-content: start; }
+.window-tall .pane-screen { aspect-ratio: 9 / 16; }
 
 .pane-bar {
   display: flex; align-items: center; gap: 1em; min-width: 0;
@@ -50,6 +56,10 @@
 .pane figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3em 1em; }
 .pane-label { font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--text-h3); letter-spacing: -0.01em; }
 .pane-note { font-family: var(--font-label); font-size: var(--text-small); color: var(--ink-label); }
+
+.pane-links { display: flex; gap: 1em; font-family: var(--font-label); font-size: var(--text-small); flex-basis: 100%; }
+.pane-links a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--color-frost-dim); }
+.pane-links a:hover { text-decoration-color: var(--color-frost); }
 
 .window-controls { margin-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .window-note { font-family: var(--font-label); font-size: var(--text-small); color: var(--ink-label); max-width: 60ch; }
@@ -188,6 +198,10 @@
   .pane-address { display: none; }
   .pane-bar { height: 22px; padding-inline: 0.6em; }
   .pane-note { display: none; }
+  /* the two posted videos side by side, then the draft, small, beside its name */
+  .window-tall { grid-template-columns: 1fr 1fr; row-gap: var(--space-3); }
+  .window-tall .pane-draft { order: 1; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); align-items: end; }
+  .window-tall .pane-draft .pane-note { display: block; }
   .writeup-panel, .writeup .prose, .credits-head { grid-column: 1 / -1; }
   .writeup-panel { position: static; margin-bottom: var(--space-4); }
   .credit-group ul { grid-template-columns: 1fr; }

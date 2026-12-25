@@ -1,0 +1,37 @@
+/* The list of finished projects. Every colour and font comes from tokens.css. The
+   heading, the screens and the play button are the project pages' own (projects.css). */
+
+.list-side { grid-column: 9 / -1; grid-row: 2 / span 2; align-self: end; display: grid; gap: var(--space-3); justify-items: start; }
+.list-side p { color: var(--ink-text); }
+
+.entries { list-style: none; margin: 0; padding: 0 0 var(--space-section); }
+.entry { position: relative; align-items: end; padding-block: var(--space-4); }
+.entry::before {
+  content: ""; position: absolute; top: 0; left: var(--margin); right: var(--margin);
+  border-top: var(--rule) solid color-mix(in srgb, var(--color-frost) 14%, transparent);
+}
+.entry-film { grid-column: 1 / span 8; overflow: hidden; }
+.entry-film .pane-screen {
+  border-top: var(--rule) solid color-mix(in srgb, var(--color-frost) 16%, transparent); box-shadow: none;
+  transition: border-color var(--dur-quick) var(--ease-out);
+}
+.entry-film img, .entry-film video { transform: scale(1); }
+.entry-text { grid-column: 9 / -1; display: grid; gap: var(--space-2); }
+.entry-num { font-family: var(--font-display); font-weight: 300; font-size: var(--text-step); line-height: 1; color: var(--ink-accent); }
+.entry h2 { font-size: var(--text-h2); line-height: 1.1; letter-spacing: -0.03em; }
+.entry-text p { color: var(--ink-text); max-width: 34ch; }
+.entry-text .entry-when { font-family: var(--font-label); font-size: var(--text-small); color: var(--ink-label); }
+/* the whole entry is the link */
+.entry h2 a::after { content: ""; position: absolute; inset: 0; }
+.entry h2 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.18em; text-decoration-thickness: 2px; transition: text-decoration-color var(--dur-quick) var(--ease-out); }
+.entry:hover h2 a, .entry h2 a:focus-visible { text-decoration-color: var(--color-frost); }
+.entry:hover .pane-screen { border-color: color-mix(in srgb, var(--color-frost) 55%, transparent); }
+
+@media (max-width: 1100px) {
+  .list-side { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 760px) {
+  .entry { row-gap: var(--space-3); }
+  .entry-film, .entry-text { grid-column: 1 / -1; }
+  .entry-film .pane-screen { aspect-ratio: 16 / 9; }
+}

@@ -1,0 +1,81 @@
+---
+// Projects: every finished project, newest first (SPEC-2.md). Each has a film, one
+// sentence and a link to its own page. A project joins this list when it is finished.
+import Base from "../../layouts/Base.astro";
+import "../../styles/inner.css";
+import "../../styles/projects.css";
+import "../../styles/list.css";
+import * as Website from "../../writeups/this-website.md";
+
+import videosMp4 from "../../assets/captures/list-videos.mp4?url";
+import videosWebm from "../../assets/captures/list-videos.webm?url";
+import videosPoster from "../../assets/captures/list-videos.webp?url";
+import brainMp4 from "../../assets/captures/list-brain.mp4?url";
+import brainWebm from "../../assets/captures/list-brain.webm?url";
+import brainPoster from "../../assets/captures/list-brain.webp?url";
+import websiteMp4 from "../../assets/captures/list-website.mp4?url";
+import websiteWebm from "../../assets/captures/list-website.webm?url";
+import websitePoster from "../../assets/captures/list-website.webp?url";
+
+const projects = [
+  { number: "03", name: "The video creator", href: "/projects/video-creator/", when: "Finished 24 December 2026",
+    text: "A six-step recipe that turns a finished project into a short cartoon. Claude Code writes the pictures, the music and the sounds as code.",
+    mp4: videosMp4, webm: videosWebm, poster: videosPoster,
+    alt: "Three scenes from the cartoons side by side: a robot getting a brain, a floor dropping out of the sky, and an inventor feeding a computer." },
+  { number: "02", name: "The brain", href: "/projects/brain/", when: "Finished 22 December 2026",
+    text: "A memory that Claude Code reads before it starts: what worked, what failed and who says so. Every glowing dot is one line of a real note.",
+    mp4: brainMp4, webm: brainWebm, poster: brainPoster,
+    alt: "Thousands of glowing dots form a turning brain, then open out into rings." },
+  { number: "01", name: "This website", href: "/projects/this-website/", when: "Finished 21 December 2026",
+    text: "The site you are on, set beside what one prompt made. Same tool, same model, and a written plan.",
+    mp4: websiteMp4, webm: websiteWebm, poster: websitePoster,
+    alt: "Scrolling through this site's Home page: a glass kestrel breaks apart and forms again." },
+];
+// This address was the website's own page until SPEC-2.md, so links to its sections go on to where they are now.
+const moved = Website.getHeadings().map((h) => h.slug);
+---
+<Base title="Projects" description="Every finished Kestrel Labs project: what it is, how it was made with Claude Code, what went wrong, and every tool used.">
+  <script is:inline define:vars={{ moved }}>
+    if (moved.includes(location.hash.slice(1))) location.replace("/projects/this-website/" + location.hash);
+  </script>
+  <div class="page-sky" aria-hidden="true"></div>
+  <main id="top" class="projects list">
+    <header class="wrap page-head">
+      <p class="eyebrow">Projects</p>
+      <h1 class="page-title">Every finished project, taken apart.</h1>
+      <div class="list-side">
+        <p>What each one is, how it was made, what went wrong and every tool used. Newest first.</p>
+        <button class="play-toggle" type="button" hidden>
+          <span class="play-icon" aria-hidden="true"></span><span class="play-text">Play</span>
+        </button>
+      </div>
+    </header>
+
+    <ol class="entries" reversed>
+      {projects.map((p) => (
+        <li class="wrap entry">
+          <div class="entry-film">
+            <div class="pane-screen">
+              <img src={p.poster} alt="" width="1280" height="720" decoding="async" />
+              <video
+                muted loop playsinline preload="none"
+                data-desktop={p.mp4} data-phone={p.mp4} data-desktop-webm={p.webm} data-phone-webm={p.webm}
+                aria-label={p.alt}
+              ></video>
+            </div>
+          </div>
+          <div class="entry-text">
+            <span class="entry-num" aria-hidden="true">{p.number}</span>
+            <h2><a href={p.href}>{p.name}</a></h2>
+            <p>{p.text}</p>
+            <p class="entry-when">{p.when}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </main>
+</Base>
+
+<script>
+  import "../../scripts/list.js";
+</script>

@@ -22,7 +22,7 @@ These are the four steps Home gives:
 3. **Design by proof.** Three directions, then the riskiest parts built rough and measured before the look was frozen.
 4. **Checks, then a person.** One command tests the build, the design tokens, speed, reduced motion and screen sizes. Each stage ends with a sign-off.
 
-The plan it was built from is [`SPEC.md`](SPEC.md). The [Projects page](https://kestrel-labs.co.uk/projects/) has the write-up, stage by stage.
+The plan it was built from is [`SPEC.md`](SPEC.md). [Its page](https://kestrel-labs.co.uk/projects/this-website/) has the write-up, stage by stage. [`SPEC-2.md`](SPEC-2.md) is the plan for the update that added the other finished projects.
 
 ## Tools
 
@@ -32,7 +32,7 @@ The plan it was built from is [`SPEC.md`](SPEC.md). The [Projects page](https://
 - **Recording:** [OBS Studio](https://obsproject.com), [FFmpeg](https://ffmpeg.org)
 - **Hosting:** [Cloudflare](https://www.cloudflare.com)
 
-The credits on the Projects page say what each one did.
+The credits on that page say what each one did.
 
 ## Run it
 

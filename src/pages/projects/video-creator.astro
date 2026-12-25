@@ -1,0 +1,93 @@
+---
+// Project 03: the video creator (SPEC-2.md). Its repo is private, so nothing here
+// links to it. Its films have no sound track, and the third stops before the
+// video asks for a comment.
+import ProjectPage from "../../components/ProjectPage.astro";
+import * as WriteUp from "../../writeups/video-creator.md";
+
+import draftMp4 from "../../assets/captures/draft-1.mp4?url";
+import draftWebm from "../../assets/captures/draft-1.webm?url";
+import draftPoster from "../../assets/captures/draft-1.webp?url";
+import brainMp4 from "../../assets/captures/video-2.mp4?url";
+import brainWebm from "../../assets/captures/video-2.webm?url";
+import brainPoster from "../../assets/captures/video-2.webp?url";
+import floorMp4 from "../../assets/captures/video-3.mp4?url";
+import floorWebm from "../../assets/captures/video-3.webm?url";
+import floorPoster from "../../assets/captures/video-3.webp?url";
+
+import first from "../../assets/captures/creator-first.webp";
+import cartoon from "../../assets/captures/creator-cartoon.webp";
+import real from "../../assets/captures/creator-brain.webp";
+import floorStills from "../../assets/captures/creator-floor.webp";
+const stageImages = [
+  { stage: "the-first-draft", src: first, caption: "The first draft, turned down",
+    alt: "Three moments of the first draft: the glowing brain under the words I gave Claude a brain, rings of dots under One folder, and the brain again under the words I didn't have to explain myself." },
+  { stage: "a-cartoon-instead", src: cartoon, caption: "The cartoon that replaced it",
+    alt: "Three moments of the cartoon: an orange robot with a fly in its empty glass head, a wild-haired inventor holding up a phone, and the same man with two mugs beside the robot, which now has a brain." },
+  { stage: "the-real-one", src: real, caption: "The real brain, inside the cartoon",
+    alt: "Three moments of the cartoon: pages with red crosses flying into the computer, the two characters looking up at the real glowing brain, and the robot flying with its friend on its shoulders." },
+  { stage: "one-thing-to-look-at", src: floorStills, caption: "I told AI to delete your floor",
+    alt: "Three moments of the next video: a person marked YOU standing beside Claude on a floor in the sky, the same person falling past towers while a line is typed, and a small green dragon in their arms." },
+];
+
+const panes = [
+  {
+    key: "draft", label: "First draft", note: "Turned down", address: "Never posted",
+    desktop: draftMp4, phone: draftMp4, desktopWebm: draftWebm, phoneWebm: draftWebm, desktopPoster: draftPoster, phonePoster: draftPoster,
+    alt: "The first draft: a glowing brain made of dots turns, opens into rings and closes again, under large words.",
+  },
+  {
+    key: "brain", label: "I gave Claude a real brain", note: "Posted 24 December 2026", address: "Video 2",
+    desktop: brainMp4, phone: brainMp4, desktopWebm: brainWebm, phoneWebm: brainWebm, desktopPoster: brainPoster, phonePoster: brainPoster,
+    alt: "A cartoon: a robot forgets its friend each morning, so the friend builds it a brain in a stormy lab, and the real glowing brain fills the screen.",
+    links: [{ label: "YouTube", href: "https://www.youtube.com/shorts/SvuI-unsGck" }, { label: "TikTok", href: "https://www.tiktok.com/@kestrellabsuk/video/7722899297322290465" }],
+  },
+  {
+    key: "floor", label: "I told AI to delete your floor", note: "Posted 25 December 2026", address: "Video 3",
+    desktop: floorMp4, phone: floorMp4, desktopWebm: floorWebm, phoneWebm: floorWebm, desktopPoster: floorPoster, phonePoster: floorPoster,
+    alt: "A cartoon: a floor in the sky drops away, a robot called Claude catches the person who falls, and a dragon appears and is made tiny.",
+    links: [{ label: "YouTube", href: "https://www.youtube.com/shorts/uTf7WUjQIuw" }, { label: "TikTok", href: "https://www.tiktok.com/@kestrellabsuk/video/7723285087470538023" }],
+  },
+];
+
+const facts = [
+  { term: "Built with", value: "Claude Code, Opus 5.6" },
+  { term: "When", value: "23 to 24 December 2026" },
+  { term: "Steps", value: "6, the same every time" },
+  { term: "Videos so far", value: "2" },
+];
+
+const credits = [
+  { group: "Building", tools: [
+    { name: "Claude Code", job: "Writes the story, the pictures, the sounds and the checks", href: "https://claude.com/claude-code" },
+  ] },
+  { group: "Pictures", tools: [
+    { name: "Three.js", job: "The characters, the places and the camera", href: "https://threejs.org" },
+    { name: "Remotion", job: "Puts it all together and saves the video", href: "https://www.remotion.dev" },
+    { name: "React", job: "What Remotion runs on", href: "https://react.dev" },
+    { name: "Playwright", job: "Films the brain's real screen", href: "https://playwright.dev" },
+  ] },
+  { group: "Sound", tools: [
+    { name: "ElevenLabs", job: "The voices", href: "https://elevenlabs.io" },
+    { name: "earshot", job: "Sound effects and music, with our own code", href: "https://github.com/Leonxlnx/earshot" },
+    { name: "whisper.cpp", job: "Times each spoken word for the captions", href: "https://github.com/ggml-org/whisper.cpp" },
+    { name: "FFmpeg", job: "Joins and measures picture and sound", href: "https://ffmpeg.org" },
+  ] },
+];
+---
+<ProjectPage
+  name="The video creator"
+  description="Project three: a six-step recipe that turns a finished project into a short cartoon, with Claude Code writing the pictures and the sounds as code."
+  number="03"
+  title="Finished projects in, cartoons out."
+  intro="A recipe in six steps that turns a finished project into a short video. Nobody draws anything: Claude Code writes the pictures, the music and the sounds as code."
+  {facts}
+  shape="tall"
+  {panes}
+  windowLabel="the first draft and the two videos it became, playing side by side"
+  windowNote="These are the openings, with no sound. The full videos are on YouTube and TikTok."
+  writeUp={WriteUp}
+  {stageImages}
+  {credits}
+  creditsIntro="Every tool used to make the videos."
+/>
